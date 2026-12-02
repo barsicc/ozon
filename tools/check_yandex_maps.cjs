@@ -18,23 +18,26 @@ function testPage(scriptUrl) {
   <div id="map"></div>
   <script referrerpolicy="origin" src="${scriptUrl}"></script>
   <script>
-    async function initMap() {
-      await ymaps3.ready;
-      const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = ymaps3;
-      const center = [37.588144, 55.733842];
-      const map = new YMap(document.getElementById("map"), {
-        mode: "raster",
-        location: { center, zoom: 13 },
-      });
-      map.addChild(new YMapDefaultSchemeLayer());
-      map.addChild(new YMapDefaultFeaturesLayer());
-
-      const marker = document.createElement("span");
-      marker.id = "control-marker";
-      marker.textContent = "Контрольная точка";
-      map.addChild(new YMapMarker({ coordinates: center }, marker));
+    function reportMapError() {
+      document.body.dataset.mapError = "true";
     }
-    initMap().catch(() => { document.body.dataset.mapError = "true"; });
+
+    if (!window.ymaps) {
+      reportMapError();
+    } else {
+      ymaps.ready(() => {
+        try {
+          const center = [55.733842, 37.588144];
+          const map = new ymaps.Map("map", { center, zoom: 13, controls: [] });
+          const markerLayout = ymaps.templateLayoutFactory.createClass(
+            '<span id="control-marker">Контрольная точка</span>'
+          );
+          map.geoObjects.add(new ymaps.Placemark(center, {}, { iconLayout: markerLayout }));
+        } catch {
+          reportMapError();
+        }
+      }, reportMapError);
+    }
   </script>
 </body>
 </html>`;
@@ -70,7 +73,7 @@ async function checkMap() {
     throw new Error("Секрет YANDEX_MAPS_JS_API_KEY отсутствует.");
   }
 
-  const scriptUrl = new URL("https://api-maps.yandex.ru/v3/");
+  const scriptUrl = new URL("https://api-maps.yandex.ru/2.1/");
   scriptUrl.searchParams.set("apikey", apiKey);
   scriptUrl.searchParams.set("lang", "ru_RU");
 
@@ -140,12 +143,12 @@ async function checkMap() {
     }
   } catch {
     // Ошибки браузера могут содержать полный URL с ключом.
-    const legacyUrl = new URL("/2.1/", scriptUrl);
-    legacyUrl.search = scriptUrl.search;
+    const modernUrl = new URL("/v3/", scriptUrl);
+    modernUrl.search = scriptUrl.search;
     const probes = apiResponse ? [] : await Promise.all([
       getApiResponse(scriptUrl, new URL(siteUrl).origin),
       getApiResponse(scriptUrl, "http://localhost:38672"),
-      getApiResponse(legacyUrl, new URL(siteUrl).origin),
+      getApiResponse(modernUrl, new URL(siteUrl).origin),
     ]);
     const diagnostics = [
       `HTTP ${apiResponse?.status() ?? "без ответа"}`,
@@ -160,7 +163,7 @@ async function checkMap() {
 }
 
 checkMap().then(
-  () => console.log("Яндекс Карты: JavaScript API загрузился с разрешённого домена, метка и подложка появились."),
+  () => console.log("Яндекс Карты: JavaScript API 2.1 загрузился с разрешённого домена, контрольная метка видна, тайл подложки получен."),
   (error) => {
     console.error(error.message);
     process.exitCode = 1;
