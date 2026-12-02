@@ -50,6 +50,9 @@ async function checkMap() {
   scriptUrl.searchParams.set("lang", "ru_RU");
 
   let stage = "запуск Chromium";
+  let apiResponse;
+  let apiNetworkError;
+  let refererMatches;
   const browser = await chromium.launch().catch(() => {
     throw new Error("Не удалось запустить Chromium.");
   });
@@ -60,14 +63,18 @@ async function checkMap() {
       route.fulfill({ contentType: "text/html; charset=utf-8", body: testPage(scriptUrl.href.replaceAll("&", "&amp;")) })
     );
 
-    let apiStatus;
-    let referer;
     let tileLoaded = false;
+    const isApiRequest = (url) => new URL(url).origin + new URL(url).pathname === scriptUrl.origin + scriptUrl.pathname;
+    page.on("requestfailed", (request) => {
+      if (isApiRequest(request.url())) {
+        const reason = request.failure()?.errorText;
+        apiNetworkError = /^net::ERR_[A-Z0-9_]+$/.test(reason ?? "") ? reason : "неизвестная ошибка сети";
+      }
+    });
     page.on("response", (response) => {
       const url = new URL(response.url());
-      if (url.origin === scriptUrl.origin && url.pathname === scriptUrl.pathname) {
-        apiStatus = response.status();
-        referer = response.request().headers().referer;
+      if (isApiRequest(response.url())) {
+        apiResponse = response;
       }
       const yandexHost = [".yandex.net", ".yandex.ru", ".yandex.com"].some((suffix) =>
         url.hostname.endsWith(suffix)
@@ -80,7 +87,9 @@ async function checkMap() {
 
     stage = "загрузка API с домена barsicc.github.io";
     await page.goto(siteUrl, { waitUntil: "domcontentloaded", timeout: 35_000 });
-    if (apiStatus !== 200 || !referer || new URL(referer).origin !== new URL(siteUrl).origin) {
+    const referer = await apiResponse?.request().headerValue("referer");
+    refererMatches = Boolean(referer && new URL(referer).origin === new URL(siteUrl).origin);
+    if (apiResponse?.status() !== 200 || !refererMatches) {
       throw new Error("Ответ JavaScript API или Referer не прошёл контроль.");
     }
 
@@ -102,7 +111,12 @@ async function checkMap() {
     }
   } catch {
     // Ошибки браузера могут содержать полный URL с ключом.
-    throw new Error(`Проверка не прошла на шаге «${stage}».`);
+    const diagnostics = [
+      `HTTP ${apiResponse?.status() ?? "без ответа"}`,
+      `Referer ${refererMatches ? "совпадает" : "не подтверждён"}`,
+      apiNetworkError,
+    ].filter(Boolean).join(", ");
+    throw new Error(`Проверка не прошла на шаге «${stage}» (${diagnostics}).`);
   } finally {
     await browser.close();
   }
