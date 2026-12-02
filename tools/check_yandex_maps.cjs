@@ -41,12 +41,14 @@ function testPage(scriptUrl) {
 }
 
 async function getApiResponse(scriptUrl, origin) {
+  const version = scriptUrl.pathname === "/2.1/" ? "2.1" : "3.0";
+  const source = `${new URL(origin).hostname}, API ${version}`;
   try {
     const response = await fetch(scriptUrl, {
       headers: { referer: `${origin}/` },
       signal: AbortSignal.timeout(8_000),
     });
-    const status = `${new URL(origin).hostname}: HTTP ${response.status}`;
+    const status = `${source}: HTTP ${response.status}`;
     const contentType = response.headers.get("content-type") ?? "";
     if (!contentType.includes("json")) {
       await response.body?.cancel();
@@ -59,7 +61,7 @@ async function getApiResponse(scriptUrl, origin) {
     if (/referer|referrer|whitelist|domain/i.test(body)) return `${status}, ограничение по домену`;
     return `${status}, JSON вместо JavaScript`;
   } catch {
-    return `${new URL(origin).hostname}: нет ответа`;
+    return `${source}: нет ответа`;
   }
 }
 
@@ -138,9 +140,12 @@ async function checkMap() {
     }
   } catch {
     // Ошибки браузера могут содержать полный URL с ключом.
+    const legacyUrl = new URL("/2.1/", scriptUrl);
+    legacyUrl.search = scriptUrl.search;
     const probes = apiResponse ? [] : await Promise.all([
       getApiResponse(scriptUrl, new URL(siteUrl).origin),
       getApiResponse(scriptUrl, "http://localhost:38672"),
+      getApiResponse(legacyUrl, new URL(siteUrl).origin),
     ]);
     const diagnostics = [
       `HTTP ${apiResponse?.status() ?? "без ответа"}`,
