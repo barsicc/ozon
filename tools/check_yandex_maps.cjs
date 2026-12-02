@@ -16,7 +16,7 @@ function testPage(scriptUrl) {
 </head>
 <body>
   <div id="map"></div>
-  <script src="${scriptUrl}"></script>
+  <script referrerpolicy="origin" src="${scriptUrl}"></script>
   <script>
     async function initMap() {
       await ymaps3.ready;
@@ -40,6 +40,29 @@ function testPage(scriptUrl) {
 </html>`;
 }
 
+async function getApiResponse(scriptUrl) {
+  try {
+    const response = await fetch(scriptUrl, {
+      headers: { referer: `${new URL(siteUrl).origin}/` },
+      signal: AbortSignal.timeout(8_000),
+    });
+    const status = `прямой запрос HTTP ${response.status}`;
+    const contentType = response.headers.get("content-type") ?? "";
+    if (!contentType.includes("json")) {
+      await response.body?.cancel();
+      if (/javascript|ecmascript/i.test(contentType)) return `${status}, JavaScript`;
+      if (contentType.includes("html")) return `${status}, HTML`;
+      return status;
+    }
+    const body = await response.text();
+    if (/invalid api.?key|api.?key.{0,30}not valid|неверн.{0,15}ключ/i.test(body)) return `${status}, ключ отклонён`;
+    if (/referer|referrer|whitelist|domain/i.test(body)) return `${status}, ограничение по домену`;
+    return `${status}, JSON вместо JavaScript`;
+  } catch {
+    return "прямой запрос без ответа";
+  }
+}
+
 async function checkMap() {
   if (!apiKey) {
     throw new Error("Секрет YANDEX_MAPS_JS_API_KEY отсутствует.");
@@ -51,6 +74,7 @@ async function checkMap() {
 
   let stage = "запуск Chrome";
   let apiResponse;
+  let apiRequest;
   let apiNetworkError;
   let refererMatches;
   const browser = await chromium.launch({ channel: "chrome" }).catch(() => {
@@ -65,6 +89,9 @@ async function checkMap() {
 
     let tileLoaded = false;
     const isApiRequest = (url) => new URL(url).origin + new URL(url).pathname === scriptUrl.origin + scriptUrl.pathname;
+    page.on("request", (request) => {
+      if (isApiRequest(request.url())) apiRequest = request;
+    });
     page.on("requestfailed", (request) => {
       if (isApiRequest(request.url())) {
         const reason = request.failure()?.errorText;
@@ -87,7 +114,7 @@ async function checkMap() {
 
     stage = "загрузка API с домена barsicc.github.io";
     await page.goto(siteUrl, { waitUntil: "domcontentloaded", timeout: 35_000 });
-    const referer = await apiResponse?.request().headerValue("referer");
+    const referer = await apiRequest?.headerValue("referer");
     refererMatches = Boolean(referer && new URL(referer).origin === new URL(siteUrl).origin);
     if (apiResponse?.status() !== 200 || !refererMatches) {
       throw new Error("Ответ JavaScript API или Referer не прошёл контроль.");
@@ -115,6 +142,7 @@ async function checkMap() {
       `HTTP ${apiResponse?.status() ?? "без ответа"}`,
       `Referer ${refererMatches ? "совпадает" : "не подтверждён"}`,
       apiNetworkError,
+      !apiResponse && await getApiResponse(scriptUrl),
     ].filter(Boolean).join(", ");
     throw new Error(`Проверка не прошла на шаге «${stage}» (${diagnostics}).`);
   } finally {
