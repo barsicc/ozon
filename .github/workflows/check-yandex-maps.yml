@@ -1,0 +1,35 @@
+name: Проверка JavaScript API Яндекс Карт
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/check-yandex-maps.yml
+      - tools/check_yandex_maps.cjs
+
+permissions:
+  contents: read
+
+jobs:
+  browser-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - name: Проверить наличие ключа
+        env:
+          YANDEX_MAPS_JS_API_KEY: ${{ secrets.YANDEX_MAPS_JS_API_KEY }}
+        run: |
+          if [ -z "$YANDEX_MAPS_JS_API_KEY" ]; then
+            echo "::error::Секрет YANDEX_MAPS_JS_API_KEY отсутствует."
+            exit 1
+          fi
+      - name: Установить браузер для проверки
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Открыть карту и проверить контрольную метку
+        env:
+          YANDEX_MAPS_JS_API_KEY: ${{ secrets.YANDEX_MAPS_JS_API_KEY }}
+        run: node tools/check_yandex_maps.cjs
