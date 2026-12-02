@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карта мини-складов — интерактивный мокап</title>
+<style>
+:root{color-scheme:light;--ink:#172a27;--muted:#526963;--line:#dce7e1;--green:#006451;--green-light:#e4f2eb;--paper:#f8fbf8}
+*{box-sizing:border-box}
+body{margin:0;background:#e8efe9;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #337ead;outline-offset:3px}
+.workspace{min-height:100vh;display:grid;grid-template-columns: minmax(340px,440px) minmax(250px,320px);gap:clamp(36px,7vw,100px);align-items:center;justify-content:center;padding:32px}
+.phone{height:min(820px,calc(100dvh - 64px));min-height:620px;position:relative;overflow:hidden;border:1px solid #c9d8d0;border-radius:32px;background:#dce8df;isolation:isolate;box-shadow:0 24px 70px #163a3025}
+.map{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+.map:active{cursor:grabbing}.map canvas{display:block;width:100%;height:100%}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border:2px solid white;border-radius:14px;background:var(--green);box-shadow:0 4px 10px #173a3740;color:white;display:grid;place-items:center}
+.pin.current{background:#123a33;outline:3px solid #64ccb1;width:44px;height:44px;z-index:2}
+.me{position:absolute;transform:translate(-50%,-50%);width:19px;height:19px;border:3px solid white;background:#2375de;border-radius:50%;box-shadow:0 0 0 8px #2375de22}
+.top{position:absolute;top:15px;left:15px;right:15px;display:grid;gap:8px;z-index:3}
+.search{display:flex;align-items:center;gap:10px;padding:0 11px 0 15px;height:52px;background:#fff;border:1px solid #e6eee9;border-radius:16px;box-shadow:0 5px 20px #243a3422}
+.search input{width:100%;min-width:0;border:0;background:transparent;color:var(--ink);padding:10px 0}
+.search svg{flex:none;color:#4b6c61}
+.clear{border:0;background:none;color:var(--muted);height:34px;width:34px;font-size:23px}
+.region{justify-self:start;margin-left:2px;background:#fff;border:0;border-radius:999px;padding:7px 13px;color:#294a43;font-weight:650;font-size:14px;box-shadow:0 3px 12px #243a341d}
+.results{position:absolute;top:65px;left:0;right:0;max-height:300px;overflow:auto;background:white;border-radius:17px;padding:5px;box-shadow:0 10px 24px #243a3428}
+.results button,.row{width:100%;text-align:left;background:white;border:0;border-radius:11px;padding:11px 12px}
+.results button:hover,.row:hover{background:#edf5ee}
+.results strong,.row strong{display:block;font-size:16px}.results small,.row small{display:block;margin-top:3px;color:var(--muted);font-size:13px}
+.results p{margin:12px}
+.controls{position:absolute;z-index:3;right:14px;bottom:15px;display:flex;gap:8px;align-items:center}
+.geo,.slice{height:48px;border:1px solid #e4eee7;background:#fff;box-shadow:0 4px 18px #21393125}
+.geo{width:48px;display:grid;place-items:center;border-radius:16px;color:var(--green)}
+.slice{border-radius:999px;padding:0 16px;font-weight:650}
+.sheet{position:absolute;bottom:0;left:0;right:0;padding:19px 18px max(16px,env(safe-area-inset-bottom));background:#fff;border-radius:25px 25px 0 0;box-shadow:0 -4px 28px #193c3329;z-index:2}
+.sheet[hidden],.results[hidden],[hidden]{display:none!important}
+.sheet h1{font-size:23px;line-height:1.13;margin:0 35px 7px 0;letter-spacing:-.03em}
+.sheet p{margin:0 0 14px;color:#365249;font-size:15px;line-height:1.36;overflow-wrap:anywhere}
+.close{position:absolute;top:13px;right:13px;width:38px;height:38px;border:0;border-radius:50%;background:#eef4ef;font-size:23px;line-height:1}
+.actions{display:grid;gap:8px}
+.primary,.secondary{width:100%;border-radius:12px;min-height:45px;padding:9px 10px;font-weight:700}
+.primary{border:1px solid var(--green);background:var(--green);color:white}
+.secondary{border:1px solid #b9d1c5;background:#fff;color:var(--green)}
+.list{max-height:250px;overflow:auto;margin-top:10px}
+.notice{position:absolute;z-index:6;left:15px;right:15px;top:77px;background:#123a32;color:#fff;border-radius:13px;padding:11px 14px;box-shadow:0 4px 16px #0e211d32}
+aside{align-self:center}
+aside h2{margin:0 0 12px;font-size:37px;line-height:1.02;letter-spacing:-.055em;font-weight:720}
+aside p{color:#426057;margin:0 0 17px}
+.aside-btn{display:block;text-align:left;width:100%;margin:7px 0;background:#f8fbf8;border:1px solid #c1d5ca;border-radius:13px;padding:11px 13px;font-weight:660}
+.aside-btn:hover{background:#dcefe5}.note{font-size:14px;margin-top:15px}
+dialog{width:min(360px,calc(100% - 32px));margin:auto;border:0;border-radius:23px;padding:22px;box-shadow:0 16px 70px #152b2a57}
+dialog::backdrop{background:#122c2678}dialog h2{margin:0 0 8px;font-size:22px}dialog p{margin:0 0 16px;color:var(--muted)}
+@media(max-width:720px){.workspace{display:block;padding:0}.phone{height:calc(100dvh - 60px);min-height:430px;border:0;border-radius:0;box-shadow:none}.top{top:max(12px,env(safe-area-inset-top));left:12px;right:12px}aside{padding:22px 18px}aside h2{font-size:27px}}
+</style></head>
+<body><main class="workspace">
+<section class="phone" aria-label="Мобильная карта складов">
+<div class="map" id="map"><canvas id="canvas" tabindex="0" aria-label="Схема района. Клавиши со стрелками перемещают карту"></canvas><div class="pins" id="pins"></div></div>
+<header class="top">
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.5 4.5"/></svg><input id="query" type="search" autocomplete="off" placeholder="Название склада или адрес" aria-label="Название склада или адрес"><button class="clear" id="clear" type="button" aria-label="Очистить поиск" hidden>×</button></label>
+<div class="region">Москва и область</div>
+<div class="results" id="results" hidden></div></header>
+<div class="controls" id="controls"><button id="slice" class="slice" type="button">Склады на карте</button><button id="geo" class="geo" type="button" title="Моё местоположение" aria-label="К моему местоположению"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg></button></div>
+<div class="notice" id="notice" role="status" hidden></div>
+<section class="sheet" id="sheet" aria-label="Карточка склада" hidden><button class="close" id="close" type="button" aria-label="Закрыть карточку">×</button><h1 id="storeName"></h1><p id="address"></p><p id="precision" hidden>Точка на карте уточняется.</p><div class="actions"><button id="copy" class="primary" type="button">Скопировать адрес</button><button id="route" class="secondary" type="button">Построить маршрут</button></div></section>
+<section class="sheet" id="listSheet" aria-label="Склады на карте" hidden><button class="close" id="closeList" type="button" aria-label="Закрыть список">×</button><h1>Склады на карте</h1><div class="list" id="visibleList"></div></section>
+</section>
+<aside aria-label="Управление мокапом">
+<h2>Карта мини-складов</h2>
+<p>Сдвинь карту, выбери склад, скопируй адрес. Затем проверь, что карточка сохраняется, когда ты возвращаешься из Ozon.</p>
+<button class="aside-btn" id="simulateOzon" type="button">Сымитировать переход в Ozon</button>
+<button class="aside-btn" id="restart" type="button">Открыть сайт заново</button>
+<p class="note">Мокап. Адреса из каталога, точки на схеме условные. Геопозиция и переходы между приложениями имитируются.</p>
+</aside>
+</main>
+<dialog id="sim"><h2 id="simTitle"></h2><p id="simDescription"></p><form method="dialog"><button class="primary">Вернуться к карте</button></form></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $("canvas"), ctx = canvas.getContext("2d");
+const me = { x: 468, y: 536 };
+const stores = [
+  { name: "Нежинская", address: "119517, г Москва, вн.тер.г. муниципальный округ Очаково-Матвеевское, ул Нежинская, д. 6 к. 1", x: 507, y: 620 },
+  { name: "Славянский", address: "121352 Москва, Славянский бул.9 к1", x: 385, y: 495 },
+  { name: "Мичуринский", address: "119192, г Москва, вн.тер.г. муниципальный округ Раменки, пр-кт Мичуринский, д. 54 к. 2", x: 588, y: 695 },
+  { name: "Сетунь", address: "121354, Россия, Москва г, муниципальный округ Можайский вн.тер.г., Можайское ш., д. 39", x: 290, y: 390 },
+  { name: "Мазиловский", address: "121433, г Москва, вн.тер.г. муниципальный округ Фили-Давыдково, ул Малая Филёвская, д. 13", x: 471, y: 330 },
+  { name: "Ломоносовский проспект", address: "119330, г Москва, вн.тер.г. муниципальный округ Раменки, ул Дружбы, д. 10А" }
+];
+let center = { ...me }, size = { w: 0, h: 0 }, selected = null, drag, noticeTimeout;
+const icon = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9 12 4l9 5v11H3Z"/><path d="M9 20v-7h6v7M3 9h18"/></svg>';
+const major = [
+  [[-90,710],[220,604],[435,541],[665,508],[1090,410]],
+  [[265,-40],[302,199],[358,386],[427,654],[473,1100]],
+  [[-30,308],[267,341],[455,435],[650,566],[810,760],[1020,970]],
+  [[614,-90],[585,220],[608,440],[683,770],[820,1100]]
+];
+function stroke(pts,color,width){
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>ctx.lineTo(...p));
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke();
+}
+function park(points){
+  ctx.beginPath();ctx.moveTo(...points[0]);points.slice(1).forEach(p=>ctx.lineTo(...p));ctx.closePath();
+  ctx.fillStyle="#c6dfca";ctx.fill();
+}
+function drawMap(){
+  const ratio = Math.min(2,window.devicePixelRatio || 1), frame = canvas.getBoundingClientRect();
+  if (frame.width !== size.w || frame.height !== size.h) {
+    size={w:frame.width,h:frame.height};canvas.width=frame.width*ratio;canvas.height=frame.height*ratio;
+  }
+  ctx.setTransform(ratio,0,0,ratio,ratio*(size.w/2-center.x),ratio*(size.h/2-center.y));
+  ctx.fillStyle="#e8eee6";ctx.fillRect(-1200,-1300,3600,3900);
+  for(let col=-8;col<24;col++){
+    for(let row=-13;row<32;row++){
+      const left = col*49 + row*8, top = row*44 - col*6;
+      ctx.fillStyle=(col+row)%4===0?"#dce8d9":"#dde6dc";
+      ctx.fillRect(left+7,top+7,32+(Math.abs(col+row)%5),25+(Math.abs(row)%6));
+    }
+  }
+  park([[72,473],[181,429],[252,523],[225,630],[111,676],[62,566]]);
+  park([[678,173],[800,146],[859,260],[800,427],[700,380],[652,273]]);
+  park([[515,783],[676,737],[776,824],[738,998],[543,1033],[476,908]]);
+  ctx.beginPath();ctx.moveTo(1130,-190);ctx.bezierCurveTo(520,25,778,176,914,277);ctx.bezierCurveTo(1070,409,748,468,806,646);ctx.bezierCurveTo(855,766,1070,859,941,1142);
+  ctx.strokeStyle="#b6dadd";ctx.lineWidth=48;ctx.stroke();
+  for(let i=-12;i<28;i++){
+    stroke([[-500,i*44+56],[150,i*44+22],[525,i*44-29],[1130,i*44-104]],"#f7f8f2",4);
+    stroke([[i*49-122,-250],[i*49+27,460],[i*49+185,1120]],"#f7f8f2",4);
+  }
+  major.forEach(road=>{stroke(road,"#cfd9cf",13);stroke(road,"#fafbf5",10)});
+  ctx.fillStyle="#62796f";ctx.font="12px system-ui";ctx.fillText("Славянский бульвар",304,518);ctx.fillText("Нежинская улица",521,594);ctx.fillText("Раменки",555,771);ctx.fillText("Можайское шоссе",189,375);ctx.fillText("Фили-Давыдково",419,282);
+}
+function screen(item){return { x:item.x-center.x+size.w/2, y:item.y-center.y+size.h/2 };}
+function visible(item){if(item.x===undefined)return false;const p=screen(item);return p.x>10&&p.x<size.w-10&&p.y>54&&p.y<size.h-20;}
+const pins = stores.map(item => {
+  if(item.x===undefined)return null;
+  const button = document.createElement("button");button.type="button";button.className="pin";button.innerHTML=icon;button.title=item.name;
+  button.setAttribute("aria-label",item.name);button.addEventListener("click",()=>selectStore(item,false));
+  $("pins").append(button);return button;
+});
+const dot = document.createElement("span");dot.className="me";dot.title="Моё местоположение";$("pins").append(dot);
+function render() {
+  drawMap();
+  stores.forEach((item,index)=>{
+    const button=pins[index];if(!button)return;
+    const pos=screen(item);button.hidden=!visible(item);button.style.left=pos.x+"px";button.style.top=pos.y+"px";
+    button.classList.toggle("current",item===selected);button.setAttribute("aria-pressed",String(item===selected));
+  });
+  const point=screen(me);dot.style.left=point.x+"px";dot.style.top=point.y+"px";dot.hidden=!visible(me);
+  $("slice").textContent="На карте: "+stores.filter(visible).length;
+  placeControls();
+}
+function placeControls() {
+  const panel = !$("sheet").hidden ? $("sheet") : !$("listSheet").hidden ? $("listSheet") : null;
+  $("controls").style.bottom=(panel?panel.offsetHeight+12:15)+"px";$("slice").hidden=Boolean(panel);
+}
+function makeRow(store, action) {
+  const button=document.createElement("button"), name=document.createElement("strong"), address=document.createElement("small");
+  button.type="button";button.className="row";name.textContent=store.name;address.textContent=store.address;
+  button.append(name,address);button.addEventListener("click",action);return button;
+}
+function selectStore(store, move) {
+  selected=store;$("results").hidden=true;$("listSheet").hidden=true;$("sheet").hidden=false;
+  $("storeName").textContent=store.name;$("address").textContent=store.address;
+  $("route").hidden=store.x===undefined;$("precision").hidden=store.x!==undefined;
+  if(move&&store.x!==undefined)center={x:store.x,y:store.y+60};
+  render();
+}
+function closePanels() {
+  selected=null;$("sheet").hidden=true;$("listSheet").hidden=true;render();
+}
+function toast(text){
+  clearTimeout(noticeTimeout);$("notice").textContent=text;$("notice").hidden=false;
+  noticeTimeout=setTimeout(()=>$("notice").hidden=true,2400);
+}
+function updateSearch(){
+  const term=$("query").value.trim().toLocaleLowerCase("ru");$("clear").hidden=!term;
+  $("results").replaceChildren();$("results").hidden=!term;if(!term)return;
+  const matches=stores.filter(x=>(x.name+" "+x.address).toLocaleLowerCase("ru").includes(term));
+  if(!matches.length){const empty=document.createElement("p");empty.textContent="Склады не найдены";$("results").append(empty);}
+  matches.forEach(x=>$("results").append(makeRow(x,()=>{$("query").blur();selectStore(x,true);})));
+}
+$("query").addEventListener("input",updateSearch);
+$("query").addEventListener("focus",updateSearch);
+$("query").addEventListener("keydown",event=>{if(event.key==="Escape")$("results").hidden=true;});
+$("clear").addEventListener("click",()=>{$("query").value="";updateSearch();$("query").focus();});
+$("close").addEventListener("click",closePanels);$("closeList").addEventListener("click",closePanels);
+$("map").addEventListener("pointerdown",e=>{
+  if(e.target!==canvas)return;
+  $("results").hidden=true;drag={x:e.clientX,y:e.clientY,center:{...center}};canvas.setPointerCapture(e.pointerId);
+});
+$("map").addEventListener("pointermove",e=>{
+  if(!drag)return;
+  center={x:Math.min(850,Math.max(120,drag.center.x+drag.x-e.clientX)),y:Math.min(900,Math.max(130,drag.center.y+drag.y-e.clientY))};render();
+});
+["pointerup","pointercancel","lostpointercapture"].forEach(name=>canvas.addEventListener(name,()=>{drag=null;}));
+canvas.addEventListener("keydown",e=>{
+  const delta={ArrowLeft:[-35,0],ArrowRight:[35,0],ArrowUp:[0,-35],ArrowDown:[0,35]}[e.key];if(!delta)return;
+  e.preventDefault();center.x+=delta[0];center.y+=delta[1];render();
+});
+$("geo").addEventListener("click",()=>{center={...me};$("results").hidden=true;render();});
+$("slice").addEventListener("click",()=>{
+  if(!$("listSheet").hidden){closePanels();return;}
+  selected=null;$("sheet").hidden=true;$("listSheet").hidden=false;
+  const inView=stores.filter(visible);
+  $("visibleList").replaceChildren(...inView.map(x=>makeRow(x,()=>selectStore(x,false))));
+  if(!inView.length)$("visibleList").textContent="Здесь нет складов";
+  render();
+});
+$("copy").addEventListener("click",async()=>{
+  if(!selected)return;
+  try { await navigator.clipboard.writeText(selected.address);toast("Адрес скопирован"); }
+  catch {
+    const range=document.createRange(),selection=window.getSelection();
+    range.selectNodeContents($("address"));selection.removeAllRanges();selection.addRange(range);
+    if(document.execCommand("copy")){selection.removeAllRanges();toast("Адрес скопирован");}
+    else toast("Адрес выделен. Скопируй его через меню браузера.");
+  }
+});
+function showSimulation(title,text){$("simTitle").textContent=title;$("simDescription").textContent=text;$("sim").showModal();}
+$("route").addEventListener("click",()=>{if(selected)showSimulation("Яндекс Карты","Пункт назначения: "+selected.name+". "+selected.address);});
+$("simulateOzon").addEventListener("click",()=>showSimulation("Проверка ассортимента в Ozon","Вернись к карте и проверь, что выбранная точка осталась на месте."));
+$("restart").addEventListener("click",()=>{center={...me};$("query").value="";updateSearch();closePanels();});
+new ResizeObserver(render).observe($("map"));
+if(location.hash==="#card")selectStore(stores[0],false);else render();
+</script></body></html>
