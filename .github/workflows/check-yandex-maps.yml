@@ -25,10 +25,8 @@ jobs:
             echo "::error::Секрет YANDEX_MAPS_JS_API_KEY отсутствует."
             exit 1
           fi
-      - name: Установить браузер для проверки
-        run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
-          npx playwright install --with-deps chromium
+      - name: Подготовить Playwright для установленного Chrome
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
       - name: Открыть карту и проверить контрольную метку
         env:
           YANDEX_MAPS_JS_API_KEY: ${{ secrets.YANDEX_MAPS_JS_API_KEY }}

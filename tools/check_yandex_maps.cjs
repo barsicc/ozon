@@ -49,12 +49,12 @@ async function checkMap() {
   scriptUrl.searchParams.set("apikey", apiKey);
   scriptUrl.searchParams.set("lang", "ru_RU");
 
-  let stage = "запуск Chromium";
+  let stage = "запуск Chrome";
   let apiResponse;
   let apiNetworkError;
   let refererMatches;
-  const browser = await chromium.launch().catch(() => {
-    throw new Error("Не удалось запустить Chromium.");
+  const browser = await chromium.launch({ channel: "chrome" }).catch(() => {
+    throw new Error("Не удалось запустить Chrome.");
   });
   try {
     const page = await browser.newPage({ viewport: { width: 1000, height: 750 } });
