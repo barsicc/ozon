@@ -40,13 +40,13 @@ function testPage(scriptUrl) {
 </html>`;
 }
 
-async function getApiResponse(scriptUrl) {
+async function getApiResponse(scriptUrl, origin) {
   try {
     const response = await fetch(scriptUrl, {
-      headers: { referer: `${new URL(siteUrl).origin}/` },
+      headers: { referer: `${origin}/` },
       signal: AbortSignal.timeout(8_000),
     });
-    const status = `прямой запрос HTTP ${response.status}`;
+    const status = `${new URL(origin).hostname}: HTTP ${response.status}`;
     const contentType = response.headers.get("content-type") ?? "";
     if (!contentType.includes("json")) {
       await response.body?.cancel();
@@ -59,7 +59,7 @@ async function getApiResponse(scriptUrl) {
     if (/referer|referrer|whitelist|domain/i.test(body)) return `${status}, ограничение по домену`;
     return `${status}, JSON вместо JavaScript`;
   } catch {
-    return "прямой запрос без ответа";
+    return `${new URL(origin).hostname}: нет ответа`;
   }
 }
 
@@ -138,11 +138,15 @@ async function checkMap() {
     }
   } catch {
     // Ошибки браузера могут содержать полный URL с ключом.
+    const probes = apiResponse ? [] : await Promise.all([
+      getApiResponse(scriptUrl, new URL(siteUrl).origin),
+      getApiResponse(scriptUrl, "http://localhost:38672"),
+    ]);
     const diagnostics = [
       `HTTP ${apiResponse?.status() ?? "без ответа"}`,
       `Referer ${refererMatches ? "совпадает" : "не подтверждён"}`,
       apiNetworkError,
-      !apiResponse && await getApiResponse(scriptUrl),
+      ...probes,
     ].filter(Boolean).join(", ");
     throw new Error(`Проверка не прошла на шаге «${stage}» (${diagnostics}).`);
   } finally {
