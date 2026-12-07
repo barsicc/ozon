@@ -450,7 +450,10 @@ geolocate.addEventListener("click", () => geolocateMap(true));
 for (const [button, direction] of [[zoomIn, 1], [zoomOut, -1]]) {
   button.addEventListener("click", () => {
     ++interaction;
-    map.setZoom(Math.max(0, Math.min(23, map.getZoom() + direction)), { checkZoomRange: true });
+    map.setZoom(Math.max(0, Math.min(23, map.getZoom() + direction)), {
+      checkZoomRange: true,
+      useMapMargin: true,
+    });
   });
 }
 window.addEventListener("pagehide", saveTabState);

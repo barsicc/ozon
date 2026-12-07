@@ -122,12 +122,12 @@ async function checkRelease() {
       const verifiedUrl = new URL(await page.locator("#route").getAttribute("href"));
       assert.equal(verifiedUrl.searchParams.get("rtext"), "~" + verified.position.join(","));
       stage = `${label}: зум кнопкой`;
-      await page.locator("#close-card").click();
       const markerZoom = (await readView(page)).zoom;
       for (let zoom = markerZoom; zoom < 18; zoom += 1) {
         await page.locator("#zoom-in").click();
         await waitForView(page, zoom, "greater");
       }
+      await page.locator("#close-card").click();
       stage = `${label}: обычная метка на уровне зума 18`;
       const marker = page.locator(`.warehouse-pin[data-warehouse-id="${verified.id}"]`);
       await marker.waitFor({ timeout: 10000 });
