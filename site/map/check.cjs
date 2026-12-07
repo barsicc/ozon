@@ -39,6 +39,43 @@ async function pinch(page, context) {
   }
 }
 
+async function pan(page, context, mobile) {
+  const box = await page.locator("#map").boundingBox();
+  const start = Math.round(box.width * 0.32);
+  const finish = Math.round(box.width * 0.67);
+  const y = Math.round(box.height * 0.43);
+  if (!mobile) {
+    await page.mouse.move(start, y);
+    await page.mouse.down();
+    await page.mouse.move(finish, y, { steps: 10 });
+    await page.mouse.up();
+    return;
+  }
+  const client = await context.newCDPSession(page);
+  try {
+    await client.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: start, y }] });
+    for (let step = 1; step <= 10; step++) {
+      const x = Math.round(start + (finish - start) * step / 10);
+      await client.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y }] });
+      await new Promise((resolve) => setTimeout(resolve, 32));
+    }
+    await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  } finally {
+    await client.detach();
+  }
+}
+
+async function settledView(page) {
+  let previous;
+  for (let attempt = 0; attempt < 15; attempt++) {
+    const view = await readView(page);
+    if (JSON.stringify(view) === JSON.stringify(previous)) return view;
+    previous = view;
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+  throw new Error("Положение карты продолжает меняться");
+}
+
 async function checkRelease() {
   const buildDir = mkdtempSync(join(tmpdir(), "ozon-map-check-"));
   let browser;
@@ -143,6 +180,23 @@ async function checkRelease() {
       await page.locator("#geolocate").click();
       await waitForView(page, 14, "equal");
 
+      stage = `${label}: ручное смещение карты`;
+      const located = await settledView(page);
+      await pan(page, context, mobile);
+      await page.waitForFunction(({ stateKey, center }) => {
+        const view = JSON.parse(sessionStorage.getItem(stateKey))?.view;
+        return Math.abs(view.center[1] - center[1]) > 0.0005;
+      }, { stateKey, center: located.center }, { timeout: 10000 });
+      const panned = await settledView(page);
+      assert.equal(panned.zoom, located.zoom);
+      assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
+      const otherTab = await context.newPage();
+      await otherTab.bringToFront();
+      await page.bringToFront();
+      assert.deepEqual(await readView(page), panned);
+      assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
+      await otherTab.close();
+
       stage = `${label}: копирование длинного адреса и переход к маршруту`;
       await search.fill(longest.address);
       await page.locator(`#search-results button[data-id="${longest.id}"]`).click();
@@ -168,7 +222,7 @@ async function checkRelease() {
       assert.deepEqual(errors, []);
 
       await context.close();
-      console.log(`${label}: API 2.1 и тайл, проверенная метка, геопозиция, зум, копирование и маршрут, сохранение вкладки.`);
+      console.log(`${label}: API 2.1 и тайл, проверенная метка, геопозиция, зум и сдвиг карты, копирование и маршрут, сохранение вкладки.`);
     }
   } catch {
     // Browser errors and network request URLs can contain the API key.
