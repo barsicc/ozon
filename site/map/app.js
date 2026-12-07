@@ -328,7 +328,7 @@ async function initMap() {
   const behavior = ["drag", "dblClickZoom", "multiTouch", "scrollZoom"];
   map = new ymaps.Map(mapElement, { ...(previousView ?? overview), controls: [], behaviors: behavior });
   pinLayout = ymaps.templateLayoutFactory.createClass(
-    '<span class="$[properties.pinClass]" data-warehouse-id="$[properties.warehouseId]"></span>'
+    '<span class="{{ properties.pinClass }}" data-warehouse-id="{{ properties.warehouseId }}"></span>'
   );
   clusterer = new ymaps.Clusterer({ clusterOpenBalloonOnClick: false, maxZoom: 17 });
   map.geoObjects.add(clusterer);

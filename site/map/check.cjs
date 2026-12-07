@@ -112,22 +112,32 @@ async function checkRelease() {
       const zoomed = await waitForView(page, initial.zoom, "greater");
       assert.ok(zoomed.zoom > initial.zoom);
 
-      stage = `${label}: проверенная метка склада`;
+      stage = `${label}: выбор склада из поиска`;
       const search = page.locator("#search");
       await search.fill(verified.address);
       await page.locator(`#search-results button[data-id="${verified.id}"]`).click();
-      await page.locator(`.warehouse-pin.is-selected[data-warehouse-id="${verified.id}"]`).waitFor();
+      stage = `${label}: отрисовка выбранной проверенной метки`;
+      await page.locator(`.warehouse-pin.is-selected[data-warehouse-id="${verified.id}"]`).waitFor({ timeout: 10000 });
       assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
       const verifiedUrl = new URL(await page.locator("#route").getAttribute("href"));
       assert.equal(verifiedUrl.searchParams.get("rtext"), "~" + verified.position.join(","));
+      stage = `${label}: зум кнопкой`;
       await page.locator("#close-card").click();
       const markerZoom = (await readView(page)).zoom;
       for (let zoom = markerZoom; zoom < 18; zoom += 1) {
         await page.locator("#zoom-in").click();
         await waitForView(page, zoom, "greater");
       }
-      await page.locator(`.warehouse-pin[data-warehouse-id="${verified.id}"]`).click();
+      stage = `${label}: нажатие на проверенную метку на карте`;
+      const marker = page.locator(`.warehouse-pin[data-warehouse-id="${verified.id}"]`);
+      await marker.waitFor({ timeout: 10000 });
+      const box = await marker.boundingBox();
+      const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+      if (mobile) await page.touchscreen.tap(x, y);
+      else await page.mouse.click(x, y);
+      await page.locator("#warehouse-card").waitFor({ timeout: 10000 });
       assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
+      stage = `${label}: кнопка геопозиции`;
       await page.locator("#geolocate").click();
       await waitForView(page, 14, "equal");
 
