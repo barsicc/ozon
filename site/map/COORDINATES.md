@@ -1,0 +1,44 @@
+# Координаты складов
+
+Координаты в `coordinates.json` получены из данных © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Набор координат распространяется по [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), которая разрешает хранение и публикацию с указанием авторства и при соблюдении условий лицензии. Источник списка складов и исходных адресов — каталог Ozon Job из `ozon-job/ozon-catalog-20261201-003739/warehouses.csv`.
+
+## Покрытие
+
+| Регион каталога | С проверенными координатами | В каталоге |
+| --- | ---: | ---: |
+| Москва и Московская область | 202 | 262 |
+| Санкт-Петербург и Ленинградская область | 39 | 92 |
+| Челябинская область | 14 | 14 |
+| Свердловская область | 10 | 12 |
+| Тюменская область | 6 | 7 |
+| Республика Татарстан | 2 | 3 |
+| Пермский край | 1 | 9 |
+| Остальные регионы | 0 | 76 |
+| **Всего** | **274** | **475** |
+
+201 запись пока доступна через поиск и карточку адреса. Для части регионов доступные выгрузки не покрывали нужные населённые пункты. При разночтении корпуса, строения или литеры либо при нескольких подходящих зданиях запись оставляли без точки до уточнения. Например, точное совпадение номера 50 на улице Уральских Рабочих из выгрузки Екатеринбурга оказалось за городской границей, поэтому точку не добавили.
+
+## Проверка и формат
+
+Ключ в JSON обозначает порядковый номер записи в исходном CSV, начиная с 1 без строки заголовка. Поле `address` хранит исходный адрес для сверки при сборке, `lat` и `lon` содержат координаты WGS 84, `osmAddress` — адрес, использованный для сопоставления, `source` — ссылку на объект OpenStreetMap или на опубликованную таблицу, `snapshot` — идентификатор выгрузки. Поля `osmVersion` и `osmPostcode` заполнены при наличии в выбранных данных. SHA-256 исходного CSV `e01d34f7a0dfe890855c44913cb424405a2b123288c06c4b4fdd6a6c1a5b5567`.
+
+При сопоставлении проверяли населённый пункт, улицу и полный номер, сохраняя различия между дробными номерами, корпусами, строениями и литерами. Населённые пункты проверяли по тегам адреса или по административным границам OpenStreetMap. Там, где у объекта не было тега города, для ряда адресов проверили соседние адреса с указанием города. Для зданий с полигоном брали точку внутри контура, для адресных точек — координаты объекта OpenStreetMap. Проверка относится к зданию по адресу из каталога, вход и место разгрузки требуют отдельного уточнения.
+
+Объект [ДС Ozon](https://www.openstreetmap.org/way/1165076025) на улице Адмирала Корнилова сопоставлен по адресу `37с8` и названию склада. Для Бестужевской улицы, 10 литера А и улицы Худякова, 12А каталог содержит по две записи, каждая пара относится к одному адресу и использует общую точку.
+
+## Выгрузки
+
+| `snapshot` | Источник |
+| --- | --- |
+| `moscow-hack25` | [Снимок Москвы в best_hack25](https://github.com/kalmykovgroup/best_hack25/blob/3c5db2a517e6e7b1bcfe9c45a3af06cf16afaa98/source/10-moscow.osm.pbf) |
+| `moscow-garbagequest` | [Снимок Москвы и части области от 30 августа 2021 в GarbageQuest](https://github.com/DuckMoleStudio/GarbageQuest/blob/86848e617c8050b637262f363b9614ff29649704/src/main/resources/RU-MOW.osm.pbf) |
+| `moscow-engineer-route-plan` | [Снимок области в engineer_route_plan](https://github.com/vseminoy/engineer_route_plan/blob/239d9d01561537626186de7ea87d7d877f86eafa/osrm/moscow-oblast.osm.pbf) |
+| `petersburg-20260925` | [Снимок BBBike от 25 сентября 2026 в GeoLogic-Monitor](https://github.com/kotafan1rich/GeoLogic-Monitor/blob/9e98e460874420412b9921c077bc702a0d886472/osrm/data/SanktPetersburg.osm.pbf) |
+| `petersburg-building-age` | [Снимок OpenStreetMap из SpbBuildingAgeMaps](https://github.com/MaxWellHays/SpbBuildingAgeMaps/blob/5cd15833a092513a2324ead138a0399c732a0f68/SpbBuildingAgeMaps/Resources/RU-SPE.osm.pbf) |
+| `tyumen-blocksnet` | [Снимок Тюмени в tyumen-blocksnet](https://github.com/axxlv/tyumen-blocksnet/blob/f8c00ef73372ba2bf1bc26784c9bd66ba4e78a83/examples/data_tyumen/refined/tyumen_refined.osm.pbf) |
+| `perm-population-mapping` | [Снимок объектов OpenStreetMap в population-mapping-perm](https://github.com/8MVR3/population-mapping-perm/blob/d53d46946acb26756402c0b6c34d8110d7b7495c/data/osm_test/pois_osm.geojson) |
+| `laroute-chelyabinsk` | [Таблица адресов Челябинска из OpenStreetMap в laRoute](https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json) |
+| `laroute-ekaterinburg` | [Таблица адресов Екатеринбурга из OpenStreetMap в laRoute](https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json) |
+| `laroute-kazan` | [Таблица адресов Казани из OpenStreetMap в laRoute](https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/kazan_addresses.json) |
+
+Дополнительная сверка границ проводилась по [полигонам OpenStreetMap в Russia_geojson_OSM](https://github.com/timurkanaz/Russia_geojson_OSM/tree/5af46d6dab9a502713611846892e4185f157dab7). Происхождение адресных таблиц указано в [описании laRoute](https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/README.md).

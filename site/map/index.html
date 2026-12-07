@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#e8efe9">
+  <title>Карта складов Ozon Fresh</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="warehouse-map" aria-label="Карта складов Ozon Fresh">
+    <div id="map" class="map-canvas" aria-label="Яндекс Карты"></div>
+
+    <header class="map-top">
+      <div class="map-filters">
+        <label class="filter search-filter">
+          <span class="icon icon-search" aria-hidden="true"></span>
+          <span class="visually-hidden">Поиск по названию или адресу</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="Название склада или адрес"
+            autocomplete="off"
+            enterkeyhint="search"
+            aria-controls="search-results"
+          >
+        </label>
+        <label class="filter region-filter">
+          <span class="visually-hidden">Регион</span>
+          <select id="region">
+            <option value="">Все регионы</option>
+          </select>
+          <span class="icon icon-chevron" aria-hidden="true"></span>
+        </label>
+      </div>
+      <ul id="search-results" class="search-results" aria-label="Результаты поиска" hidden></ul>
+      <p id="map-status" class="map-status" role="status">Загружаем карту…</p>
+    </header>
+
+    <div class="map-bottom">
+      <div class="map-tools">
+        <p class="map-identity">
+          <strong>Склады Ozon Fresh</strong>
+          <span>Неофициальная карта</span>
+          <a id="coordinate-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden>© OpenStreetMap</a>
+        </p>
+        <div class="map-controls" role="group" aria-label="Управление картой">
+          <div class="zoom-controls">
+            <button id="zoom-in" type="button" aria-label="Приблизить" disabled>
+              <span class="icon icon-plus" aria-hidden="true"></span>
+            </button>
+            <button id="zoom-out" type="button" aria-label="Отдалить" disabled>
+              <span class="icon icon-minus" aria-hidden="true"></span>
+            </button>
+          </div>
+          <button id="geolocate" type="button" aria-label="Моё местоположение" disabled>
+            <span class="icon icon-locate" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <section id="warehouse-card" class="warehouse-card" aria-labelledby="warehouse-name" hidden>
+        <header class="warehouse-header">
+          <h1 id="warehouse-name" tabindex="-1"></h1>
+          <button id="close-card" type="button" aria-label="Закрыть карточку">
+            <span class="icon icon-close" aria-hidden="true"></span>
+          </button>
+        </header>
+        <p id="warehouse-address" class="warehouse-address"></p>
+        <p id="warehouse-note" class="warehouse-note" hidden></p>
+        <div class="warehouse-actions">
+          <button id="copy-address" class="action action-primary" type="button">Скопировать адрес</button>
+          <a id="route" class="action action-secondary" target="_blank" rel="noopener">Построить маршрут</a>
+        </div>
+      </section>
+    </div>
+    <div id="announcement" class="visually-hidden" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>

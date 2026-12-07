@@ -1,0 +1,2505 @@
+{
+  "1": {
+    "address": "119517, г Москва, вн.тер.г. муниципальный округ Очаково-Матвеевское, ул Нежинская, д. 6 к. 1",
+    "lat": 55.7096004,
+    "lon": 37.470771,
+    "source": "https://www.openstreetmap.org/way/52697542",
+    "osmAddress": "Нежинская улица, 6 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6
+  },
+  "2": {
+    "address": "121352 Москва, Славянский бул.9 к1",
+    "lat": 55.7263361,
+    "lon": 37.4677398,
+    "source": "https://www.openstreetmap.org/way/27568539",
+    "osmAddress": "Славянский бульвар, 9 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10
+  },
+  "3": {
+    "address": "ООО \"Интернет Решения\" 119361, г. Москва, Лобачевского ул., 114",
+    "lat": 55.6908924,
+    "lon": 37.47823,
+    "source": "https://www.openstreetmap.org/way/106296578",
+    "osmAddress": "Москва, улица Лобачевского, 114",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "4": {
+    "address": "119192, г Москва, вн.тер.г. муниципальный округ Раменки, пр-кт Мичуринский, д. 54 к. 2",
+    "lat": 55.6940282,
+    "lon": 37.4888311,
+    "source": "https://www.openstreetmap.org/way/29243266",
+    "osmAddress": "Мичуринский проспект, 54 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 8
+  },
+  "5": {
+    "address": "121374, г Москва, вн.тер.г. муниципальный округ Можайский, ул Красных Зорь, д. 19",
+    "lat": 55.7257294,
+    "lon": 37.4356433,
+    "source": "https://www.openstreetmap.org/way/642976065",
+    "osmAddress": "улица Красных Зорь, 19",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "6": {
+    "address": "121354, Россия, Москва г, муниципальный округ Можайский вн.тер.г., Можайское ш., д. 39",
+    "lat": 55.7172716,
+    "lon": 37.4139729,
+    "source": "https://www.openstreetmap.org/way/27709120",
+    "osmAddress": "Можайское шоссе, 39",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 16,
+    "osmPostcode": "121354"
+  },
+  "7": {
+    "address": "Россия, Москва, Сколковское шоссе, 27",
+    "lat": 55.7078035,
+    "lon": 37.4048501,
+    "source": "https://www.openstreetmap.org/way/27704647",
+    "osmAddress": "Москва, Сколковское шоссе, 27",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 9,
+    "osmPostcode": "121353"
+  },
+  "8": {
+    "address": "121433, г Москва, вн.тер.г. муниципальный округ Фили-Давыдково, ул Малая Филёвская, д. 13",
+    "lat": 55.7363822,
+    "lon": 37.4674495,
+    "source": "https://www.openstreetmap.org/way/253847794",
+    "osmAddress": "Малая Филёвская улица, 13",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 36
+  },
+  "9": {
+    "address": "119330, г Москва, вн.тер.г. муниципальный округ Раменки, ул Дружбы, д. 10А",
+    "lat": 55.7082177,
+    "lon": 37.5126754,
+    "source": "https://www.openstreetmap.org/way/37082824",
+    "osmAddress": "улица Дружбы, 10А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5
+  },
+  "10": {
+    "address": "121351, г. Москва, Молодогвардейская д.21к1",
+    "lat": 55.7332376,
+    "lon": 37.4210505,
+    "source": "https://www.openstreetmap.org/way/28091434",
+    "osmAddress": "Москва, Молодогвардейская улица, 21 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 9,
+    "osmPostcode": "127562"
+  },
+  "11": {
+    "address": "121615, г. Москва, вн.тер.г. муниципальный округ Кунцево, ш. Рублёвское, д. 20 к. 1",
+    "lat": 55.7424169,
+    "lon": 37.4298947,
+    "source": "https://www.openstreetmap.org/relation/2891575",
+    "osmAddress": "Москва, Рублёвское шоссе, 20 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5
+  },
+  "12": {
+    "address": "119602,Россия,Москва г,Никулинская ул,2,к. 1",
+    "lat": 55.6662013,
+    "lon": 37.463218,
+    "source": "https://www.openstreetmap.org/relation/7639816",
+    "osmAddress": "Никулинская улица, 2 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "13": {
+    "address": "119331,Россия,Москва г, Вернадского пр-кт д. 29",
+    "lat": 55.6815985,
+    "lon": 37.5163462,
+    "source": "https://www.openstreetmap.org/relation/7751611",
+    "osmAddress": "проспект Вернадского, 29",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 17,
+    "osmPostcode": "119331"
+  },
+  "14": {
+    "address": "121351, г. Москва, ул. Молодогвардейская, д. 61, стр. 20, на 1 этаже",
+    "lat": 55.7317255,
+    "lon": 37.3937557,
+    "source": "https://www.openstreetmap.org/way/29102814",
+    "osmAddress": "Москва, Молодогвардейская улица, 61 с20",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "15": {
+    "address": "119285, г Москва, вн.тер.г. муниципальный округ Раменки, ул Пырьева, д. 24",
+    "lat": 55.7295248,
+    "lon": 37.5269129,
+    "source": "https://www.openstreetmap.org/way/642976070",
+    "osmAddress": "улица Пырьева, 24",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "16": {
+    "address": "123423, г Москва, вн.тер.г. муниципальный округ Хорошево-Мневники, ул Нижние Мнёвники, д. 37А стр. 20",
+    "lat": 55.7527997,
+    "lon": 37.4546397,
+    "source": "https://www.openstreetmap.org/way/37728084",
+    "osmAddress": "улица Нижние Мнёвники, 37А с20",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "17": {
+    "address": "119526,Россия,Москва г,Вернадского пр-кт,105",
+    "lat": 55.6629217,
+    "lon": 37.4858607,
+    "source": "https://www.openstreetmap.org/way/29266329",
+    "osmAddress": "Москва, проспект Вернадского, 105",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 14,
+    "osmPostcode": "119526"
+  },
+  "18": {
+    "address": "119602, г Москва, вн.тер.г. муниципальный округ Тропарево-Никулино, ул Академика Анохина, д. 42 к. 2",
+    "lat": 55.6577215,
+    "lon": 37.467691,
+    "source": "https://www.openstreetmap.org/way/676327578",
+    "osmAddress": "улица Академика Анохина, 42 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "20": {
+    "address": "121087, г. Москва, Большая Филёвская, д.3",
+    "lat": 55.7517066,
+    "lon": 37.5141568,
+    "source": "https://www.openstreetmap.org/way/52242064",
+    "osmAddress": "Большая Филёвская улица, 3",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 44
+  },
+  "21": {
+    "address": "119618, г Москва, ш. Боровское, д. 6 к. 3",
+    "lat": 55.6578779,
+    "lon": 37.3981156,
+    "source": "https://www.openstreetmap.org/way/71912851",
+    "osmAddress": "Боровское шоссе, 6 к3",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6
+  },
+  "22": {
+    "address": "119571 Москва, Ленинский пр-кт, д.121/1 к2",
+    "lat": 55.6492594,
+    "lon": 37.4853324,
+    "source": "https://www.openstreetmap.org/way/283851863",
+    "osmAddress": "Москва, Ленинский проспект, 121/1 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "24": {
+    "address": "119334, г Москва, вн.тер.г. муниципальный округ Гагаринский, пр-кт Ленинский, д. 40",
+    "lat": 55.7037616,
+    "lon": 37.5701596,
+    "source": "https://www.openstreetmap.org/way/155217685",
+    "osmAddress": "Ленинский проспект, 40",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10,
+    "osmPostcode": "105120"
+  },
+  "25": {
+    "address": "123112, г.Москва, Пресненская наб, 4, стр. 1",
+    "lat": 55.7489035,
+    "lon": 37.5431578,
+    "source": "https://www.openstreetmap.org/way/1194365731",
+    "osmAddress": "Москва, Пресненская набережная, 4 с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "26": {
+    "address": "117630, г. Москва, Старокалужское шоссе, д. 62",
+    "lat": 55.6607079,
+    "lon": 37.5378452,
+    "source": "https://www.openstreetmap.org/relation/163593",
+    "osmAddress": "Старокалужское шоссе, 62",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 23
+  },
+  "27": {
+    "address": "121609, г. Москва, ул. Осенняя, д. 23",
+    "lat": 55.7668243,
+    "lon": 37.404125,
+    "source": "https://www.openstreetmap.org/way/28589295",
+    "osmAddress": "Осенняя улица, 23",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "28": {
+    "address": "123308 г. Москва, ул. Мневники, д.5",
+    "lat": 55.7725685,
+    "lon": 37.4976082,
+    "source": "https://www.openstreetmap.org/relation/10004460",
+    "osmAddress": "Москва, улица Мнёвники, 5",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6,
+    "osmPostcode": "123308"
+  },
+  "29": {
+    "address": "121059, г Москва, вн.тер.г. муниципальный округ Дорогомилово, ул Брянская, д. 2",
+    "lat": 55.7447857,
+    "lon": 37.5641865,
+    "source": "https://www.openstreetmap.org/way/37612525",
+    "osmAddress": "Москва, Брянская улица, 2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 17
+  },
+  "30": {
+    "address": "123154, г. Москва, Россия, Москва, улица Народного Ополчения, 21к1",
+    "lat": 55.7774285,
+    "lon": 37.4772226,
+    "source": "https://www.openstreetmap.org/way/27527417",
+    "osmAddress": "Москва, улица Народного Ополчения, 21 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 11,
+    "osmPostcode": "127562"
+  },
+  "31": {
+    "address": "143001, Московская область, г.о. Одинцовский, г Одинцово, ул Чистяковой, д. 3",
+    "lat": 55.6944089,
+    "lon": 37.3314066,
+    "source": "https://www.openstreetmap.org/way/39074574",
+    "osmAddress": "Одинцово, улица Чистяковой, 3",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 12
+  },
+  "32": {
+    "address": "119619, Москва, улица Авиаторов, 7к2",
+    "lat": 55.6411112,
+    "lon": 37.4013019,
+    "source": "https://www.openstreetmap.org/way/620287487",
+    "osmAddress": "Москва, улица Авиаторов, 7 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5,
+    "osmPostcode": "119619"
+  },
+  "33": {
+    "address": "117218, г. Москва, ул. Новочеремушкинская, 25",
+    "lat": 55.6807527,
+    "lon": 37.5789205,
+    "source": "https://www.openstreetmap.org/way/35036766",
+    "osmAddress": "Новочерёмушкинская улица, 25",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 12
+  },
+  "34": {
+    "address": "117418, г Москва, вн.тер.г. муниципальный округ Черемушки, ул Цюрупы, д. 28",
+    "lat": 55.6671964,
+    "lon": 37.5671244,
+    "source": "https://www.openstreetmap.org/way/39129713",
+    "osmAddress": "улица Цюрупы, 28",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "35": {
+    "address": "123103, Москва, проспект Маршала Жукова, 74к3",
+    "lat": 55.780817,
+    "lon": 37.45212,
+    "source": "https://www.openstreetmap.org/way/30081739",
+    "osmAddress": "проспект Маршала Жукова, 74 к3",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "36": {
+    "address": "Россия, Москва, улица Народного Ополчения, 29 корпус 2",
+    "lat": 55.781219,
+    "lon": 37.4781683,
+    "source": "https://www.openstreetmap.org/way/119917730",
+    "osmAddress": "улица Народного Ополчения, 29 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "37": {
+    "address": "119121, г. Москва, Плющиха ул., дом 42",
+    "lat": 55.7411713,
+    "lon": 37.5763858,
+    "source": "https://www.openstreetmap.org/way/35683139",
+    "osmAddress": "Москва, улица Плющиха, 42",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 13,
+    "osmPostcode": "119121"
+  },
+  "39": {
+    "address": "117133, г. Москва, Академика Варги 40А",
+    "lat": 55.6323934,
+    "lon": 37.479273,
+    "source": "https://www.openstreetmap.org/way/45934480",
+    "osmAddress": "Москва, улица Академика Варги, 40А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 9
+  },
+  "40": {
+    "address": "117342,г. Москва, ул. Введенского, д. 3, корп. 6",
+    "lat": 55.6466337,
+    "lon": 37.5463791,
+    "source": "https://www.openstreetmap.org/node/5773004405",
+    "osmAddress": "улица Введенского, 3 к6",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 1
+  },
+  "41": {
+    "address": "117449, Г.Москва, Большая Черёмушкинская ул, 2А, стр. 3",
+    "lat": 55.6921316,
+    "lon": 37.5986952,
+    "source": "https://www.openstreetmap.org/way/30385904",
+    "osmAddress": "Москва, Большая Черёмушкинская улица, 2А с3",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "43": {
+    "address": "115419, г. Москва, ул. Шаболовка , д. 65к1",
+    "lat": 55.7130528,
+    "lon": 37.6074963,
+    "source": "https://www.openstreetmap.org/way/607148628",
+    "osmAddress": "улица Шаболовка, 65 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "44": {
+    "address": "123242, г Москва, вн.тер.г. муниципальный округ Пресненский, ул Красная Пресня, д. 12",
+    "lat": 55.7616797,
+    "lon": 37.5729541,
+    "source": "https://www.openstreetmap.org/relation/6517553",
+    "osmAddress": "улица Красная Пресня, 12",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5
+  },
+  "45": {
+    "address": "119019, г.Москва, Новый Арбат ул, 21",
+    "lat": 55.7519164,
+    "lon": 37.5851324,
+    "source": "https://www.openstreetmap.org/relation/4237433",
+    "osmAddress": "Москва, улица Новый Арбат, 21",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2,
+    "osmPostcode": "119019"
+  },
+  "46": {
+    "address": "117461, г Москва, пр-кт Балаклавский, д. 52 к. 2",
+    "lat": 55.6492992,
+    "lon": 37.5684047,
+    "source": "https://www.openstreetmap.org/way/642976142",
+    "osmAddress": "Балаклавский проспект, 52 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "48": {
+    "address": "123557, г Москва, ул Пресненский Вал, д. 14",
+    "lat": 55.7668498,
+    "lon": 37.565948,
+    "source": "https://www.openstreetmap.org/way/104540507",
+    "osmAddress": "улица Пресненский Вал, 14",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "49": {
+    "address": "117152, г Москва, вн.тер.г. муниципальный округ Донской, пр-кт Севастопольский, д. 3Б",
+    "lat": 55.6927886,
+    "lon": 37.6092766,
+    "source": "https://www.openstreetmap.org/way/314731335",
+    "osmAddress": "Москва, Севастопольский проспект, 3Б",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6,
+    "osmPostcode": "117152"
+  },
+  "50": {
+    "address": "119634, Москва, Боровское шоссе д. 43к1",
+    "lat": 55.6387489,
+    "lon": 37.3579521,
+    "source": "https://www.openstreetmap.org/way/41278562",
+    "osmAddress": "Москва, Боровское шоссе, 43 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 12
+  },
+  "51": {
+    "address": "108802, г. Москва, вн.тер.г. муниципальный округ Коммунарка, ул. Адмирала Корнилова, д. 37 стр. 8",
+    "lat": 55.6115112,
+    "lon": 37.4488778,
+    "source": "https://www.openstreetmap.org/way/1165076025",
+    "osmAddress": "Мосрентген, улица Адмирала Корнилова, 37с8",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 1
+  },
+  "52": {
+    "address": "143005, Московская область, г Одинцово, ш Можайское, д. 76А",
+    "lat": 55.682687,
+    "lon": 37.2949286,
+    "source": "https://www.openstreetmap.org/way/97524338",
+    "osmAddress": "Можайское шоссе, 76А",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 4
+  },
+  "54": {
+    "address": "119634,Россия,Москва г,,,,Федосьино ул,12",
+    "lat": 55.6382494,
+    "lon": 37.337659,
+    "source": "https://www.openstreetmap.org/way/772142719",
+    "osmAddress": "улица Федосьино, 12",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 1
+  },
+  "55": {
+    "address": "123458, Москва, Таллинская ул., 10",
+    "lat": 55.7986849,
+    "lon": 37.3968471,
+    "source": "https://www.openstreetmap.org/way/37022195",
+    "osmAddress": "Москва, Таллинская улица, 10",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 9
+  },
+  "56": {
+    "address": "121500, г Москва, вн.тер.г. муниципальный округ Кунцево, ул Василия Ботылёва, д. 14А",
+    "lat": 55.7878615,
+    "lon": 37.3556944,
+    "source": "https://www.openstreetmap.org/way/24812177",
+    "osmAddress": "улица Василия Ботылёва, 14А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10
+  },
+  "57": {
+    "address": "117556, г. Москва, ул. Фруктовая, д.8к3",
+    "lat": 55.6617863,
+    "lon": 37.6165517,
+    "source": "https://www.openstreetmap.org/way/154331592",
+    "osmAddress": "Фруктовая улица, 8 к3",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "58": {
+    "address": "125167, г Москва, вн.тер.г. муниципальный округ Хорошевский, пр-кт Ленинградский, д. 47 стр. 3",
+    "lat": 55.7988433,
+    "lon": 37.5313595,
+    "source": "https://www.openstreetmap.org/way/129406265",
+    "osmAddress": "Ленинградский проспект, 47 с3",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6
+  },
+  "59": {
+    "address": "115432, г Москва, вн.тер.г. муниципальный округ Даниловский, б-р Братьев Весниных, д. 2",
+    "lat": 55.6988756,
+    "lon": 37.6386166,
+    "source": "https://www.openstreetmap.org/relation/14128824",
+    "osmAddress": "Москва, бульвар Братьев Весниных, 2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2,
+    "osmPostcode": "115432"
+  },
+  "60": {
+    "address": "123182, Г.Москва, Авиационная ул, 68, к. 4",
+    "lat": 55.8107805,
+    "lon": 37.455909,
+    "source": "https://www.openstreetmap.org/way/105589630",
+    "osmAddress": "Москва, Авиационная улица, 68 к4",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "61": {
+    "address": "123592, г Москва, вн.тер.г. муниципальный округ Строгино, б-р Строгинский, д. 1 к. 2",
+    "lat": 55.8057869,
+    "lon": 37.3968362,
+    "source": "https://www.openstreetmap.org/way/28970484",
+    "osmAddress": "Москва, Строгинский бульвар, 1 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 16
+  },
+  "62": {
+    "address": "117556, г Москва, вн.тер.г. муниципальный округ Нагорный, б-р Чонгарский, д. 3",
+    "lat": 55.6528635,
+    "lon": 37.6173997,
+    "source": "https://www.openstreetmap.org/way/46166508",
+    "osmAddress": "Чонгарский бульвар, 3",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "63": {
+    "address": "117588, г Москва, вн.тер.г. муниципальный округ Ясенево, б-р Литовский, д. 22",
+    "lat": 55.6119368,
+    "lon": 37.5377009,
+    "source": "https://www.openstreetmap.org/way/315490755",
+    "osmAddress": "Москва, Литовский бульвар, 22",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7,
+    "osmPostcode": "117593"
+  },
+  "64": {
+    "address": "115114, Москва, Летниковская улица, 18с1",
+    "lat": 55.7237128,
+    "lon": 37.6437048,
+    "source": "https://www.openstreetmap.org/way/192584393",
+    "osmAddress": "Летниковская улица, 18 с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "65": {
+    "address": "117648, г Москва, вн.тер.г. муниципальный округ Чертаново Северное, мкр. Северное Чертаново, д. 1А",
+    "lat": 55.6370076,
+    "lon": 37.5996904,
+    "source": "https://www.openstreetmap.org/way/192940378",
+    "osmAddress": "Москва, микрорайон Северное Чертаново, 1А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5
+  },
+  "66": {
+    "address": "115114, г Москва, ул Кожевническая, д. 1Б с 2",
+    "lat": 55.730925,
+    "lon": 37.6425853,
+    "source": "https://www.openstreetmap.org/way/696343848",
+    "osmAddress": "Кожевническая улица, 1Б с2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "68": {
+    "address": "115487, г. Москва, ул. Нагатинская д.16",
+    "lat": 55.678733,
+    "lon": 37.6429123,
+    "source": "https://www.openstreetmap.org/way/50344783",
+    "osmAddress": "Нагатинская улица, 16",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 16
+  },
+  "69": {
+    "address": "125315, г. Москва, Часовая ул. д11 стр.2",
+    "lat": 55.8083753,
+    "lon": 37.5300842,
+    "source": "https://www.openstreetmap.org/way/95614558",
+    "osmAddress": "Москва, Часовая улица, 11 с2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "70": {
+    "address": "127030 г Москва, ул Новослободская, д. 20",
+    "lat": 55.7823537,
+    "lon": 37.5986634,
+    "source": "https://www.openstreetmap.org/way/125667351",
+    "osmAddress": "Новослободская улица, 20",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 14
+  },
+  "71": {
+    "address": "143003, МО, Одинцово, ул. Маршала Неделина д.2",
+    "lat": 55.6798158,
+    "lon": 37.2690331,
+    "source": "https://www.openstreetmap.org/relation/2200487",
+    "osmAddress": "улица Маршала Неделина, 2",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 6
+  },
+  "72": {
+    "address": "101000, г Москва, вн.тер.г. муниципальный округ Басманный, проезд Лубянский, д. 7 стр. 1",
+    "lat": 55.7584939,
+    "lon": 37.6301583,
+    "source": "https://www.openstreetmap.org/relation/8642543",
+    "osmAddress": "Лубянский проезд, 7 с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "73": {
+    "address": "127015, Г.Москва, Бумажный проезд, 14, стр. 2",
+    "lat": 55.7897045,
+    "lon": 37.586928,
+    "source": "https://www.openstreetmap.org/relation/1278302",
+    "osmAddress": "Бумажный проезд, 14 с2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10
+  },
+  "74": {
+    "address": "127220, Москва, 1-я Квесисская улица, 18",
+    "lat": 55.7942278,
+    "lon": 37.5786706,
+    "source": "https://www.openstreetmap.org/relation/18481225",
+    "osmAddress": "Москва, 1-я Квесисская улица, 18",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 1
+  },
+  "75": {
+    "address": "115280 Москва ул. Мастеркова, д 4",
+    "lat": 55.7086926,
+    "lon": 37.6561314,
+    "source": "https://www.openstreetmap.org/way/32235308",
+    "osmAddress": "Москва, улица Мастеркова, 4",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 20,
+    "osmPostcode": "115280"
+  },
+  "76": {
+    "address": "117525, г Москва, вн.тер.г. муниципальный округ Чертаново Северное, ул Чертановская, д. 20 к. 2",
+    "lat": 55.6257591,
+    "lon": 37.595026,
+    "source": "https://www.openstreetmap.org/way/78183164",
+    "osmAddress": "Чертановская улица, 20 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10
+  },
+  "77": {
+    "address": "125171 г. Москва, 3-я Радиаторская улица д.11",
+    "lat": 55.8191267,
+    "lon": 37.4902656,
+    "source": "https://www.openstreetmap.org/relation/7894019",
+    "osmAddress": "3-я Радиаторская улица, 11",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3,
+    "osmPostcode": "125171"
+  },
+  "78": {
+    "address": "115487, Москва, ул. Академика Миллионщикова д.7 к 1",
+    "lat": 55.6719794,
+    "lon": 37.6517188,
+    "source": "https://www.openstreetmap.org/way/31663871",
+    "osmAddress": "улица Академика Миллионщикова, 7 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6
+  },
+  "79": {
+    "address": "108802, Россия, Москва г, муниципальный округ Коммунарка вн.тер.г., Прокшинский пр-кт, 5",
+    "lat": 55.5925864,
+    "lon": 37.4296761,
+    "source": "https://www.openstreetmap.org/relation/18660168",
+    "osmAddress": "Прокшинский проспект, 5",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "80": {
+    "address": "109240 Москва Берников пер 2",
+    "lat": 55.7488613,
+    "lon": 37.6494824,
+    "source": "https://www.openstreetmap.org/way/642976367",
+    "osmAddress": "Берников переулок, 2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "81": {
+    "address": "117463, Москва, улица Паустовского, 8к1",
+    "lat": 55.5990533,
+    "lon": 37.5382999,
+    "source": "https://www.openstreetmap.org/way/46559834",
+    "osmAddress": "улица Паустовского, 8 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10
+  },
+  "82": {
+    "address": "115432, г Москва, вн.тер.г. муниципальный округ Даниловский, пр-кт Андропова, д. 8",
+    "lat": 55.6959371,
+    "lon": 37.6651129,
+    "source": "https://www.openstreetmap.org/way/66587780",
+    "osmAddress": "проспект Андропова, 8",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 47
+  },
+  "84": {
+    "address": "117587,Россия,Москва г,Кировоградская ул,9,к. 1",
+    "lat": 55.6256525,
+    "lon": 37.6122534,
+    "source": "https://www.openstreetmap.org/way/37977414",
+    "osmAddress": "Москва, Кировоградская улица, 9 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10,
+    "osmPostcode": "117587"
+  },
+  "86": {
+    "address": "115470, г Москва, Нагатинская наб, д. 34",
+    "lat": 55.684731,
+    "lon": 37.66919,
+    "source": "https://www.openstreetmap.org/way/30858422",
+    "osmAddress": "Нагатинская набережная, 34",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 13,
+    "osmPostcode": "127238"
+  },
+  "87": {
+    "address": "115193, Москва, 7-я Кожуховская 9 ТРЦ \"Мозайка\"",
+    "lat": 55.7107625,
+    "lon": 37.6756409,
+    "source": "https://www.openstreetmap.org/way/100159425",
+    "osmAddress": "Москва, 7-я Кожуховская улица, 9",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 51,
+    "osmPostcode": "115193"
+  },
+  "88": {
+    "address": "109316, г. Москва, Волгоградский проспект д. 1 с 1",
+    "lat": 55.7332788,
+    "lon": 37.6715101,
+    "source": "https://www.openstreetmap.org/way/38502496",
+    "osmAddress": "Волгоградский проспект, 1 с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10
+  },
+  "89": {
+    "address": "125130, г Москва, вн.тер.г. муниципальный округ Коптево, ул Зои и Александра Космодемьянских, д. 42",
+    "lat": 55.8249471,
+    "lon": 37.5285589,
+    "source": "https://www.openstreetmap.org/way/101927444",
+    "osmAddress": "улица Зои и Александра Космодемьянских, 42",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5
+  },
+  "90": {
+    "address": "\"105064.РОССИЯ.Москва г.муниципальный округ Басманный вн.тер.г.3емляной Вал 33\"",
+    "lat": 55.757238,
+    "lon": 37.6589951,
+    "source": "https://www.openstreetmap.org/way/27566774",
+    "osmAddress": "Москва, улица Земляной Вал, 33",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 49,
+    "osmPostcode": "105064"
+  },
+  "92": {
+    "address": "129090 Москва,Большая Спасская улица, 8с1А",
+    "lat": 55.7757308,
+    "lon": 37.6428747,
+    "source": "https://www.openstreetmap.org/relation/1794218",
+    "osmAddress": "Москва, Большая Спасская улица, 8 с1А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 9
+  },
+  "93": {
+    "address": "125362, г. Москва, ул. Свободы, 20",
+    "lat": 55.8332206,
+    "lon": 37.4541571,
+    "source": "https://www.openstreetmap.org/way/36953197",
+    "osmAddress": "Москва, улица Свободы, 20",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 13
+  },
+  "94": {
+    "address": "115522, г. Москва, Пролетарский пр., 4",
+    "lat": 55.6472661,
+    "lon": 37.6551855,
+    "source": "https://www.openstreetmap.org/way/29157194",
+    "osmAddress": "Москва, Пролетарский проспект, 4",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6
+  },
+  "95": {
+    "address": "Солнечная улица, 3, Московский, Филимонковский район, Новомосковский административный округ, Москва, 108813",
+    "lat": 55.5914949,
+    "lon": 37.3661922,
+    "source": "https://www.openstreetmap.org/way/204028854",
+    "osmAddress": "Солнечная улица, 3",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 29
+  },
+  "96": {
+    "address": "117534, г. Москва, Россия, Москва, Чертановская улица, 47",
+    "lat": 55.6051241,
+    "lon": 37.5909254,
+    "source": "https://www.openstreetmap.org/way/81124214",
+    "osmAddress": "Чертановская улица, 47",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "97": {
+    "address": "108819, г Москва, вн.тер.г. муниципальный округ Филимонковский, г. Московский, мкр. 3-й, д. 1Б",
+    "lat": 55.5964865,
+    "lon": 37.3439594,
+    "source": "https://www.openstreetmap.org/way/167429758",
+    "osmAddress": "3-й микрорайон, 1Б",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6
+  },
+  "98": {
+    "address": "129594,Россия,г Москва, ул. Сущёвский Вал , 71",
+    "lat": 55.793375,
+    "lon": 37.6257982,
+    "source": "https://www.openstreetmap.org/way/642976014",
+    "osmAddress": "улица Сущёвский Вал, 71",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 1
+  },
+  "99": {
+    "address": "125212, г. Москва, Выборгская ул, д16 к2",
+    "lat": 55.8335501,
+    "lon": 37.4957791,
+    "source": "https://www.openstreetmap.org/way/165325638",
+    "osmAddress": "Выборгская улица, 16 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "100": {
+    "address": "115088 Москва, Шарикоподшипниковская улица 13 стр. 46",
+    "lat": 55.7219456,
+    "lon": 37.684255,
+    "source": "https://www.openstreetmap.org/way/48892892",
+    "osmAddress": "Москва, Шарикоподшипниковская улица, 13 с46",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "101": {
+    "address": "127254, г. Москва, вн.тер.г. муниципальный округ Бутырский, ул. Добролюбова, д. 8А стр. 5",
+    "lat": 55.811304,
+    "lon": 37.5985263,
+    "source": "https://www.openstreetmap.org/way/888674604",
+    "osmAddress": "улица Добролюбова, 8А с5",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "102": {
+    "address": "127434, г Москва, вн.тер.г. муниципальный округ Тимирязевский, проезд Красностуденческий, д. 2",
+    "lat": 55.8258109,
+    "lon": 37.5677943,
+    "source": "https://www.openstreetmap.org/relation/1819577",
+    "osmAddress": "Москва, Красностуденческий проезд, 2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 12
+  },
+  "103": {
+    "address": "108814, г Москва, вн.тер.г. муниципальный округ Коммунарка, п Коммунарка, ул Бачуринская, д. 17",
+    "lat": 55.5745149,
+    "lon": 37.4875267,
+    "source": "https://www.openstreetmap.org/way/699051455",
+    "osmAddress": "Бачуринская улица, 17",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6,
+    "osmPostcode": "108801"
+  },
+  "104": {
+    "address": "109544, г Москва, вн.тер.г. муниципальный округ Таганский, ул Международная, д. 38",
+    "lat": 55.7417903,
+    "lon": 37.6884983,
+    "source": "https://www.openstreetmap.org/way/111859137",
+    "osmAddress": "Международная улица, 38",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5
+  },
+  "106": {
+    "address": "143404, Московская область, г.о. Красногорск, г. Красногорск, ул. Ленина, д. 2",
+    "lat": 55.8193767,
+    "lon": 37.3210231,
+    "source": "https://www.openstreetmap.org/node/7480016689",
+    "osmAddress": "Красногорск, улица Ленина, 2",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 3
+  },
+  "107": {
+    "address": "125464, г Москва, вн.тер.г. муниципальный округ Митино, ш. Пятницкое, д. 12",
+    "lat": 55.8397218,
+    "lon": 37.387643,
+    "source": "https://www.openstreetmap.org/way/207016013",
+    "osmAddress": "Пятницкое шоссе, 12",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 8,
+    "osmPostcode": "125464"
+  },
+  "108": {
+    "address": "115142, г Москва, вн.тер.г. муниципальный округ Нагатинский затон, ул Коломенская, д. 17",
+    "lat": 55.6782448,
+    "lon": 37.6974263,
+    "source": "https://www.openstreetmap.org/way/35902078",
+    "osmAddress": "Коломенская улица, 17",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 42
+  },
+  "110": {
+    "address": "105066,Россия,Москва г,Бауманская ул,6,стр. 2",
+    "lat": 55.7755781,
+    "lon": 37.6746014,
+    "source": "https://www.openstreetmap.org/way/224035060",
+    "osmAddress": "Бауманская улица, 6 с2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "111": {
+    "address": "125459, г. Москва, б-р Яна Райниса д. 23",
+    "lat": 55.8485802,
+    "lon": 37.4268266,
+    "source": "https://www.openstreetmap.org/way/642976325",
+    "osmAddress": "бульвар Яна Райниса, 23",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5,
+    "osmPostcode": "125459"
+  },
+  "112": {
+    "address": "143402, МО, г. Красногорск, ул. Пионерская 19",
+    "lat": 55.823907,
+    "lon": 37.3317685,
+    "source": "https://www.openstreetmap.org/way/40739589",
+    "osmAddress": "Пионерская улица, 19",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 7
+  },
+  "113": {
+    "address": "115304, г Москва,  ул Луганская, д. 5",
+    "lat": 55.6262995,
+    "lon": 37.6660482,
+    "source": "https://www.openstreetmap.org/way/35770361",
+    "osmAddress": "Москва, Луганская улица, 5",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 22,
+    "osmPostcode": "115304"
+  },
+  "114": {
+    "address": "1252722, Москва, Митинская улица, 15",
+    "lat": 55.8417398,
+    "lon": 37.370145,
+    "source": "https://www.openstreetmap.org/way/27754962",
+    "osmAddress": "Москва, Митинская улица, 15",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 22
+  },
+  "115": {
+    "address": "108801, Москва, вн.тер.г. поселение Сосенское, б-р Скандинавский, д. 7",
+    "lat": 55.5648493,
+    "lon": 37.5021377,
+    "source": "https://www.openstreetmap.org/relation/13801920",
+    "osmAddress": "Москва, Скандинавский бульвар, 7",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3,
+    "osmPostcode": "108801"
+  },
+  "116": {
+    "address": "117405 г.Москва, ул. Кирпичные выемки д.2, корп. 1",
+    "lat": 55.5868957,
+    "lon": 37.6014084,
+    "source": "https://www.openstreetmap.org/way/99054493",
+    "osmAddress": "улица Кирпичные Выемки, 2 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "118": {
+    "address": "111033, Москва, улица Золоторожский Вал д. 11 с22",
+    "lat": 55.7498987,
+    "lon": 37.7047302,
+    "source": "https://www.openstreetmap.org/way/127166165",
+    "osmAddress": "улица Золоторожский Вал, 11 с22",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6
+  },
+  "120": {
+    "address": "127238, г Москва, вн.тер.г. муниципальный округ Тимирязевский, проезд Локомотивный, д. 4",
+    "lat": 55.8380157,
+    "lon": 37.5768556,
+    "source": "https://www.openstreetmap.org/way/276397562",
+    "osmAddress": "Локомотивный проезд, 4",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 38,
+    "osmPostcode": "127238"
+  },
+  "121": {
+    "address": "125565, г Москва, вн.тер.г. муниципальный округ Левобережный, ул Фестивальная, д. 2А",
+    "lat": 55.85414,
+    "lon": 37.4759241,
+    "source": "https://www.openstreetmap.org/way/36473070",
+    "osmAddress": "Москва, Фестивальная улица, 2А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 47,
+    "osmPostcode": "125565"
+  },
+  "122": {
+    "address": "129075, Москва, улица Цандера, 7к2А",
+    "lat": 55.8182785,
+    "lon": 37.6299299,
+    "source": "https://www.openstreetmap.org/relation/17975069",
+    "osmAddress": "улица Цандера, 7 к2А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "123": {
+    "address": "105082, г Москва, вн.тер.г. муниципальный округ Басманный, ул Бакунинская, д. 69 стр. 1",
+    "lat": 55.7789415,
+    "lon": 37.6906319,
+    "source": "https://www.openstreetmap.org/way/37975537",
+    "osmAddress": "Бакунинская улица, 69 с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 9
+  },
+  "124": {
+    "address": "117628, Москва, ул. Знаменские Садки 5Б",
+    "lat": 55.5720597,
+    "lon": 37.5713381,
+    "source": "https://www.openstreetmap.org/way/29151006",
+    "osmAddress": "Москва, улица Знаменские Садки, 5Б",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10
+  },
+  "125": {
+    "address": "107014,Россия,Москва г,Сокольническая пл,9А",
+    "lat": 55.7905185,
+    "lon": 37.6797046,
+    "source": "https://www.openstreetmap.org/way/45122486",
+    "osmAddress": "Москва, Сокольническая площадь, 9А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 23,
+    "osmPostcode": "107113"
+  },
+  "126": {
+    "address": "109388, г Москва, вн.тер.г. муниципальный округ Печатники, ул Гурьянова, д. 79 стр. 4",
+    "lat": 55.6764634,
+    "lon": 37.7185835,
+    "source": "https://www.openstreetmap.org/way/48953288",
+    "osmAddress": "Москва, улица Гурьянова, 79 с4",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6,
+    "osmPostcode": "109389"
+  },
+  "127": {
+    "address": "108834, г Москва, вн.тер.г. муниципальный округ Коммунарка, пр-кт Куприна, д. 1 к. 2",
+    "lat": 55.5581218,
+    "lon": 37.5023296,
+    "source": "https://www.openstreetmap.org/relation/17653161",
+    "osmAddress": "Москва, проспект Куприна, 1 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "128": {
+    "address": "Россия, Московская Область, Одинцовский Район, ВНИИССОК, Рябиновая улица, 2",
+    "lat": 55.6568944,
+    "lon": 37.2004614,
+    "source": "https://www.openstreetmap.org/way/233737638",
+    "osmAddress": "ВНИИССОК, Рябиновая улица, 2",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 7
+  },
+  "129": {
+    "address": "115404, г. Москва, 6-я Радиальная ул. д.3к5",
+    "lat": 55.6058125,
+    "lon": 37.6613665,
+    "source": "https://www.openstreetmap.org/way/967775200",
+    "osmAddress": "6-я Радиальная улица, 3 к5",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "130": {
+    "address": "109651, г. Москва, улица Перерва, 8с1",
+    "lat": 55.6541677,
+    "lon": 37.7164335,
+    "source": "https://www.openstreetmap.org/way/29463076",
+    "osmAddress": "улица Перерва, 8 с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 13
+  },
+  "131": {
+    "address": "125414, г Москва, вн.тер.г. муниципальный округ Ховрино, ул Фестивальная, д. 28 стр. 1",
+    "lat": 55.8609925,
+    "lon": 37.503332,
+    "source": "https://www.openstreetmap.org/way/410648316",
+    "osmAddress": "Фестивальная улица, 28 с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5
+  },
+  "132": {
+    "address": "125445, г. Москва, ул. Смольная, д. 34А",
+    "lat": 55.864082,
+    "lon": 37.4802433,
+    "source": "https://www.openstreetmap.org/way/36417256",
+    "osmAddress": "Москва, Смольная улица, 34А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 8,
+    "osmPostcode": "125445"
+  },
+  "133": {
+    "address": "143409, Московская область, г.о. Красногорск, г Красногорск, ул Вилора Трифонова, д. 1А",
+    "lat": 55.8335206,
+    "lon": 37.2849848,
+    "source": "https://www.openstreetmap.org/way/205395314",
+    "osmAddress": "улица Вилора Трифонова, 1А",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 6,
+    "osmPostcode": "143409"
+  },
+  "134": {
+    "address": "129626, г. Москва, Рижский проезд 11",
+    "lat": 55.8164878,
+    "lon": 37.6626634,
+    "source": "https://www.openstreetmap.org/way/75392187",
+    "osmAddress": "Рижский проезд, 11",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "135": {
+    "address": "109390, город Москва. улица Юных Ленинцев, д. 7",
+    "lat": 55.699889,
+    "lon": 37.7400119,
+    "source": "https://www.openstreetmap.org/way/29502738",
+    "osmAddress": "Москва, улица Юных Ленинцев, 7",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10
+  },
+  "136": {
+    "address": "109651, г Москва, вн.тер.г. муниципальный округ Марьино, б-р Новочеркасский, д. 20 к. 1",
+    "lat": 55.6457495,
+    "lon": 37.7191035,
+    "source": "https://www.openstreetmap.org/way/676327474",
+    "osmAddress": "Новочеркасский бульвар, 20 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "137": {
+    "address": "109518 Москва ул. Грайвороновская, д.25с2",
+    "lat": 55.7219959,
+    "lon": 37.7403631,
+    "source": "https://www.openstreetmap.org/way/54871703",
+    "osmAddress": "Москва, Грайвороновская улица, 25 с2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 8
+  },
+  "140": {
+    "address": "125310, г Москва, вн.тер.г. муниципальный округ Митино, ш. Пятницкое, д. 43",
+    "lat": 55.8572127,
+    "lon": 37.3502531,
+    "source": "https://www.openstreetmap.org/way/28053454",
+    "osmAddress": "Москва, Пятницкое шоссе, 43",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 14
+  },
+  "141": {
+    "address": "117546, г. Москва, Медынская д.7",
+    "lat": 55.5863512,
+    "lon": 37.6483299,
+    "source": "https://www.openstreetmap.org/way/29135156",
+    "osmAddress": "Медынская улица, 7",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 62
+  },
+  "142": {
+    "address": "143444, МО, Красногорск, Аннинская улица д. 7",
+    "lat": 55.8337572,
+    "lon": 37.2778942,
+    "source": "https://www.openstreetmap.org/way/180004812",
+    "osmAddress": "Красногорск, Аннинская улица, 7",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 4,
+    "osmPostcode": "143444"
+  },
+  "143": {
+    "address": "117546, г Москва, вн.тер.г. муниципальный округ Бирюлево Западное, ул Харьковская, д. 2",
+    "lat": 55.5878571,
+    "lon": 37.6529879,
+    "source": "https://www.openstreetmap.org/way/93187638",
+    "osmAddress": "Харьковская улица, 2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 42
+  },
+  "144": {
+    "address": "127540, г. Москва, Дубнинская ул., 4 к1",
+    "lat": 55.8578732,
+    "lon": 37.5692313,
+    "source": "https://www.openstreetmap.org/relation/9830440",
+    "osmAddress": "Дубнинская улица, 4 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3,
+    "osmPostcode": "127282"
+  },
+  "146": {
+    "address": "105118, Москва, Измайловское шоссе, 6",
+    "lat": 55.7791086,
+    "lon": 37.7216413,
+    "source": "https://www.openstreetmap.org/way/45831962",
+    "osmAddress": "Измайловское шоссе, 6",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 13
+  },
+  "148": {
+    "address": "117042, г Москва, вн.тер.г. муниципальный округ Южное Бутово, ул Адмирала Лазарева, д. 2",
+    "lat": 55.5471008,
+    "lon": 37.5432895,
+    "source": "https://www.openstreetmap.org/way/30110463",
+    "osmAddress": "Москва, улица Адмирала Лазарева, 2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 50
+  },
+  "149": {
+    "address": "117041, Москва, Адмирала Руднева ул., д.4",
+    "lat": 55.5438585,
+    "lon": 37.5259861,
+    "source": "https://www.openstreetmap.org/way/291862375",
+    "osmAddress": "Москва, улица Адмирала Руднева, 4",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "150": {
+    "address": "127273, Москва, Березовая Аллея 4А.",
+    "lat": 55.8517132,
+    "lon": 37.6104542,
+    "source": "https://www.openstreetmap.org/way/248014463",
+    "osmAddress": "Берёзовая аллея, 4А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "151": {
+    "address": "109428, г Москва, пр-кт Рязанский, д. 6 к. 2",
+    "lat": 55.7272006,
+    "lon": 37.7539835,
+    "source": "https://www.openstreetmap.org/way/43513838",
+    "osmAddress": "Москва, Рязанский проспект, 6 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 12
+  },
+  "152": {
+    "address": "115547, г. Москва, ул. Михневская 7 к2 с1",
+    "lat": 55.5835567,
+    "lon": 37.6620187,
+    "source": "https://www.openstreetmap.org/way/92834981",
+    "osmAddress": "Михневская улица, 7 к2 с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 8
+  },
+  "153": {
+    "address": "115563, г. Москва, ул. Генерала Белова, д. 8",
+    "lat": 55.6207105,
+    "lon": 37.7165003,
+    "source": "https://www.openstreetmap.org/way/564778113",
+    "osmAddress": "Москва, улица Генерала Белова, 8",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6
+  },
+  "154": {
+    "address": "129226,Россия,Москва г,,,,Мира пр-кт,167",
+    "lat": 55.8364154,
+    "lon": 37.6555507,
+    "source": "https://www.openstreetmap.org/relation/15922342",
+    "osmAddress": "проспект Мира, 167",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "156": {
+    "address": "125562, г. Москва, Алтуфьевское ш., 24к1",
+    "lat": 55.863109,
+    "lon": 37.5853681,
+    "source": "https://www.openstreetmap.org/relation/18342829",
+    "osmAddress": "Москва, Алтуфьевское шоссе, 24 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5
+  },
+  "157": {
+    "address": "129323, г. Москва, Россия, Москва, Лазоревый проезд, 10",
+    "lat": 55.8497976,
+    "lon": 37.6332392,
+    "source": "https://www.openstreetmap.org/relation/8150435",
+    "osmAddress": "Лазоревый проезд, 10",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "159": {
+    "address": "117042, г. Москва, вн.тер.г. муниципальный округ Южное Бутово, ул. Южнобутовская, д. 70",
+    "lat": 55.5352901,
+    "lon": 37.5223772,
+    "source": "https://www.openstreetmap.org/way/98285092",
+    "osmAddress": "Москва, Южнобутовская улица, 70",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5
+  },
+  "160": {
+    "address": "125635, г Москва, ул Базовская, д. 19",
+    "lat": 55.8809763,
+    "lon": 37.5136523,
+    "source": "https://www.openstreetmap.org/way/908849590",
+    "osmAddress": "Базовская улица, 19",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4,
+    "osmPostcode": "125635"
+  },
+  "161": {
+    "address": "107564, г. Москва, вн.тер.г. муниципальный округ Богородское, пр-д Погонный, д. 3А",
+    "lat": 55.8201656,
+    "lon": 37.700884,
+    "source": "https://www.openstreetmap.org/relation/6067905",
+    "osmAddress": "Москва, Погонный проезд, 3А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 21
+  },
+  "162": {
+    "address": "Россия, г. Москва, вн.тер.г. муниципальный округ Преображенское, ул 2-я Пугачевская, д. 3 к. 1",
+    "lat": 55.7971166,
+    "lon": 37.7297808,
+    "source": "https://www.openstreetmap.org/way/405032653",
+    "osmAddress": "2-я Пугачёвская улица, 3 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "163": {
+    "address": "127490, г Москва, вн.тер.г. муниципальный округ Отрадное, ул Декабристов, д. 43 стр. 1",
+    "lat": 55.8598595,
+    "lon": 37.6197123,
+    "source": "https://www.openstreetmap.org/way/46696081",
+    "osmAddress": "улица Декабристов, 43 с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 8
+  },
+  "165": {
+    "address": "109451, г. Москва, Братиславская 20",
+    "lat": 55.6563653,
+    "lon": 37.7608985,
+    "source": "https://www.openstreetmap.org/relation/12422680",
+    "osmAddress": "Москва, Братиславская улица, 20",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 1
+  },
+  "166": {
+    "address": "129226,РОССИЯ, г.Москва, проспект Мира, 211к2",
+    "lat": 55.8450835,
+    "lon": 37.6599452,
+    "source": "https://www.openstreetmap.org/relation/3533569",
+    "osmAddress": "Москва, проспект Мира, 211 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 56,
+    "osmPostcode": "129226"
+  },
+  "167": {
+    "address": "141407, Россия, Московская область, Химки г.о., Химки г, Ленинградское ш, влд. 5",
+    "lat": 55.8888597,
+    "lon": 37.4334817,
+    "source": "https://www.openstreetmap.org/way/22942529",
+    "osmAddress": "Химки, Ленинградское шоссе, вл5",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 11
+  },
+  "168": {
+    "address": "115612, г. Москва, улица Борисовские Пруды, д. 26",
+    "lat": 55.6399536,
+    "lon": 37.7581268,
+    "source": "https://www.openstreetmap.org/way/160195744",
+    "osmAddress": "Москва, улица Борисовские Пруды, 26",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 39
+  },
+  "169": {
+    "address": "107370, г. Москва, Бульвар Маршала Рокоссовского, 7 к 1",
+    "lat": 55.810663,
+    "lon": 37.7253195,
+    "source": "https://www.openstreetmap.org/way/411516428",
+    "osmAddress": "бульвар Маршала Рокоссовского, 7 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 4
+  },
+  "170": {
+    "address": "109378, г. Москва, Есенинский бульвар, 1/26к1",
+    "lat": 55.7077196,
+    "lon": 37.7818485,
+    "source": "https://www.openstreetmap.org/way/29400168",
+    "osmAddress": "Москва, Есенинский бульвар, 1/26 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 11
+  },
+  "171": {
+    "address": "109469, г Москва, вн.тер.г. муниципальный округ Марьино, ул Братиславская, д. 30",
+    "lat": 55.651995,
+    "lon": 37.7664594,
+    "source": "https://www.openstreetmap.org/way/1274067499",
+    "osmAddress": "Москва, Братиславская улица, 30",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 1,
+    "osmPostcode": "109469"
+  },
+  "172": {
+    "address": "111141, г Москва, пр-кт Зелёный, д. 10Б",
+    "lat": 55.7478218,
+    "lon": 37.778394,
+    "source": "https://www.openstreetmap.org/node/5768622399",
+    "osmAddress": "Зелёный проспект, 10Б",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 1
+  },
+  "173": {
+    "address": "115561, г Москва, вн.тер.г. муниципальный округ Орехово-Борисово Южное, ш Каширское, д. 144 к. 2",
+    "lat": 55.596423,
+    "lon": 37.7229524,
+    "source": "https://www.openstreetmap.org/way/29355582",
+    "osmAddress": "Москва, Каширское шоссе, 144 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7,
+    "osmPostcode": "115191"
+  },
+  "174": {
+    "address": "127411, Г.Москва, Дмитровское ш, 131, к. 1",
+    "lat": 55.8886454,
+    "lon": 37.5415354,
+    "source": "https://www.openstreetmap.org/way/594736719",
+    "osmAddress": "Дмитровское шоссе, 131 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "177": {
+    "address": "141407, Московская область, г.о. Химки, г Химки, ш Нагорное, д. 4",
+    "lat": 55.894323,
+    "lon": 37.4039167,
+    "source": "https://www.openstreetmap.org/way/52251346",
+    "osmAddress": "Нагорное шоссе, 4",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 1
+  },
+  "178": {
+    "address": "109559, г Москва, вн.тер.г. муниципальный округ Люблино, проезд Краснодарский, д. 12",
+    "lat": 55.6721779,
+    "lon": 37.7884334,
+    "source": "https://www.openstreetmap.org/way/62682425",
+    "osmAddress": "Краснодарский проезд, 12",
+    "snapshot": "moscow-engineer-route-plan"
+  },
+  "179": {
+    "address": "129344, г Москва, вн.тер.г. муниципальный округ Бабушкинский, ул Енисейская, д. 5 к. 2",
+    "lat": 55.8601149,
+    "lon": 37.6592432,
+    "source": "https://www.openstreetmap.org/way/42390288",
+    "osmAddress": "Енисейская улица, 5 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 9,
+    "osmPostcode": "129344"
+  },
+  "180": {
+    "address": "111123, г Москва, ул 3-я Владимирская, д. 4",
+    "lat": 55.7632521,
+    "lon": 37.7844709,
+    "source": "https://www.openstreetmap.org/way/29446311",
+    "osmAddress": "3-я Владимирская улица, 4",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10
+  },
+  "181": {
+    "address": "115682 г. Москва, Ореховый бульвар, д.63",
+    "lat": 55.6170147,
+    "lon": 37.7591438,
+    "source": "https://www.openstreetmap.org/way/99028242",
+    "osmAddress": "Ореховый бульвар, 63",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "182": {
+    "address": "127410, Г.Москва, Алтуфьевское ш, 79А, стр. 25, помещ. 4/1",
+    "lat": 55.8864334,
+    "lon": 37.5853585,
+    "source": "https://www.openstreetmap.org/way/109849588",
+    "osmAddress": "Москва, Алтуфьевское шоссе, 79А с25",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6
+  },
+  "183": {
+    "address": "125627, г. Москва, Юровская ул. д.101",
+    "lat": 55.8986026,
+    "lon": 37.3905125,
+    "source": "https://www.openstreetmap.org/way/175992306",
+    "osmAddress": "Юровская улица, 101",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "185": {
+    "address": "111395, г. Москва, Красный казанец ул. 1Б",
+    "lat": 55.7230222,
+    "lon": 37.8032189,
+    "source": "https://www.openstreetmap.org/way/42065520",
+    "osmAddress": "улица Красный Казанец, 1Б",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10
+  },
+  "186": {
+    "address": "108836, г. Москва, вн.тер.г. городской округ Троицк, ул. 1-я Нововатутинская, д. 5",
+    "lat": 55.5200188,
+    "lon": 37.3544299,
+    "source": "https://www.openstreetmap.org/relation/10224501",
+    "osmAddress": "1-я Нововатутинская улица, 5",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 2
+  },
+  "187": {
+    "address": "127081, г. Москва, ул. Молодцова 21",
+    "lat": 55.8783191,
+    "lon": 37.6307791,
+    "source": "https://www.openstreetmap.org/way/42474090",
+    "osmAddress": "улица Молодцова, 21",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 8
+  },
+  "188": {
+    "address": "107143, Москва, ул Пермская, д. 1 стр. 15",
+    "lat": 55.8202482,
+    "lon": 37.7445463,
+    "source": "https://www.openstreetmap.org/way/422265658",
+    "osmAddress": "Пермская улица, 1 с15",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 5
+  },
+  "189": {
+    "address": "127560, г Москва, вн.тер.г. муниципальный округ Бибирево, ул Конёнкова, д. 3",
+    "lat": 55.888051,
+    "lon": 37.6020196,
+    "source": "https://www.openstreetmap.org/way/42437190",
+    "osmAddress": "Москва, улица Конёнкова, 3",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 16
+  },
+  "190": {
+    "address": "105043, Москва, Парковая 3-я  ул д.24",
+    "lat": 55.7948481,
+    "lon": 37.7837129,
+    "source": "https://www.openstreetmap.org/way/207417720",
+    "osmAddress": "3-я Парковая улица, 24",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 38
+  },
+  "191": {
+    "address": "109444, г Москва, вн.тер.г. муниципальный округ Выхино-Жулебино, ул Ферганская, д. 17",
+    "lat": 55.7064351,
+    "lon": 37.8191832,
+    "source": "https://www.openstreetmap.org/way/29386152",
+    "osmAddress": "Ферганская улица, 17",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 13
+  },
+  "192": {
+    "address": "Россия, Московская Область, Ленинский Район, Видное, улица Лемешко, 10",
+    "lat": 55.5574374,
+    "lon": 37.7028678,
+    "source": "https://www.openstreetmap.org/way/125502615",
+    "osmAddress": "улица Лемешко, 10",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 2
+  },
+  "194": {
+    "address": "109507,Россия,Москва г,Ферганский проезд,10Б,стр. 2",
+    "lat": 55.6959183,
+    "lon": 37.8210157,
+    "source": "https://www.openstreetmap.org/way/85436721",
+    "osmAddress": "Ферганский проезд, 10Б с2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "196": {
+    "address": "105425,Россия,Москва г. , Парковая 3-я ул д.57",
+    "lat": 55.8053336,
+    "lon": 37.780861,
+    "source": "https://www.openstreetmap.org/way/1135925545",
+    "osmAddress": "3-я Парковая улица, 57",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 36,
+    "osmPostcode": "105425"
+  },
+  "197": {
+    "address": "111402, г. Москва, ул. Кетчерская д.4а",
+    "lat": 55.7424709,
+    "lon": 37.8209061,
+    "source": "https://www.openstreetmap.org/way/29699777",
+    "osmAddress": "Кетчерская улица, 4А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 9,
+    "osmPostcode": "111402"
+  },
+  "198": {
+    "address": "124573, г Москва, вн.тер.г. муниципальный округ Бибирево, ул Корнейчука, д. 53",
+    "lat": 55.8923726,
+    "lon": 37.626343,
+    "source": "https://www.openstreetmap.org/way/1101320053",
+    "osmAddress": "улица Корнейчука, 53",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "199": {
+    "address": "111538, Российская Федерация, г. Москва, Косинская ул., д. 7",
+    "lat": 55.716967,
+    "lon": 37.8323778,
+    "source": "https://www.openstreetmap.org/way/30607670",
+    "osmAddress": "Косинская улица, 7",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "200": {
+    "address": "105264, г Москва, вн.тер.г. муниципальный округ Измайлово, ул Верхняя Первомайская, д. 36 стр. 1",
+    "lat": 55.7987967,
+    "lon": 37.7978019,
+    "source": "https://www.openstreetmap.org/way/108236484",
+    "osmAddress": "Верхняя Первомайская улица, 36 с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "201": {
+    "address": "127282, г Москва, вн.тер.г. муниципальный округ Северное Медведково, ул Широкая, д. 12",
+    "lat": 55.8867113,
+    "lon": 37.6594368,
+    "source": "https://www.openstreetmap.org/way/28428636",
+    "osmAddress": "Широкая улица, 12",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 11
+  },
+  "202": {
+    "address": "117148,Россия,Москва г,Маршала Савицкого ул,7",
+    "lat": 55.5062039,
+    "lon": 37.5859637,
+    "source": "https://www.openstreetmap.org/way/786592944",
+    "osmAddress": "Москва, улица Маршала Савицкого, 7",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 35
+  },
+  "204": {
+    "address": "111531,г Москва, ш Энтузиастов, д. 98Б стр. 1",
+    "lat": 55.7715288,
+    "lon": 37.8327232,
+    "source": "https://www.openstreetmap.org/way/611981808",
+    "osmAddress": "шоссе Энтузиастов, 98Б с1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 2
+  },
+  "205": {
+    "address": "109153, г Москва, вн.тер.г. муниципальный округ Выхино-Жулебино, б-р Жулебинский, д. 15",
+    "lat": 55.6959299,
+    "lon": 37.8516825,
+    "source": "https://www.openstreetmap.org/relation/18338432",
+    "osmAddress": "Жулебинский бульвар, 15",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 1,
+    "osmPostcode": "109153"
+  },
+  "206": {
+    "address": "111673, г. Москва, Николая Старостина ул. д. 4",
+    "lat": 55.7306418,
+    "lon": 37.850537,
+    "source": "https://www.openstreetmap.org/way/1001991804",
+    "osmAddress": "улица Николая Старостина, 4",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "207": {
+    "address": "109431, г Москва, ул Привольная, д. 65/32",
+    "lat": 55.6819383,
+    "lon": 37.8507931,
+    "source": "https://www.openstreetmap.org/way/29550268",
+    "osmAddress": "Привольная улица, 65/32",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 14,
+    "osmPostcode": "109156"
+  },
+  "208": {
+    "address": "127224,Россия,Москва г,Северодвинская ул,21",
+    "lat": 55.8929251,
+    "lon": 37.6800136,
+    "source": "https://www.openstreetmap.org/way/28438624",
+    "osmAddress": "Северодвинская улица, 21",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "209": {
+    "address": "129347, г Москва, вн.тер.г. муниципальный округ Ярославский, ул Палехская, д. 147 к. 1 стр. 2",
+    "lat": 55.8791437,
+    "lon": 37.7129236,
+    "source": "https://www.openstreetmap.org/relation/5878575",
+    "osmAddress": "Москва, Палехская улица, 147 к1 с2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 1,
+    "osmPostcode": "129347"
+  },
+  "213": {
+    "address": "105523, г. Москва, Щёлковское ш., 86",
+    "lat": 55.8110172,
+    "lon": 37.819505,
+    "source": "https://www.openstreetmap.org/way/29702871",
+    "osmAddress": "Москва, Щёлковское шоссе, 86",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 9
+  },
+  "215": {
+    "address": "140090, Московская область, г.о. Люберцы, г. Дзержинский, ул Угрешская, д. 15",
+    "lat": 55.6356648,
+    "lon": 37.8503418,
+    "source": "https://www.openstreetmap.org/node/6920811312",
+    "osmAddress": "Дзержинский, Угрешская улица, 15",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 1,
+    "osmPostcode": "140091"
+  },
+  "216": {
+    "address": "143964, МО, г. Реутов, Ашхабадская улица д. 4",
+    "lat": 55.7545564,
+    "lon": 37.8636307,
+    "source": "https://www.openstreetmap.org/way/538334274",
+    "osmAddress": "Реутов, Ашхабадская улица, 4",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 4
+  },
+  "217": {
+    "address": "107065, г. Москва, Алтайская улица 19с1А",
+    "lat": 55.8219868,
+    "lon": 37.822753,
+    "source": "https://www.openstreetmap.org/way/60797206",
+    "osmAddress": "Алтайская улица, 19 с1А",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 11
+  },
+  "218": {
+    "address": "127204, г Москва, вн.тер.г. муниципальный округ Северный, ал. Долгопрудная, д. 14 к. 1",
+    "lat": 55.9421854,
+    "lon": 37.5300267,
+    "source": "https://www.openstreetmap.org/way/570994171",
+    "osmAddress": "Москва, Долгопрудная аллея, 14 к1",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 7
+  },
+  "219": {
+    "address": "108840 г. Москва, г. Троицк, ул. Индустриальная, дом 3",
+    "lat": 55.481407,
+    "lon": 37.3113442,
+    "source": "https://www.openstreetmap.org/way/144331948",
+    "osmAddress": "Троицк, Индустриальная улица, 3",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 3
+  },
+  "220": {
+    "address": "141018, МО, г Мытищи, пр-кт Новомытищинский, д. 49 к. 1",
+    "lat": 55.8986707,
+    "lon": 37.7201841,
+    "source": "https://www.openstreetmap.org/way/37516940",
+    "osmAddress": "Мытищи, Новомытищинский проспект, 49 к1",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 9,
+    "osmPostcode": "141018"
+  },
+  "221": {
+    "address": "140000, МО, Люберцы, Красная ул., 1",
+    "lat": 55.6865932,
+    "lon": 37.8794391,
+    "source": "https://www.openstreetmap.org/way/177210736",
+    "osmAddress": "Люберцы, Красная улица, 1",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 6,
+    "osmPostcode": "140002"
+  },
+  "223": {
+    "address": "108823, г Москва, вн.тер.г. муниципальный округ Щербинка, п Знамя Октября, мкр Родники, д. 9",
+    "lat": 55.46665,
+    "lon": 37.5423864,
+    "source": "https://www.openstreetmap.org/way/227844988",
+    "osmAddress": "микрорайон Родники, 9",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 10,
+    "osmPostcode": "108823"
+  },
+  "225": {
+    "address": "111625, г. Москва, ул. Лухмановская д.2",
+    "lat": 55.7118235,
+    "lon": 37.8985376,
+    "source": "https://www.openstreetmap.org/way/304192165",
+    "osmAddress": "Лухмановская улица, 2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 37
+  },
+  "226": {
+    "address": "140015, Московская область, г.о. Люберцы, г Люберцы, ул Инициативная, д. 14 стр. 5",
+    "lat": 55.6824288,
+    "lon": 37.8982011,
+    "source": "https://www.openstreetmap.org/way/376828351",
+    "osmAddress": "Люберцы, Инициативная улица, 14 с5",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 6
+  },
+  "228": {
+    "address": "111677, г. Москва, Рождественская д. 23к2",
+    "lat": 55.7046695,
+    "lon": 37.9182401,
+    "source": "https://www.openstreetmap.org/way/241824036",
+    "osmAddress": "Рождественская улица, 23 к2",
+    "snapshot": "moscow-hack25",
+    "osmVersion": 6,
+    "osmPostcode": "111674"
+  },
+  "229": {
+    "address": "141008, МО, Мытищи г.о., Мытищи г., улица Колпакова, стр.44А",
+    "lat": 55.9251825,
+    "lon": 37.7209521,
+    "source": "https://www.openstreetmap.org/node/5602173924",
+    "osmAddress": "улица Колпакова, 44А",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 6
+  },
+  "230": {
+    "address": "141002, МО, г. Мытищи, Ул. Комарова, д. 5",
+    "lat": 55.9176253,
+    "lon": 37.7445693,
+    "source": "https://www.openstreetmap.org/way/50323247",
+    "osmAddress": "Мытищи, улица Комарова, 5",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 5
+  },
+  "231": {
+    "address": "141009, Московская область, г.о. Мытищи, г Мытищи, пр-кт Олимпийский, стр. 10",
+    "lat": 55.9163872,
+    "lon": 37.7724417,
+    "source": "https://www.openstreetmap.org/node/8900147243",
+    "osmAddress": "Мытищи, Олимпийский проспект, 10",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 2,
+    "osmPostcode": "141009"
+  },
+  "232": {
+    "address": "141006, Московская область, г.о. Мытищи, г Мытищи, пр-кт Олимпийский, д. 21 к. 1",
+    "lat": 55.9238962,
+    "lon": 37.7558084,
+    "source": "https://www.openstreetmap.org/way/50312429",
+    "osmAddress": "Олимпийский проспект, 21 к1",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 2
+  },
+  "234": {
+    "address": "142100,Россия,Московская обл,Подольск г,Комсомольская ул,3",
+    "lat": 55.4290876,
+    "lon": 37.5501817,
+    "source": "https://www.openstreetmap.org/way/169490341",
+    "osmAddress": "Подольск, Комсомольская улица, 3",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 4
+  },
+  "241": {
+    "address": "141732, Московская область, г.о. Лобня, г. Лобня, ул Победы, д. 3",
+    "lat": 56.0071992,
+    "lon": 37.4700923,
+    "source": "https://www.openstreetmap.org/way/117768882",
+    "osmAddress": "улица Победы, 3",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 7,
+    "osmPostcode": "141732"
+  },
+  "243": {
+    "address": "143909, Московская область, г.о. Балашиха, г Балашиха, ул Звездная, д. 7Б",
+    "lat": 55.8286588,
+    "lon": 37.9536326,
+    "source": "https://www.openstreetmap.org/way/88076514",
+    "osmAddress": "Звёздная улица, 7Б",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 6
+  },
+  "248": {
+    "address": "141075, Московская область, г.о. Королёв, г Королёв, пр-кт Космонавтов, д. 7Г",
+    "lat": 55.9199024,
+    "lon": 37.8692639,
+    "source": "https://www.openstreetmap.org/way/32556388",
+    "osmAddress": "Королев, проспект Космонавтов, 7Г",
+    "snapshot": "moscow-garbagequest",
+    "osmVersion": 7,
+    "osmPostcode": "141080"
+  },
+  "263": {
+    "address": "Россия, Санкт-Петербург, Караваевская улица, 24 корпус 1",
+    "lat": 59.8335079,
+    "lon": 30.5063526,
+    "source": "https://www.openstreetmap.org/way/201185480",
+    "osmAddress": "Караваевская улица, 24 к1",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 3
+  },
+  "268": {
+    "address": "192288, г Санкт-Петербург, ул Малая Бухарестская, д. 12 стр. 1",
+    "lat": 59.8460491,
+    "lon": 30.4183423,
+    "source": "https://www.openstreetmap.org/relation/13030595",
+    "osmAddress": "Санкт-Петербург, Малая Бухарестская улица, 12 с1",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 6,
+    "osmPostcode": "192288"
+  },
+  "269": {
+    "address": "188692,Россия,Ленинградская обл,Всеволожский р-н,Кудрово г,Пражская ул,16",
+    "lat": 59.9061363,
+    "lon": 30.5239286,
+    "source": "https://www.openstreetmap.org/way/882286435",
+    "osmAddress": "Пражская улица, 16",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 7
+  },
+  "271": {
+    "address": "188692, Ленинградская область, г. Кудрово, ул Центральная, д. 16а",
+    "lat": 59.9082907,
+    "lon": 30.5073107,
+    "source": "https://www.openstreetmap.org/way/869264370",
+    "osmAddress": "Кудрово, Центральная улица, 16А",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 3
+  },
+  "272": {
+    "address": "196158,Россия,Санкт-Петербург г,Дунайский пр-кт,21,стр. 1",
+    "lat": 59.8307078,
+    "lon": 30.3500393,
+    "source": "https://www.openstreetmap.org/way/589904420",
+    "osmAddress": "Дунайский проспект, 21 с1",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 5,
+    "osmPostcode": "196158"
+  },
+  "274": {
+    "address": "188691, Ленинградская область, м.р-н Всеволожский, г.п. Заневское, г. Кудрово, мкр Новый Оккервиль, ул Ленинградская, д. 1",
+    "lat": 59.9124715,
+    "lon": 30.5045613,
+    "source": "https://www.openstreetmap.org/node/2685276643",
+    "osmAddress": "Кудрово, Ленинградская улица, 1",
+    "snapshot": "petersburg-building-age",
+    "osmVersion": 5,
+    "osmPostcode": "188680"
+  },
+  "276": {
+    "address": "193168 г.Санкт-Петербург,ул.Антонова-Овсеенко,20",
+    "lat": 59.9098144,
+    "lon": 30.4725108,
+    "source": "https://www.openstreetmap.org/way/179416056",
+    "osmAddress": "Санкт-Петербург, улица Антонова-Овсеенко, 20",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 6
+  },
+  "280": {
+    "address": "192148, Санкт-Петербург, улица Ольги Берггольц 36с1",
+    "lat": 59.8893139,
+    "lon": 30.4100775,
+    "source": "https://www.openstreetmap.org/way/839952756",
+    "osmAddress": "улица Ольги Берггольц, 36 с1",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 3
+  },
+  "284": {
+    "address": "193312, Россия, Санкт-Петербург г, муниципальный округ Правобережный вн.тер.г., Чудновского ул, д. 6, к. 4, литера Б",
+    "lat": 59.9276125,
+    "lon": 30.4787397,
+    "source": "https://www.openstreetmap.org/way/79519894",
+    "osmAddress": "Санкт-Петербург, улица Чудновского, 6 к4 литБ",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 7
+  },
+  "288": {
+    "address": "Россия, Санкт-Петербург, проспект Народного Ополчения, 22 литп",
+    "lat": 59.844607,
+    "lon": 30.2798734,
+    "source": "https://www.openstreetmap.org/way/58110422",
+    "osmAddress": "Санкт-Петербург, проспект Народного Ополчения, 22 литП",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 11
+  },
+  "293": {
+    "address": "198255,г. Санкт-Петербург, проспект Ветеранов, дом 53/56, литера И",
+    "lat": 59.8410697,
+    "lon": 30.2389263,
+    "source": "https://www.openstreetmap.org/relation/15853442",
+    "osmAddress": "проспект Ветеранов, 53/56 литИ",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 3
+  },
+  "295": {
+    "address": "196006, г. Санкт-Петербург, просп. Лиговский, д. 254, лит. В",
+    "lat": 59.8955991,
+    "lon": 30.3340717,
+    "source": "https://www.openstreetmap.org/way/122197077",
+    "osmAddress": "Санкт-Петербург, Лиговский проспект, 254 литВ",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 5
+  },
+  "296": {
+    "address": "195112 Санкт-Петербург Новочеркасский проспект, 27к1",
+    "lat": 59.9347123,
+    "lon": 30.4068608,
+    "source": "https://www.openstreetmap.org/way/141566435",
+    "osmAddress": "Санкт-Петербург, Новочеркасский проспект, 27 к1",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 5,
+    "osmPostcode": "195112"
+  },
+  "301": {
+    "address": "Россия, Санкт-Петербург, улица Красного Текстильщика, 10-12 литс",
+    "lat": 59.939526,
+    "lon": 30.3956911,
+    "source": "https://www.openstreetmap.org/way/30174703",
+    "osmAddress": "улица Красного Текстильщика, 10-12 литС",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 5,
+    "osmPostcode": "191124"
+  },
+  "304": {
+    "address": "190005,Россия,Санкт-Петербург г, Обводного канала наб,118а литер У",
+    "lat": 59.9044854,
+    "lon": 30.3055827,
+    "source": "https://www.openstreetmap.org/way/584385227",
+    "osmAddress": "набережная Обводного канала, 118А литУ",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 2
+  },
+  "306": {
+    "address": "198097 г. Санкт-Петербург,пр..Стачек,39",
+    "lat": 59.8874761,
+    "lon": 30.2682558,
+    "source": "https://www.openstreetmap.org/way/49722921",
+    "osmAddress": "проспект Стачек, 39",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 15
+  },
+  "308": {
+    "address": "Россия, Санкт-Петербург, Муринская дорога, 9 корпус 2",
+    "lat": 60.0039437,
+    "lon": 30.48572,
+    "source": "https://www.openstreetmap.org/way/1344063784",
+    "osmAddress": "Муринская дорога, 9 к2",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 3
+  },
+  "309": {
+    "address": "191023, г Санкт-Петербург, вн.тер.г. муниципальный округ № 78, ул Садовая, д. 28-30 к. 25",
+    "lat": 59.9292246,
+    "lon": 30.3272923,
+    "source": "https://www.openstreetmap.org/way/688420967",
+    "osmAddress": "Садовая улица, 28-30 к25",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 2,
+    "osmPostcode": "191023"
+  },
+  "310": {
+    "address": "190020, Россия, Санкт-Петербург г, муниципальный округ Екатерингофский вн.тер.г., Циолковского ул, д. 10, литера Б",
+    "lat": 59.9103069,
+    "lon": 30.2888442,
+    "source": "https://www.openstreetmap.org/way/98052295",
+    "osmAddress": "улица Циолковского, 10 литБ",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 14,
+    "osmPostcode": "190020"
+  },
+  "312": {
+    "address": "188507, Ленинградская область, м.р-н Ломоносовский, г.п. Аннинское, гп Новоселье, ш Красносельское, зд. 20",
+    "lat": 59.8068769,
+    "lon": 30.0782823,
+    "source": "https://www.openstreetmap.org/way/1107588392",
+    "osmAddress": "Новоселье, Красносельское шоссе, 20",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 21
+  },
+  "313": {
+    "address": "195067,Россия,Санкт-Петербург г, Репнинская у д. 7 литер А",
+    "lat": 59.9867196,
+    "lon": 30.4273624,
+    "source": "https://www.openstreetmap.org/way/1435974672",
+    "osmAddress": "Репнинская улица, 7 литА",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 2
+  },
+  "315": {
+    "address": "195197, г Санкт-Петербург, вн.тер.г. муниципальный округ Финляндский округ, пр-кт Полюстровский, д. 59 литера Й",
+    "lat": 59.9723837,
+    "lon": 30.3819864,
+    "source": "https://www.openstreetmap.org/way/411947325",
+    "osmAddress": "Полюстровский проспект, 59 литЙ",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 2
+  },
+  "317": {
+    "address": "195272, г Санкт-Петербург, вн.тер.г. муниципальный округ Пискаревка, ул Бестужевская, д. 10 литера А",
+    "lat": 59.9869736,
+    "lon": 30.3931681,
+    "source": "https://www.openstreetmap.org/node/5329318626",
+    "osmAddress": "Бестужевская улица, 10 литА",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 33,
+    "osmPostcode": "195271"
+  },
+  "319": {
+    "address": "195272, г. Санкт-Петербург, вн.тер.г. муниципальный округ Пискаревка, ул Бестужевская, д. 10 литера А",
+    "lat": 59.9869736,
+    "lon": 30.3931681,
+    "source": "https://www.openstreetmap.org/node/5329318626",
+    "osmAddress": "Бестужевская улица, 10 литА",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 33,
+    "osmPostcode": "195271"
+  },
+  "320": {
+    "address": "195197, г Санкт-Петербург, вн.тер.г. муниципальный округ Пискаревка, пр-кт Маршала Блюхера, д. 4 к. 1 литера А",
+    "lat": 59.9866464,
+    "lon": 30.3639913,
+    "source": "https://www.openstreetmap.org/relation/18291314",
+    "osmAddress": "Санкт-Петербург, проспект Маршала Блюхера, 4 к1 литА",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 1
+  },
+  "323": {
+    "address": "194021, г. Санкт-Петербург, муниципальный округ Светлановское вн.тер.г, пр-кт 2-й Муринский, дом 36, строение 1.",
+    "lat": 59.9995574,
+    "lon": 30.3591846,
+    "source": "https://www.openstreetmap.org/way/1059937420",
+    "osmAddress": "2-й Муринский проспект, 36 с1",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 3
+  },
+  "324": {
+    "address": "188669, Ленинградская область, городское поселение, г. Мурино, ул. Новая, дом 8",
+    "lat": 60.04108,
+    "lon": 30.444568,
+    "source": "https://www.openstreetmap.org/way/752664143",
+    "osmAddress": "Мурино, Новая улица, 8",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 22,
+    "osmPostcode": "188669"
+  },
+  "325": {
+    "address": "197198, г Санкт-Петербург, вн.тер.г. муниципальный округ округ Петровский, ул. Ремесленная, д. 15 стр. 1",
+    "lat": 59.9581113,
+    "lon": 30.2677113,
+    "source": "https://www.openstreetmap.org/way/1137973611",
+    "osmAddress": "Ремесленная улица, 15 с1",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 5
+  },
+  "327": {
+    "address": "188678, Ленинградская область, м.р-н Всеволожский, г.п. Муринское, г. Мурино, ул Шоссе в Лаврики, д. 38",
+    "lat": 60.0526015,
+    "lon": 30.4544822,
+    "source": "https://www.openstreetmap.org/way/1351776910",
+    "osmAddress": "шоссе в Лаврики, 38",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 3
+  },
+  "330": {
+    "address": "195297, Санкт-Петербург, пр. Просвещения, 80к1",
+    "lat": 60.0388438,
+    "lon": 30.4071347,
+    "source": "https://www.openstreetmap.org/way/839883139",
+    "osmAddress": "Санкт-Петербург, проспект Просвещения, 80 к1",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 11
+  },
+  "331": {
+    "address": "188677, Россия, Ленинградская обл, Всеволожский м.р-н, Муринское г.п., Мурино г, Охтинская аллея, д. 18",
+    "lat": 60.0502309,
+    "lon": 30.4253383,
+    "source": "https://www.openstreetmap.org/node/5720858881",
+    "osmAddress": "Охтинская аллея, 18",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 19
+  },
+  "332": {
+    "address": "199397, Санкт-Петербург, ул. Кораблестроителей, 33",
+    "lat": 59.9532318,
+    "lon": 30.2226685,
+    "source": "https://www.openstreetmap.org/way/16957769",
+    "osmAddress": "Санкт-Петербург, улица Кораблестроителей, 33",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 12,
+    "osmPostcode": "199155"
+  },
+  "333": {
+    "address": "Ленинградская область, м.р-н Всеволожский, г.п. Муринское, г. Мурино, ул Графская, д. 6 к. 3",
+    "lat": 60.0622435,
+    "lon": 30.435682,
+    "source": "https://www.openstreetmap.org/relation/18787415",
+    "osmAddress": "Мурино, Графская улица, 6 к3",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 1
+  },
+  "334": {
+    "address": "188677, Ленинградская область, м.р-н Всеволожский, г.п. Муринское, г. Мурино, пр-кт Ручьевский, д. 5Б",
+    "lat": 60.0656314,
+    "lon": 30.436946,
+    "source": "https://www.openstreetmap.org/node/12899407164",
+    "osmAddress": "Ручьёвский проспект, 5Б",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 1
+  },
+  "338": {
+    "address": "197374, г.Санкт-Петербург, Мебельная ул, 5, литер Б",
+    "lat": 59.991794,
+    "lon": 30.2395681,
+    "source": "https://www.openstreetmap.org/way/31681077",
+    "osmAddress": "Санкт-Петербург, Мебельная улица, 5 литБ",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 5
+  },
+  "341": {
+    "address": "197375, г. Санкт-Петербург, ул. Афонская 25",
+    "lat": 60.0260814,
+    "lon": 30.3034696,
+    "source": "https://www.openstreetmap.org/way/104396397",
+    "osmAddress": "Санкт-Петербург, Афонская улица, 25",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 32
+  },
+  "343": {
+    "address": "194356, г Санкт-Петербург, вн.тер.г. муниципальный округ Шувалово-Озерки, ш Выборгское, д. 3 к. 2 стр. 1",
+    "lat": 60.0389014,
+    "lon": 30.3193233,
+    "source": "https://www.openstreetmap.org/way/1435906335",
+    "osmAddress": "Выборгское шоссе, 3 к2 с1",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 2
+  },
+  "347": {
+    "address": "197082, г Санкт-Петербург, вн.тер.г. муниципальный округ № 65, пр-кт Богатырский, д. 54/32 стр. 2",
+    "lat": 60.0063226,
+    "lon": 30.2103927,
+    "source": "https://www.openstreetmap.org/relation/18370208",
+    "osmAddress": "Богатырский проспект, 54/32 с2",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 2
+  },
+  "351": {
+    "address": "197350, Санкт-Петербург, Парашютная улица д. 61к4",
+    "lat": 60.036822,
+    "lon": 30.255193,
+    "source": "https://www.openstreetmap.org/relation/7933433",
+    "osmAddress": "Санкт-Петербург, Парашютная улица, 61 к4",
+    "snapshot": "petersburg-20260925",
+    "osmVersion": 5,
+    "osmPostcode": "197350"
+  },
+  "413": {
+    "address": "454030, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Бейвеля, д. 49",
+    "lat": 55.20897,
+    "lon": 61.28295,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, бейвеля, 49",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "414": {
+    "address": "454100, Челябинская область, г.о. Челябинский, г. Челябинск, пр-кт Комсомольский, д. 118",
+    "lat": 55.18671,
+    "lon": 61.28406,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, комсомольский, 118",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "415": {
+    "address": "454003, Челябинская область, г.о. Челябинский, г. Челябинск, ул. 250-летия Челябинска, д. 27",
+    "lat": 55.17337,
+    "lon": 61.28922,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, 250-летия челябинска, 27",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "416": {
+    "address": "454021, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Молдавская, д. 25Б",
+    "lat": 55.19077,
+    "lon": 61.30897,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, молдавская, 25б",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "417": {
+    "address": "454001, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Братьев Кашириных, д. 98",
+    "lat": 55.17911,
+    "lon": 61.31982,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, братьев кашириных, 98",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "418": {
+    "address": "454016, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Братьев Кашириных, д. 99А",
+    "lat": 55.17798,
+    "lon": 61.34793,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, братьев кашириных, 99а",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "419": {
+    "address": "454112, Челябинская область, г.о. Челябинский, г. Челябинск, пр-кт Победы, д. 282",
+    "lat": 55.18907,
+    "lon": 61.3605,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, победы, 282",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "420": {
+    "address": "454017, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Сталеваров, д. 15",
+    "lat": 55.25761,
+    "lon": 61.40393,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, сталеваров, 15",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "421": {
+    "address": "454080, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Худякова, д. 12А",
+    "lat": 55.14863,
+    "lon": 61.37424,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, худякова, 12а",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "422": {
+    "address": "Россия, 454080, обл. Челябинская, г. Челябинск, ул. Худякова, д. 12А",
+    "lat": 55.14863,
+    "lon": 61.37424,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, худякова, 12а",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "423": {
+    "address": "454008, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Каслинская, д. 38А",
+    "lat": 55.18634,
+    "lon": 61.39316,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, каслинская, 38а",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "424": {
+    "address": "454090, Челябинская область, г.о. Челябинский, г. Челябинск, пл. МОПРа, д. 8Б",
+    "lat": 55.16295,
+    "lon": 61.41929,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, площадь мопра, 8б",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "425": {
+    "address": "454007, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Артиллерийская, д. 111",
+    "lat": 55.16629,
+    "lon": 61.43561,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, артиллерийская, 111",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "426": {
+    "address": "454074, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Бажова, д. 38А",
+    "lat": 55.18385,
+    "lon": 61.45717,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/chelyabinsk_addresses.json",
+    "osmAddress": "Челябинск, бажова, 38а",
+    "snapshot": "laroute-chelyabinsk"
+  },
+  "441": {
+    "address": "620036, Свердловская область, г.о. город Екатеринбург, г. Екатеринбург, ул. Тенистая, стр. 43",
+    "lat": 56.6791,
+    "lon": 60.52049,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
+    "osmAddress": "Екатеринбург, тенистая, 43",
+    "snapshot": "laroute-ekaterinburg"
+  },
+  "442": {
+    "address": "620090, Свердловская область, г.о. город Екатеринбург, г. Екатеринбург, ул. Маневровая, стр. 31",
+    "lat": 56.87962,
+    "lon": 60.52481,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
+    "osmAddress": "Екатеринбург, маневровая, 31",
+    "snapshot": "laroute-ekaterinburg"
+  },
+  "443": {
+    "address": "620110, Свердловская область, г.о. город Екатеринбург, г. Екатеринбург, ул. Краснолесья, стр. 12а",
+    "lat": 56.77934,
+    "lon": 60.54788,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
+    "osmAddress": "Екатеринбург, краснолесья, 12а",
+    "snapshot": "laroute-ekaterinburg"
+  },
+  "444": {
+    "address": "Российская Федерация, Свердловская область, городской округ город Екатеринбург, город Екатеринбург,улица Черепанова, строение 25, помещение 1",
+    "lat": 56.85779,
+    "lon": 60.56938,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
+    "osmAddress": "Екатеринбург, черепанова, 25",
+    "snapshot": "laroute-ekaterinburg"
+  },
+  "445": {
+    "address": "620039 Свердловская область, город Екатеринбург, улица Культуры, дом 25",
+    "lat": 56.89056,
+    "lon": 60.57489,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
+    "osmAddress": "Екатеринбург, культуры, 25",
+    "snapshot": "laroute-ekaterinburg"
+  },
+  "447": {
+    "address": "620000, Свердловская область, г.о. город Екатеринбург, г Екатеринбург, ул Карла Либкнехта, д. 23",
+    "lat": 56.84013,
+    "lon": 60.61013,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
+    "osmAddress": "Екатеринбург, карла либкнехта, 23",
+    "snapshot": "laroute-ekaterinburg"
+  },
+  "449": {
+    "address": "620041, Свердловская область, г.о. город Екатеринбург, г. Екатеринбург, ул. Уральская, д. 61",
+    "lat": 56.85691,
+    "lon": 60.63349,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
+    "osmAddress": "Екатеринбург, уральская, 61",
+    "snapshot": "laroute-ekaterinburg"
+  },
+  "450": {
+    "address": "620092, Свердловская область, г.о. город Екатеринбург, г. Екатеринбург, ул. Владимира Высоцкого, стр. 6б",
+    "lat": 56.8395,
+    "lon": 60.67325,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
+    "osmAddress": "Екатеринбург, владимира высоцкого, 6б",
+    "snapshot": "laroute-ekaterinburg"
+  },
+  "451": {
+    "address": "620023, Свердловская область, г.о. город Екатеринбург, г Екатеринбург, ул Молодогвардейцев, д. 1",
+    "lat": 56.78418,
+    "lon": 60.66647,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
+    "osmAddress": "Екатеринбург, молодогвардейцев, 1",
+    "snapshot": "laroute-ekaterinburg"
+  },
+  "452": {
+    "address": "620092, Свердловская область, г.о. город Екатеринбург, г Екатеринбург, ул 40-летия Комсомола, стр. 37",
+    "lat": 56.82756,
+    "lon": 60.69404,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
+    "osmAddress": "Екатеринбург, 40-летия комсомола, 37",
+    "snapshot": "laroute-ekaterinburg"
+  },
+  "453": {
+    "address": "420004, Республика Татарстан, город Казань, улица Горьковское Шоссе, дом 53Г корпус 3",
+    "lat": 55.82567,
+    "lon": 49.01713,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/kazan_addresses.json",
+    "osmAddress": "Казань, горьковское, 53гк3",
+    "snapshot": "laroute-kazan"
+  },
+  "454": {
+    "address": "420064, Республика Татарстан, г. Казань, Оренбургский Тракт ул, 160, к. 2",
+    "lat": 55.72482,
+    "lon": 49.18831,
+    "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/kazan_addresses.json",
+    "osmAddress": "Казань, оренбургский тракт, 160к2",
+    "snapshot": "laroute-kazan"
+  },
+  "463": {
+    "address": "614051, Пермский край, г.о. Пермский, г. Пермь, ул. Юрша, д. 86",
+    "lat": 58.0016272,
+    "lon": 56.3041908,
+    "source": "https://www.openstreetmap.org/node/9886894736",
+    "osmAddress": "Пермь, улица Юрша, 86",
+    "snapshot": "perm-population-mapping",
+    "osmPostcode": "614051"
+  },
+  "465": {
+    "address": "625049 город Тюмень, улица Московский тракт, дом 142 корпус 4",
+    "lat": 57.1328842,
+    "lon": 65.4824899,
+    "source": "https://www.openstreetmap.org/way/1435507977",
+    "osmAddress": "Московский тракт, 142 к4",
+    "snapshot": "tyumen-blocksnet",
+    "osmVersion": 2
+  },
+  "466": {
+    "address": "625003, г. Тюмень, ул. Володарского 14",
+    "lat": 57.1579199,
+    "lon": 65.5339743,
+    "source": "https://www.openstreetmap.org/way/31543261",
+    "osmAddress": "Тюмень, улица Володарского, 14",
+    "snapshot": "tyumen-blocksnet",
+    "osmVersion": 11
+  },
+  "468": {
+    "address": "625022, Тюменская область, г.о. город Тюмень, г. Тюмень, ул. Ю.-Р.Г.Эрвье, д. 32 стр. 1",
+    "lat": 57.1699193,
+    "lon": 65.5652222,
+    "source": "https://www.openstreetmap.org/way/584869971",
+    "osmAddress": "улица Эрвье, 32 с1",
+    "snapshot": "tyumen-blocksnet",
+    "osmVersion": 3,
+    "osmPostcode": "625022"
+  },
+  "469": {
+    "address": "625042, Тюменская область, г.о. город Тюмень, г. Тюмень, ул. Федюнинского, д. 30строение3",
+    "lat": 57.1009454,
+    "lon": 65.5519077,
+    "source": "https://www.openstreetmap.org/way/1389617018",
+    "osmAddress": "улица Федюнинского, 30 с3",
+    "snapshot": "tyumen-blocksnet",
+    "osmVersion": 2
+  },
+  "470": {
+    "address": "625051, Тюменская область, г.о. город Тюмень, г. Тюмень, ул. Олимпийская, д. 11",
+    "lat": 57.113953,
+    "lon": 65.5850588,
+    "source": "https://www.openstreetmap.org/way/24889036",
+    "osmAddress": "Тюмень, Олимпийская улица, 11",
+    "snapshot": "tyumen-blocksnet",
+    "osmVersion": 6
+  },
+  "471": {
+    "address": "625028, Тюменская область, г.о. город Тюмень, г. Тюмень, ул. Широтная, д. 186в",
+    "lat": 57.0979911,
+    "lon": 65.6134811,
+    "source": "https://www.openstreetmap.org/way/311366216",
+    "osmAddress": "Широтная улица, 186В",
+    "snapshot": "tyumen-blocksnet",
+    "osmVersion": 5
+  }
+}

@@ -162,10 +162,10 @@ async function checkMap() {
   }
 }
 
-checkMap().then(
-  () => console.log("Яндекс Карты: JavaScript API 2.1 загрузился с разрешённого домена, контрольная метка видна, тайл подложки получен."),
-  (error) => {
-    console.error(error.message);
-    process.exitCode = 1;
-  },
-);
+checkMap().then(async () => {
+  console.log("Яндекс Карты: JavaScript API 2.1 загрузился с разрешённого домена, контрольная метка видна, тайл подложки получен.");
+  await require("../site/map/check.cjs")();
+}).catch((error) => {
+  console.error(error.message);
+  process.exitCode = 1;
+});
