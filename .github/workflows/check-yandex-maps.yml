@@ -2,6 +2,11 @@ name: Проверка JavaScript API Яндекс Карт
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_map:
+        description: Опубликовать выпуск карты 6dae4f4 на GitHub Pages
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -13,6 +18,7 @@ permissions:
 
 jobs:
   browser-check:
+    if: ${{ !inputs.publish_map }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -31,3 +37,77 @@ jobs:
         env:
           YANDEX_MAPS_JS_API_KEY: ${{ secrets.YANDEX_MAPS_JS_API_KEY }}
         run: node tools/check_yandex_maps.cjs
+
+  build-map:
+    if: ${{ github.ref == 'refs/heads/site/map' && inputs.publish_map }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      MAP_RELEASE: 6dae4f445886301d6af661ade59df9526a027f28
+      MAP_URL: https://barsicc.github.io/ozon/site/map/
+    steps:
+      - name: Проверить текущий сайт проекта
+        run: |
+          project_status=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' https://barsicc.github.io/ozon/)
+          map_status=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$MAP_URL")
+          echo "Сайт проекта: HTTP $project_status. Путь карты: HTTP $map_status."
+          if [[ "$project_status" != 404 ]]; then
+            echo '::error::По корневому адресу проекта уже отвечает сайт. Сначала включите его файлы в артефакт Pages.'
+            exit 1
+          fi
+          if [[ "$map_status" == 200 ]]; then
+            current_release=$(curl -fsS --max-time 20 "${MAP_URL}release.txt")
+            if [[ "$current_release" != "$MAP_RELEASE" ]]; then
+              echo '::error::На пути карты уже опубликован другой выпуск.'
+              exit 1
+            fi
+          elif [[ "$map_status" != 404 ]]; then
+            echo '::error::Не удалось подтвердить, что путь карты свободен.'
+            exit 1
+          fi
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.MAP_RELEASE }}
+          persist-credentials: false
+      - name: Собрать выпуск по отдельному пути
+        env:
+          YANDEX_MAPS_JS_API_KEY: ${{ secrets.YANDEX_MAPS_JS_API_KEY }}
+        run: |
+          if [[ -z "${YANDEX_MAPS_JS_API_KEY//[[:space:]]/}" ]]; then
+            echo '::error::Секрет YANDEX_MAPS_JS_API_KEY отсутствует.'
+            exit 1
+          fi
+          test "$(git rev-parse HEAD)" = "$MAP_RELEASE"
+          python3 site/map/build.py "$RUNNER_TEMP/ozon-pages/site/map"
+          printf '%s\n' "$MAP_RELEASE" > "$RUNNER_TEMP/ozon-pages/site/map/release.txt"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/ozon-pages
+
+  deploy-map:
+    needs: build-map
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}site/map/
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
+  verify-published-map:
+    needs: deploy-map
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Подготовить Playwright для установленного Chrome
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
+      - name: Открыть опубликованный сайт и проверить метку и поиск
+        run: node site/map/check-published.cjs
