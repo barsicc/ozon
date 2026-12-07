@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+env:
+  MAP_RELEASE: 6dae4f445886301d6af661ade59df9526a027f28
+  MAP_URL: https://barsicc.github.io/ozon/site/map/
+
 jobs:
   browser-check:
     if: ${{ !inputs.publish_map }}
@@ -38,13 +42,10 @@ jobs:
           YANDEX_MAPS_JS_API_KEY: ${{ secrets.YANDEX_MAPS_JS_API_KEY }}
         run: node tools/check_yandex_maps.cjs
 
-  build-map:
+  check-pages-path:
     if: ${{ github.ref == 'refs/heads/site/map' && inputs.publish_map }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    env:
-      MAP_RELEASE: 6dae4f445886301d6af661ade59df9526a027f28
-      MAP_URL: https://barsicc.github.io/ozon/site/map/
     steps:
       - name: Проверить текущий сайт проекта
         run: |
@@ -65,6 +66,20 @@ jobs:
             echo '::error::Не удалось подтвердить, что путь карты свободен.'
             exit 1
           fi
+
+  deploy-map:
+    needs: check-pages-path
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency: github-pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ env.MAP_URL }}
+    steps:
       - uses: actions/checkout@v5
         with:
           ref: ${{ env.MAP_RELEASE }}
@@ -83,21 +98,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/ozon-pages
-
-  deploy-map:
-    needs: build-map
-    runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    concurrency: github-pages
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}site/map/
-    steps:
       - uses: actions/deploy-pages@v4
-        id: deployment
 
   verify-published-map:
     needs: deploy-map

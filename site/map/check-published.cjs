@@ -1,8 +1,8 @@
 const assert = require("node:assert/strict");
 const { chromium, devices } = require("playwright");
 
-const url = new URL("https://barsicc.github.io/ozon/site/map/");
-const release = "6dae4f445886301d6af661ade59df9526a027f28";
+const url = new URL(process.env.MAP_URL);
+const release = process.env.MAP_RELEASE;
 
 async function waitForRelease() {
   const marker = new URL("release.txt", url);
@@ -29,6 +29,7 @@ async function checkPublished() {
       geolocation: { latitude: 55.7096004, longitude: 37.470771 },
       permissions: ["geolocation"],
     });
+    stage = "загрузка опубликованного каталога";
     const dataResponse = await context.request.get(new URL("warehouses.json", url).href);
     assert.ok(dataResponse.ok());
     const warehouses = await dataResponse.json();
