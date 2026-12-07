@@ -128,11 +128,13 @@ async function checkRelease() {
         await page.locator("#zoom-in").click();
         await waitForView(page, zoom, "greater");
       }
-      stage = `${label}: нажатие на проверенную метку на карте`;
+      stage = `${label}: обычная метка на уровне зума 18`;
       const marker = page.locator(`.warehouse-pin[data-warehouse-id="${verified.id}"]`);
       await marker.waitFor({ timeout: 10000 });
       const box = await marker.boundingBox();
       const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+      const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.className, { x, y });
+      stage = `${label}: нажатие на проверенную метку (${Math.round(x)}, ${Math.round(y)}, ${String(hit).slice(0, 100)})`;
       if (mobile) await page.touchscreen.tap(x, y);
       else await page.mouse.click(x, y);
       await page.locator("#warehouse-card").waitFor({ timeout: 10000 });

@@ -26,7 +26,7 @@ let copyReset;
 
 function readTabState() {
   // A fresh tab can inherit sessionStorage when opened from another tab.
-  if (!["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type)) {
+  if (!document.wasDiscarded && !["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type)) {
     return {};
   }
   try {
@@ -94,6 +94,10 @@ function renderResults() {
     const rank = (warehouse) => Number(warehouse.searchName === query || warehouse.searchAddress === query);
     matches.sort((a, b) => rank(b) - rank(a));
   }
+  showResults(matches);
+}
+
+function showResults(matches) {
   const fragment = document.createDocumentFragment();
   for (const warehouse of matches) {
     const row = document.createElement("li");
@@ -114,7 +118,8 @@ function renderResults() {
     row.textContent = "Склады не найдены";
     fragment.append(row);
   }
-  results.append(fragment);
+  results.replaceChildren(fragment);
+  results.hidden = false;
 }
 
 function routeUrl(warehouse) {
@@ -225,18 +230,25 @@ function visibleWarehouses() {
   );
 }
 
-function createPlacemark(warehouse, active = false) {
+function createPlacemark(warehouse, active = false, group = [warehouse]) {
   const marker = new ymaps.Placemark(warehouse.position, {
     warehouseId: warehouse.id,
     pinClass: active ? "warehouse-pin is-selected" : "warehouse-pin",
+    count: group.length > 1 ? group.length : "",
     hintContent: warehouse.name,
   }, {
     iconLayout: pinLayout,
     iconShape: { type: "Circle", coordinates: [0, 0], radius: 16 },
     openBalloonOnClick: false,
   });
-  marker.events.add("click", () => {
+  marker.events.add("click", (event) => {
     ++interaction;
+    if (group.length > 1) {
+      event.stopPropagation();
+      closeCard();
+      showResults(group);
+      return;
+    }
     selectWarehouse(warehouse);
   });
   return marker;
@@ -252,7 +264,13 @@ function renderMarkers() {
   if (!map) return;
   clearSelectedMarker();
   clusterer.removeAll();
-  clusterer.add(visibleWarehouses().map((warehouse) => createPlacemark(warehouse)));
+  const locations = new Map();
+  for (const warehouse of visibleWarehouses()) {
+    const key = warehouse.position.join(",");
+    if (!locations.has(key)) locations.set(key, []);
+    locations.get(key).push(warehouse);
+  }
+  clusterer.add([...locations.values()].map((group) => createPlacemark(group[0], false, group)));
   updateSelectedMarker();
 }
 
@@ -328,7 +346,7 @@ async function initMap() {
   const behavior = ["drag", "dblClickZoom", "multiTouch", "scrollZoom"];
   map = new ymaps.Map(mapElement, { ...(previousView ?? overview), controls: [], behaviors: behavior });
   pinLayout = ymaps.templateLayoutFactory.createClass(
-    '<span class="{{ properties.pinClass }}" data-warehouse-id="{{ properties.warehouseId }}"></span>'
+    '<span class="{{ properties.pinClass }}" data-warehouse-id="{{ properties.warehouseId }}">{{ properties.count }}</span>'
   );
   clusterer = new ymaps.Clusterer({ clusterOpenBalloonOnClick: false, maxZoom: 17 });
   map.geoObjects.add(clusterer);
@@ -409,7 +427,7 @@ mapElement.addEventListener("wheel", () => { ++interaction; }, { passive: true }
 
 byId("close-card").addEventListener("click", () => {
   closeCard();
-  search.focus();
+  mapElement.focus({ preventScroll: true });
   results.hidden = true;
 });
 copy.addEventListener("click", async () => {
