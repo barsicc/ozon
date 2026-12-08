@@ -1,11 +1,13 @@
 """Audit the existing warehouse catalog against Geoapify, one group at a time."""
 from argparse import ArgumentParser
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import os
 from pathlib import Path
 import re
+from threading import Lock
 import time
 from urllib.error import HTTPError
 from urllib.parse import urlencode
@@ -262,11 +264,32 @@ class ApiFailure(Exception):
         self.stop = stop
 
 
+request_lock = Lock()
+next_request_time = 0.0
+
+
+def wait_for_request_slot():
+    global next_request_time
+    while True:
+        with request_lock:
+            delay = next_request_time - time.monotonic()
+            if delay <= 0:
+                next_request_time = time.monotonic() + 0.25
+                return
+        time.sleep(delay)
+
+
+def pause_requests(delay):
+    global next_request_time
+    with request_lock:
+        next_request_time = max(next_request_time, time.monotonic() + delay)
+
+
 def fetch_results(query, api_key):
     params = urlencode({"text": query, "format": "json", "lang": "ru", "limit": 5,
                         "filter": "countrycode:ru", "apiKey": api_key})
     for attempt in range(3):
-        time.sleep(0.25)
+        wait_for_request_slot()
         try:
             with urlopen(f"{API_URL}?{params}", timeout=15) as response:
                 payload = json.load(response)
@@ -284,7 +307,7 @@ def fetch_results(query, api_key):
                 delay = int(retry_after) if retry_after.isdigit() else 2 ** (attempt + 1)
                 if delay > 60:
                     raise ApiFailure("http_429", stop=True) from None
-                time.sleep(delay)
+                pause_requests(delay)
             elif error.code >= 500 and attempt < 2:
                 time.sleep(2 ** attempt)
             else:
@@ -346,17 +369,23 @@ def audit(stage, api_key, output):
             row["old"] = old
         rows.append(row)
 
-    api_stopped = False
-    for row in rows:
-        if stage == "prepare":
-            break
-        if api_stopped:
+    stop_reason = None
+
+    def process(row):
+        nonlocal stop_reason
+        if stop_reason:
             row["status"] = "api_not_run"
-            row["reason"] = api_stopped
+            row["reason"] = stop_reason
         elif audit_row(row, api_key):
-            api_stopped = row["reason"]
+            stop_reason = row["reason"]
         if "old" in row:
             row["comparison"] = compare_old(row, row["old"])
+
+    if stage != "prepare":
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            for index, _ in enumerate(pool.map(process, rows), 1):
+                if index % 50 == 0:
+                    print(f"Проверено {index} из {len(rows)} строк.", flush=True)
 
     summary = Counter(row.get("status", "prepared") for row in rows)
     reasons = Counter(row["reason"] for row in rows if row.get("status") == "unresolved")
