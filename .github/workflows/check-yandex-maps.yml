@@ -7,6 +7,14 @@ on:
         description: Опубликовать выпуск карты 6dae4f4 на GitHub Pages
         type: boolean
         default: false
+      geocode_stage:
+        description: Группа для сверки с Geoapify
+        type: choice
+        default: none
+        options:
+          - none
+          - missing
+          - existing
   push:
     branches: [main]
     paths:
@@ -22,7 +30,7 @@ env:
 
 jobs:
   browser-check:
-    if: ${{ !inputs.publish_map }}
+    if: ${{ !inputs.publish_map && (inputs.geocode_stage == '' || inputs.geocode_stage == 'none') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -43,7 +51,7 @@ jobs:
         run: node tools/check_yandex_maps.cjs
 
   check-pages-path:
-    if: ${{ github.ref == 'refs/heads/site/map' && inputs.publish_map }}
+    if: ${{ github.ref == 'refs/heads/site/map' && inputs.publish_map && inputs.geocode_stage == 'none' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -112,3 +120,22 @@ jobs:
         run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
       - name: Открыть опубликованный сайт и проверить метку и поиск
         run: node site/map/check-published.cjs
+
+  audit-geoapify:
+    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && (inputs.geocode_stage == 'missing' || inputs.geocode_stage == 'existing') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Сверить адреса и сохранить результаты
+        env:
+          GEOAPIFY_API_KEY: ${{ secrets.GEOAPIFY_API_KEY }}
+          GEOCODE_STAGE: ${{ inputs.geocode_stage }}
+        run: python3 -B site/map/check_geoapify.py "$GEOCODE_STAGE" "$RUNNER_TEMP/geoapify/audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geoapify-${{ inputs.geocode_stage }}
+          path: ${{ runner.temp }}/geoapify/audit.json
+          retention-days: 7
