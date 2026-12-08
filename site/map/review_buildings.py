@@ -1,0 +1,187 @@
+"""Read primary public sources for warehouse building verification."""
+from argparse import ArgumentParser
+import base64
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
+
+from build import SITE, read_catalog
+from check_geoapify import reference, street_key
+
+OSM = "https://api.openstreetmap.org/api/0.6"
+SPB = "https://gis.iac.spb.ru/arcgis/rest/services/EAS_SERVICE/EAS_SERVICE_WGS84/MapServer/3"
+EXTRA_WAYS = {44062291, 109831984, 375901139, 93097547, 392994751, 54842621, 25107551, 506446428,
+              73027277, 965622842, 1550239945, 1509139038, 149295144, 53168330, 414351600, 288106740,
+              907262692, 164928304, 136194361, 308320784, 192940378, 192940377, 41658373, 1103771223,
+              249861617, 728773124}
+EXTRA_RELATIONS = {21022396, 13250557, 17008523}
+EXTRA_NODES = {11155895334, 12199052559, 7480016689, 11071758616}
+
+
+def fetch(url, params=None, timeout=30):
+    if params:
+        url += "?" + urlencode(params)
+    req = Request(url, headers={"User-Agent": "OzonWarehouseMap/1.0 (https://github.com/barsicc/ozon)"})
+    with urlopen(req, timeout=timeout) as response:
+        return response.read()
+
+
+def source_rows(audit_file):
+    old = json.loads((SITE / "coordinates.json").read_text(encoding="utf-8"))
+    audit = {row["id"]: row for row in json.loads(audit_file.read_text(encoding="utf-8"))["rows"]}
+    for index, (region, name, address) in enumerate(read_catalog(), 1):
+        if str(index) not in old:
+            yield {
+                "id": index, "region": region, "address": address, "name": name,
+                "reference": reference(index, region, address),
+                "candidates": [
+                    c for q in audit.get(index, {}).get("queries", []) for c in q.get("candidates", [])
+                ],
+            }
+
+
+def osm_object(candidate):
+    if candidate.get("datasource", {}).get("sourcename") != "openstreetmap":
+        return None
+    data = bytes.fromhex(candidate["place_id"])
+    path = re.search(rb"openstreetmap:address:(way|node|relation)/(\d+)", data)
+    if path:
+        return path[1].decode("ascii"), int(path[2])
+    if len(data) >= 31 and data[21:23] == bytes.fromhex("f901") and data[20] in (1, 2, 3):
+        return {1: "relation", 2: "way", 3: "node"}[data[20]], int.from_bytes(data[23:31], "little")
+    return None
+
+
+def batches(values, size=75):
+    values = sorted(values)
+    for offset in range(0, len(values), size):
+        yield values[offset:offset + size]
+
+
+def load_osm(path, params=None):
+    try:
+        return ET.fromstring(fetch(OSM + path, params))
+    except (OSError, ValueError, ET.ParseError) as error:
+        print(f"OSM {path.split('?')[0]}: {type(error).__name__}", flush=True)
+        return ET.Element("osm")
+
+
+def osm_evidence(rows):
+    wanted = {"way": set(EXTRA_WAYS), "node": set(EXTRA_NODES), "relation": set(EXTRA_RELATIONS)}
+    associations = {}
+    for row in rows:
+        objects = set()
+        for candidate in row["candidates"]:
+            if candidate["reason"] in {"different_locality", "city_only", "region_not_confirmed"}:
+                continue
+            result = osm_object(candidate)
+            if result and result[1] > 0:
+                kind, identifier = result
+                objects.add(f"{kind}/{identifier}")
+                wanted[kind].add(identifier)
+        associations[row["id"]] = sorted(objects)
+    ways, nodes, relations = {}, {}, {}
+
+    def add(root):
+        for elm in root:
+            if elm.tag == "way":
+                ways[int(elm.attrib["id"])] = elm
+            elif elm.tag == "node":
+                nodes[int(elm.attrib["id"])] = elm
+            elif elm.tag == "relation":
+                relations[int(elm.attrib["id"])] = elm
+
+    for batch in batches(wanted["way"], 40):
+        add(load_osm("/ways", {"ways": ",".join(map(str, batch))}))
+    for identifier in sorted(wanted["relation"]):
+        add(load_osm(f"/relation/{identifier}/full"))
+    members = {int(child.attrib["ref"]) for way in ways.values() for child in way.findall("nd")}
+    for batch in batches((wanted["node"] | members) - nodes.keys(), 100):
+        add(load_osm("/nodes", {"nodes": ",".join(map(str, batch))}))
+
+    def tags(element):
+        return {tag.attrib["k"]: tag.attrib["v"] for tag in element.findall("tag")
+                if tag.attrib["k"].startswith("addr:") or tag.attrib["k"] in {"name", "brand", "type", "building", "shop", "amenity"}}
+
+    def vertex(ref):
+        return [float(nodes[ref].attrib[key]) for key in ("lon", "lat")]
+
+    def outline(way):
+        refs = [int(nd.attrib["ref"]) for nd in way.findall("nd")]
+        return [vertex(ref) for ref in refs] if all(ref in nodes for ref in refs) else []
+
+    features = {}
+    for identifier, way in ways.items():
+        features[f"way/{identifier}"] = {"tags": tags(way), "geometry": outline(way), "version": way.attrib["version"]}
+    for identifier in wanted["node"] & nodes.keys():
+        features[f"node/{identifier}"] = {"tags": tags(nodes[identifier]), "geometry": vertex(identifier),
+                                           "version": nodes[identifier].attrib["version"]}
+    for identifier, relation in relations.items():
+        features[f"relation/{identifier}"] = {
+            "tags": tags(relation), "version": relation.attrib["version"],
+            "members": [{"role": member.attrib["role"], "object": f"way/{member.attrib['ref']}"}
+                        for member in relation.findall("member") if member.attrib["type"] == "way"],
+        }
+    print(f"OSM: {len(features)} объектов с тегами и геометрией.", flush=True)
+    return {"rows": associations, "features": features}
+
+
+def registry_evidence(rows):
+    try:
+        metadata = json.loads(fetch(SPB, {"f": "json"}))
+    except (OSError, ValueError) as error:
+        return {"error": type(error).__name__, "url": SPB}
+    fields = [field["name"] for field in metadata.get("fields", [])]
+    print(f"Петербургский реестр: {metadata.get('name')}, поля {fields}", flush=True)
+
+    def query(row):
+        ref = row["reference"]
+        street = street_key(ref["street"])[0]
+        if not street and row["id"] == 321:
+            street = ("6-я", "линия")
+        number = re.search(r"\d+", ref["house"] or (row["address"].split("д.55")[-1] if row["id"] != 321 else "55"))
+        if not street or not number:
+            return []
+        words = sorted(street, key=len, reverse=True)[:2]
+        conditions = [f"UPPER(PADDRESS) LIKE '%{word.upper().replace(chr(39), chr(39) * 2)}%'" for word in words]
+        conditions.append(f"HOUSE LIKE '{number[0]}%'")
+        params = {"f": "json", "where": " AND ".join(conditions),
+                  "outFields": "PADDRESS,HOUSE,LITER,КОРПУС,ID_BUILDING_EAS", "outSR": 4326,
+                  "returnGeometry": "true", "resultRecordCount": 60}
+        try:
+            result = json.loads(fetch(SPB + "/query", params, timeout=18))
+        except (OSError, ValueError) as error:
+            return {"error": type(error).__name__}
+        if "error" in result:
+            return {"error": result["error"]}
+        return result.get("features", [])
+
+    city_rows = [row for row in rows if row["region"].startswith("Ленинградская")]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        selected = dict(zip((row["id"] for row in city_rows), pool.map(query, city_rows)))
+    print(f"Петербургский реестр: {sum(bool(v) and isinstance(v, list) for v in selected.values())} адресных запросов вернули данные.", flush=True)
+    return {"url": SPB, "fields": fields, "rows": selected}
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("source", choices=("osm", "registry"))
+    parser.add_argument("audit", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    rows = list(source_rows(args.audit))
+    evidence = (osm_evidence if args.source == "osm" else registry_evidence)(rows)
+    payload = json.dumps(evidence, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    args.output.write_bytes(payload)
+    encoded = base64.b64encode(gzip.compress(payload)).decode("ascii")
+    for offset in range(0, len(encoded), 12000):
+        print(f"AUDIT_GZIP {offset // 12000:03d} {encoded[offset:offset + 12000]}")
+
+
+if __name__ == "__main__":
+    main()
