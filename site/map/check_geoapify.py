@@ -333,17 +333,20 @@ def audit_row(row, api_key):
             result = fetch_results(query, api_key)
         except ApiFailure as error:
             row["queries"].append({"stage": label, "text": query, "error": error.status})
-            row["status"] = "api_error"
-            row["reason"] = error.status
-            return error.stop
+            if error.stop:
+                row["status"] = "api_error"
+                row["reason"] = error.status
+                return True
+            continue
         reason, point, evidence = summarize_candidates(expected, result)
         row["queries"].append({"stage": label, "text": query, "reason": reason, "candidates": evidence})
         if point:
             row["status"] = label
             row["point"] = point
             return False
-    row["status"] = "unresolved"
-    row["reason"] = row["queries"][-1]["reason"]
+    errors = [query["error"] for query in row["queries"] if "error" in query]
+    row["status"] = "api_error" if errors else "unresolved"
+    row["reason"] = errors[-1] if errors else row["queries"][-1]["reason"]
     return False
 
 

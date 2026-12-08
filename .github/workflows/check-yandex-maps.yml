@@ -201,11 +201,14 @@ jobs:
         env:
           GEOAPIFY_API_KEY: ${{ secrets.GEOAPIFY_API_KEY }}
           GEOCODE_GROUP: ${{ inputs.audit_group }}
-        run: python3 -B site/map/check_geoapify.py "$GEOCODE_GROUP" "$RUNNER_TEMP/retry.json" --retry-from "$RUNNER_TEMP/geocoding-review/audit.json"
+        run: |
+          previous="$RUNNER_TEMP/geocoding-review/audit.json"
+          if [[ "$GEOCODE_GROUP" == retry-* ]]; then previous="$RUNNER_TEMP/geocoding-review/retry.json"; fi
+          python3 -B site/map/check_geoapify.py "${GEOCODE_GROUP#retry-}" "$RUNNER_TEMP/retry.json" --retry-from "$previous"
       - uses: actions/upload-artifact@v4
         if: ${{ inputs.geocode_stage == 'retry' }}
         with:
-          name: geoapify-retry-${{ inputs.audit_group }}
+          name: geoapify-${{ startsWith(inputs.audit_group, 'retry-') && inputs.audit_group || format('retry-{0}', inputs.audit_group) }}
           path: ${{ runner.temp }}/retry.json
           retention-days: 7
       - name: Передать содержимое отчёта для локальной сверки
