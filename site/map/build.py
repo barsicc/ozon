@@ -48,6 +48,8 @@ def prepare_data():
             if not (math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180):
                 raise ValueError(f"Недопустимые координаты, строка {index}")
             warehouse["position"] = [lat, lon]
+            if point.get("geocoder") == "Geoapify":
+                warehouse["geocoder"] = "Geoapify"
         warehouses.append(warehouse)
     return warehouses
 

@@ -166,6 +166,24 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 2
   },
+  "19": {
+    "address": "Московская область, г.о. Одинцовский, пгт. Новоивановское, ул Агрохимиков, д. 9В",
+    "lat": 55.7041897,
+    "lon": 37.3630636,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Агрохимиков 9В, Новоивановское, Московская область, Россия, 143025",
+    "placeId": "511b2f38de78ae4240590cd759e322da4b40f00102f901a9e6a05c00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "20": {
     "address": "121087, г. Москва, Большая Филёвская, д.3",
     "lat": 55.7517066,
@@ -192,6 +210,24 @@
     "osmAddress": "Москва, Ленинский проспект, 121/1 к2",
     "snapshot": "moscow-hack25",
     "osmVersion": 7
+  },
+  "23": {
+    "address": "117393, г Москва, вн.тер.г. муниципальный округ Обручевский, ул Архитектора Власова, д. 20",
+    "lat": 55.6708145,
+    "lon": 37.5433527,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Архитектора Власова 20, Обручевский район, Москва, Россия, 117393",
+    "placeId": "51be58ce948cc54240595f97e13fddd54b40f00102f901dbf1920400000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "24": {
     "address": "119334, г Москва, вн.тер.г. муниципальный округ Гагаринский, пр-кт Ленинский, д. 40",
@@ -350,6 +386,16 @@
     "osmAddress": "Москва, Большая Черёмушкинская улица, 2А с3",
     "snapshot": "moscow-hack25",
     "osmVersion": 7
+  },
+  "42": {
+    "address": "117321, г.Москва, Профсоюзная улица, 136к1",
+    "lat": 55.628937199999996,
+    "lon": 37.51304613441751,
+    "source": "https://www.openstreetmap.org/way/45418612",
+    "osmAddress": "Профсоюзная улица, 136 к1",
+    "osmVersion": 5,
+    "snapshot": "moscow-hack25",
+    "verification": "Совпадение полного адреса и контура здания с кандидатами Geoapify."
   },
   "43": {
     "address": "115419, г. Москва, ул. Шаболовка , д. 65к1",
@@ -690,6 +736,16 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 47
   },
+  "83": {
+    "address": "108814, г.Коммунарка, Николо-Хованская улица, 7с1",
+    "lat": 55.58888365,
+    "lon": 37.45150647984063,
+    "source": "https://www.openstreetmap.org/way/1103771223",
+    "osmAddress": "Николо-Хованская улица, 7 с1",
+    "osmVersion": 3,
+    "snapshot": "moscow-hack25",
+    "verification": "Совпадение полного адреса и контура здания с кандидатами Geoapify."
+  },
   "84": {
     "address": "117587,Россия,Москва г,Кировоградская ул,9,к. 1",
     "lat": 55.6256525,
@@ -699,6 +755,24 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 10,
     "osmPostcode": "117587"
+  },
+  "85": {
+    "address": "143401, МО, г.Красногорск, Красногорский бульвар 4 к1",
+    "lat": 55.814863,
+    "lon": 37.36225,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Красногорский бульвар 4 к1, Красногорск, MS, Россия, 143401",
+    "placeId": "51ee7c3f355eae42405938dc476e4de84b40f00103f9010d33360003000000c00203e203266f70656e7374726565746d61703a616464726573733a6e6f64652f3132383838343533393031",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "86": {
     "address": "115470, г Москва, Нагатинская наб, д. 34",
@@ -747,6 +821,24 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 49,
     "osmPostcode": "105064"
+  },
+  "91": {
+    "address": "143002, РОССИЯ, Московская обл, Одинцово г.,Полевая ул, 19",
+    "lat": 55.6599662,
+    "lon": 37.2531339,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Полевая улица 19, Одинцово, Московская область, Россия, 143002",
+    "placeId": "5125010fb166a042405992bbbec579d44b40f00102f9010432702b00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48027737591"
   },
   "92": {
     "address": "129090 Москва,Большая Спасская улица, 8с1А",
@@ -960,6 +1052,16 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 4
   },
+  "117": {
+    "address": "125438, г Москва, вн.тер.г. муниципальный округ Головинский, ул Онежская, д. 9/4 к. А",
+    "lat": 55.84822565,
+    "lon": 37.51941486478235,
+    "source": "https://www.openstreetmap.org/way/28276189",
+    "osmAddress": "Онежская улица, 9/4 кА",
+    "osmVersion": 10,
+    "snapshot": "moscow-hack25",
+    "verification": "Совпадение полного адреса и контура здания с кандидатами Geoapify."
+  },
   "118": {
     "address": "111033, Москва, улица Золоторожский Вал д. 11 с22",
     "lat": 55.7498987,
@@ -968,6 +1070,24 @@
     "osmAddress": "улица Золоторожский Вал, 11 с22",
     "snapshot": "moscow-hack25",
     "osmVersion": 6
+  },
+  "119": {
+    "address": "129626, г Москва, вн.тер.г. муниципальный округ Алексеевский, ул Новоалексеевская, д. 14 стр. 1",
+    "lat": 55.8082705,
+    "lon": 37.6459724,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Новоалексеевская улица 14 с1, Алексеевский район, Москва, MS, Россия, 129626",
+    "placeId": "512f0f3e39afd242405929e9616875e74b40f00102f901549a830500000000c00203e203226f70656e7374726565746d61703a616464726573733a7761792f3932353130383034",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "120": {
     "address": "127238, г Москва, вн.тер.г. муниципальный округ Тимирязевский, проезд Локомотивный, д. 4",
@@ -1184,6 +1304,24 @@
     "osmVersion": 3,
     "osmPostcode": "127282"
   },
+  "145": {
+    "address": "127486, г Москва, вн.тер.г. муниципальный округ Западное Дегунино, ул Ивана Сусанина, д. 2 стр. 7",
+    "lat": 55.86566,
+    "lon": 37.527184,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Ивана Сусанина 2 c7, Krasnooktyabr'skij, Москва, MS, Россия, 127486",
+    "placeId": "51bb7cebc37ac342405949ba66f2cdee4b40f00102f9019f27bd0100000000c00203e203226f70656e7374726565746d61703a616464726573733a7761792f3239313733363633",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "146": {
     "address": "105118, Москва, Измайловское шоссе, 6",
     "lat": 55.7791086,
@@ -1256,6 +1394,24 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 3
   },
+  "155": {
+    "address": "107564, г Москва, вн.тер.г. муниципальный округ Богородское, ул Краснобогатырская, д. 40",
+    "lat": 55.8092688,
+    "lon": 37.7031678,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Краснобогатырская улица 40, район Богородское, Москва, Россия, 107564",
+    "placeId": "51d64c086701da4240592ad6ba1e96e74b40f00101f901811d260100000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "156": {
     "address": "125562, г. Москва, Алтуфьевское ш., 24к1",
     "lat": 55.863109,
@@ -1273,6 +1429,24 @@
     "osmAddress": "Лазоревый проезд, 10",
     "snapshot": "moscow-hack25",
     "osmVersion": 2
+  },
+  "158": {
+    "address": "107392 Москва Просторная улица 7с1",
+    "lat": 55.806137,
+    "lon": 37.7157946,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Просторная улица 7с1, район Богородское, Москва, Россия, 107392",
+    "placeId": "51a3d34e289fdb4240593b8c497f2fe74b40f00102f9016e06cb4700000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "159": {
     "address": "117042, г. Москва, вн.тер.г. муниципальный округ Южное Бутово, ул. Южнобутовская, д. 70",
@@ -1319,6 +1493,24 @@
     "osmAddress": "улица Декабристов, 43 с1",
     "snapshot": "moscow-hack25",
     "osmVersion": 8
+  },
+  "164": {
+    "address": "143442, Московская область, г.о. Красногорск, пгт. Отрадное, ул Лесная, д. 17А",
+    "lat": 55.8706809,
+    "lon": 37.3319372,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Лесная улица 17А, Отрадное, Московская область, Россия, 143442",
+    "placeId": "51b4290deb7caa4240593d60c37872ef4b40f00102f901efbd4b5200000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "165": {
     "address": "109451, г. Москва, Братиславская 20",
@@ -1476,6 +1668,24 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 3
   },
+  "184": {
+    "address": "141406, Московская область Химки мкр, Левобережный, ул. Совхозная 19А",
+    "lat": 55.9020883,
+    "lon": 37.4770595,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Совхозная улица 19А, Левобережный, Химки, Московская область, Россия, 141406",
+    "placeId": "51815f234910bd424059584d21a177f34b40f00102f90157269c5600000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "185": {
     "address": "111395, г. Москва, Красный казанец ул. 1Б",
     "lat": 55.7230222,
@@ -1547,6 +1757,24 @@
     "osmAddress": "улица Лемешко, 10",
     "snapshot": "moscow-garbagequest",
     "osmVersion": 2
+  },
+  "193": {
+    "address": "143430, Московская область, г.о. Красногорск, пгт. Нахабино, ул Станционная, д. 22/1",
+    "lat": 55.8453251,
+    "lon": 37.1885316,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Станционная улица 22/1, Нахабино, Московская область, Россия, 143430",
+    "placeId": "519b21b0cd2198424059747ee59c33ec4b40f00102f90120b2165100000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "194": {
     "address": "109507,Россия,Москва г,Ферганский проезд,10Б,стр. 2",
@@ -1679,6 +1907,24 @@
     "osmVersion": 1,
     "osmPostcode": "129347"
   },
+  "212": {
+    "address": "143968, Московская область, г.о. Реутов, г Реутов, ул Победы, д. 31Б",
+    "lat": 55.7659263,
+    "lon": 37.8485866,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Победы 31Б, 6-й микрорайон, Реутов, MS, Россия, 143968",
+    "placeId": "517369577c9eec424059b9d27cdf09e24b40f00102f90137e7a22e00000000c0020392030a4a6163204d6f746f7273e203236f70656e7374726565746d61703a616464726573733a7761792f373832343237393539",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "213": {
     "address": "105523, г. Москва, Щёлковское ш., 86",
     "lat": 55.8110172,
@@ -1782,6 +2028,24 @@
     "snapshot": "moscow-garbagequest",
     "osmVersion": 6
   },
+  "227": {
+    "address": "Московская область, г.о. Химки, г Химки, мкр. Подрезково, ул Центральная стр. 4С",
+    "lat": 55.9481967,
+    "lon": 37.3340777,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Центральная улица 4С, Подрезково, Химки, MS, Россия, 141436",
+    "placeId": "5155e9dd0ec3aa4240596a566c825ef94b40f00102f901f9084f2000000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f353432303530353533",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "228": {
     "address": "111677, г. Москва, Рождественская д. 23к2",
     "lat": 55.7046695,
@@ -1829,6 +2093,24 @@
     "snapshot": "moscow-garbagequest",
     "osmVersion": 2
   },
+  "233": {
+    "address": "142117, МО, г.о. Подольск, г Подольск, пр-кт Октябрьский, д. 8а",
+    "lat": 55.4313016,
+    "lon": 37.507859,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Октябрьский проспект 8А, Подольск, Московская область, Россия, 142100",
+    "placeId": "5159fd118601c1424059325b0de434b74b40f00102f9019276a53100000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "234": {
     "address": "142100,Россия,Московская обл,Подольск г,Комсомольская ул,3",
     "lat": 55.4290876,
@@ -1837,6 +2119,78 @@
     "osmAddress": "Подольск, Комсомольская улица, 3",
     "snapshot": "moscow-garbagequest",
     "osmVersion": 4
+  },
+  "235": {
+    "address": "Московская область, г.о. Наро-Фоминский, г Апрелевка, ул Жасминовая, зд. 11",
+    "lat": 55.5328434,
+    "lon": 37.0607403,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Жасминовая улица 11, Апрелевка, MS, Россия, 143362",
+    "placeId": "514d069156c687424059d971683634c44b40f00102f9016030324700000000c00203e203246f70656e7374726565746d61703a616464726573733a7761792f31313934343731353230",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "237": {
+    "address": "140016,Московская область, г.о. Люберцы, г Люберцы, мкр. Зенино ЖК Самолёт, ул Вертолетная, д. 15",
+    "lat": 55.69958,
+    "lon": 37.9660308,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Вертолётная улица 15, Люберцы, Московская область, Россия, 140016",
+    "placeId": "51e076b2e5a6fb424059c47762d68bd94b40f00102f9015c2b0c5300000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "238": {
+    "address": "142100, Россия, Московская обл ., Подольск г ., Комсомольская ул., 1, стр. 34",
+    "lat": 55.424294,
+    "lon": 37.555025,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Комсомольская улица 1 с34, Подольск, MS, Россия, 142102",
+    "placeId": "5130bb270f0bc7424059ccf10a444fb64b40f00102f901c3c20e1700000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f333836383433333331",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "240": {
+    "address": "141070,Россия,Московская обл.Королёв г.Фрунзе ул,2Б",
+    "lat": 55.92378,
+    "lon": 37.822583,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Фрунзе 2Б, Королёв, MS, Россия, 141070",
+    "placeId": "516f9f55664ae942405975594c6c3ef64b40f00102f9011248c10700000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f313330313037343130",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "241": {
     "address": "141732, Московская область, г.о. Лобня, г. Лобня, ул Победы, д. 3",
@@ -1848,6 +2202,24 @@
     "osmVersion": 7,
     "osmPostcode": "141732"
   },
+  "242": {
+    "address": "141080, Московская область, г.о. Королёв, г Королёв, ул Калининградская, д. 5",
+    "lat": 55.9132187,
+    "lon": 37.8498077,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Калининградская улица 5, Костино, Королёв, Московская область, Россия, 141076",
+    "placeId": "51cab1ab7fc6ec4240593e4cb159e4f44b40f00101f901b2da240000000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "243": {
     "address": "143909, Московская область, г.о. Балашиха, г Балашиха, ул Звездная, д. 7Б",
     "lat": 55.8286588,
@@ -1856,6 +2228,60 @@
     "osmAddress": "Звёздная улица, 7Б",
     "snapshot": "moscow-garbagequest",
     "osmVersion": 6
+  },
+  "244": {
+    "address": "141051, РОССИЯ, Московская обл., г. Мытищи, д. Еремино, ул. Дмитровская, стр. 49А/3",
+    "lat": 56.0105336,
+    "lon": 37.538215,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Дмитровская улица 49А/3, Ерёмино, Московская область, Россия, 141051",
+    "placeId": "51bb9ba73ae4c44240592cc13d2a59014c40f00102f901332d640200000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "246": {
+    "address": "Московская область, г.о. Люберцы, пгт. Октябрьский, ул Ленина, стр. 42/1Б",
+    "lat": 55.6053636,
+    "lon": 37.9794645,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Ленина 42/1Б, Октябрьский, MS, Россия, 140060",
+    "placeId": "51e78bbd175ffd4240592b18f08d7ccd4b40f00102f901bb7f623d00000000c00203e203246f70656e7374726565746d61703a616464726573733a7761792f31303239383635343033",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "247": {
+    "address": "124482 г. Зеленоград, Савёлкинский проезд, 10",
+    "lat": 55.9908252,
+    "lon": 37.2211459,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Савёлкинский проезд 10, район Савёлки, Зеленоград, MS, Россия, 124482",
+    "placeId": "517f1244824e9c424059be06335cd3fe4b40f00102f90107e1320200000000c00203e203226f70656e7374726565746d61703a616464726573733a7761792f3336383838383339",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "248": {
     "address": "141075, Московская область, г.о. Королёв, г Королёв, пр-кт Космонавтов, д. 7Г",
@@ -1866,6 +2292,168 @@
     "snapshot": "moscow-garbagequest",
     "osmVersion": 7,
     "osmPostcode": "141080"
+  },
+  "253": {
+    "address": "140150 Московская область, Раменский район, рабочий пос. Быково, ул. Аэропортовская, д.14к18",
+    "lat": 55.6265834,
+    "lon": 38.0553541,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Аэропортовская улица 14 к18, Быково, Московская область, Россия, 140150",
+    "placeId": "518a99d8d71507434059b69b85e233d04b40f00102f901fa213f1100000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "255": {
+    "address": "140188,Россия,Московская обл.Жуковский г.Лацкова ул,3",
+    "lat": 55.6078066,
+    "lon": 38.0769975,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Лацкова 3, Лацкова, Жуковский, Московская область, Россия, 140188",
+    "placeId": "51d72fd80ddb0943405980a54e9bcccd4b40f00102f901671e2e1400000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "256": {
+    "address": "141204, МО, г Пушкино, ул Писаревская, д. 2",
+    "lat": 56.0090879,
+    "lon": 37.8387916,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Алми, Писаревская улица 2, Кудринка, Пушкино, Московская область, Россия, 141207",
+    "placeId": "516b14ed855deb42405908a5d4ca29014c40f00101f90146b2160100000000c00201920308d090d0bbd0bcd0b8",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "257": {
+    "address": "141281, Россия, Московская обл, Пушкинский г.о., Ивантеевка г., Трудовая ул, д. 23",
+    "lat": 55.9654147,
+    "lon": 37.9394212,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Трудовая улица 23, Ивантеевка, Московская область, Россия, 141281",
+    "placeId": "51a49531f43ef8424059f0c979b592fb4b40f00102f901deb5341900000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "258": {
+    "address": "141109, МО, Щелково, Сиреневая улица, 16А",
+    "lat": 55.9322936,
+    "lon": 37.9911263,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Сиреневая улица 16А, Заречный, Щёлково, Московская область, Россия, 141109",
+    "placeId": "514d5a023addfe42405993228d6555f74b40f00102f901aaec150300000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "259": {
+    "address": "141202, Московская область, г.о. Пушкинский, г Пушкино, ул Институтская, д. 25 стр. 1",
+    "lat": 56.0178748,
+    "lon": 37.8615451,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Институтская улица 25 с1, Пушкино, MS, Россия, 141203",
+    "placeId": "51b8431e1c47ee42405916b6b0b849024c40f00102f9017d001c5b00000000c00203e203246f70656e7374726565746d61703a616464726573733a7761792f31353238353631373839",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "260": {
+    "address": "140109, МО, г.о. Раменское, ул. Красноармейская д. 17А",
+    "lat": 55.5725195,
+    "lon": 38.2351188,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Торговый центр \"Кристалл\", Красноармейская улица 17А, Красный Октябрь, Раменское, Московская область, Россия, 140109",
+    "placeId": "515f56725f181e4340594069a85148c94b40f00102f901d42aa00300000000c0020192032ed0a2d0bed180d0b3d0bed0b2d18bd0b920d186d0b5d0bdd182d1802022d09ad180d0b8d181d182d0b0d0bbd0bb22",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "261": {
+    "address": "144000, МО, г. Электросталь, Красная улица д. 31",
+    "lat": 55.7824039,
+    "lon": 38.4539054,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Красная улица 31, Центральный микрорайон, Электросталь, MS, Россия, 144002",
+    "placeId": "51283d7892193a434059a5619dcf25e44b40f00102f901368d480a00000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f313732353236393032",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "262": {
+    "address": "142211, Московская область, г Серпухов, ул Оборонная, д. 28",
+    "lat": 54.9239255,
+    "lon": 37.4060286,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Оборонная улица 28, Серпухов, MS, Россия, 142211",
+    "placeId": "51ce1ec3bef8b34240596138d73043764b40f00102f9018507760800000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f313431393532393031",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "263": {
     "address": "Россия, Санкт-Петербург, Караваевская улица, 24 корпус 1",
@@ -1959,6 +2547,24 @@
     "osmAddress": "Санкт-Петербург, проспект Народного Ополчения, 22 литП",
     "snapshot": "petersburg-20260925",
     "osmVersion": 11
+  },
+  "291": {
+    "address": "188510, Ленинградская область, м.р-н Ломоносовский, г.п. Виллозское, п Новогорелово, ул Современников, д. 2А",
+    "lat": 59.7951112,
+    "lon": 30.1650966,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Современников 2А, 2-й квартал, Новогорелово, LN, Россия, 188510",
+    "placeId": "5148ae51c5432a3e405977572c34c6e54d40f00102f901e1dd243f00000000c00203e203246f70656e7374726565746d61703a616464726573733a7761792f31303539333830373035",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "293": {
     "address": "198255,г. Санкт-Петербург, проспект Ветеранов, дом 53/56, литера И",
@@ -2211,6 +2817,24 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 2
   },
+  "346": {
+    "address": "Россия, Санкт-Петербург, Долгоозёрная улица, 12 корпус 1",
+    "lat": 60.0172301,
+    "lon": 30.2447312,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Долгоозёрная улица 12 к1, Санкт-Петербург, Россия, 197373",
+    "placeId": "51934f34b4a63e3e4059df008e9834024e40f00102f9013351700700000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "347": {
     "address": "197082, г Санкт-Петербург, вн.тер.г. муниципальный округ № 65, пр-кт Богатырский, д. 54/32 стр. 2",
     "lat": 60.0063226,
@@ -2219,6 +2843,24 @@
     "osmAddress": "Богатырский проспект, 54/32 с2",
     "snapshot": "petersburg-20260925",
     "osmVersion": 2
+  },
+  "349": {
+    "address": "194363 Санкт-Петербург,ул.Меркурьева 3",
+    "lat": 60.072817,
+    "lon": 30.344724,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Меркурьева 3, Санкт-Петербург, SP, Россия, 194363",
+    "placeId": "51742502d53f583e4059e2cb441152094e40f00101f9016e4f180100000000c00203e203276f70656e7374726565746d61703a616464726573733a72656c6174696f6e2f3138333730343134",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "351": {
     "address": "197350, Санкт-Петербург, Парашютная улица д. 61к4",
@@ -2229,6 +2871,618 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 5,
     "osmPostcode": "197350"
+  },
+  "356": {
+    "address": "350087, Краснодарский край, г.о. город Краснодар, п Российский, ул Очаковская, д. 24",
+    "lat": 45.1153465,
+    "lon": 39.0280477,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Очаковская улица 24, Российский, KD, Россия, 350087",
+    "placeId": "51301d29119783434059a29a92acc38e4640f00102f90179873c4800000000c00203e203246f70656e7374726565746d61703a616464726573733a7761792f31323131393236333933",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "357": {
+    "address": "350005, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Григория Булгакова, д. 11 стр. В",
+    "lat": 45.1108569,
+    "lon": 38.9559371,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Григория Булгакова 11 сВ, Парковый, Краснодар, Краснодарский край, Россия, 350000",
+    "placeId": "513cc49a255c7a4340599a04148f308e4640f00102f90141f0ec4700000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "361": {
+    "address": "Краснодарский край, г.о. город Краснодар, г Краснодар, ул Западный Обход, д. 41/1",
+    "lat": 45.0930902,
+    "lon": 38.9065409,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Западный Обход 41/1, Краснодар, Краснодарский край, Россия, 350000",
+    "placeId": "5143fe3e880974434059ff493261ea8b4640f00102f9012b67874b00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "364": {
+    "address": "350022, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Кирилла Россинского, д. 62",
+    "lat": 45.0879183,
+    "lon": 39.0331657,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Кирилла Россинского 62, Краснодар, Краснодарский край, Россия, 350073",
+    "placeId": "51aa6c0ec63e84434059269c27e8408b4640f00102f901453a280e00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "365": {
+    "address": "350022, Краснодарский край, г.о. город Краснодар, г Краснодар, ул Домбайская, д. 8",
+    "lat": 45.0718232,
+    "lon": 39.0283383,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Домбайская улица 8, Краснодар, Краснодарский край, Россия, 350000",
+    "placeId": "51b4dce396a0834340590a8cab8031894640f00102f9013677fb5400000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "366": {
+    "address": "350078, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Тургенева, д. 140/1",
+    "lat": 45.0640296,
+    "lon": 38.962439,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Тургенева 140/1, Краснодар, KD, Россия, 350000",
+    "placeId": "518eb27e33317b434059ecfc361f32884640f00102f9017b211b0200000000c00203e203226f70656e7374726565746d61703a616464726573733a7761792f3335333332343735",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "367": {
+    "address": "350038, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. генерал-лейтенанта Александра Сапрунова, д. 35",
+    "lat": 45.0691712,
+    "lon": 39.0696911,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица им. генерал-лейтенанта Александра Сапрунова 35, Краснодар, Краснодарский край, Россия, 350028",
+    "placeId": "5140a951a3eb884340599ce9149ada884640f00102f901c757044800000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "371": {
+    "address": "350901, Краснодарский край, г.о. город Краснодар, г Краснодар, ул Первомайская, д. 69",
+    "lat": 45.0475704,
+    "lon": 39.0175773,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Первомайская улица 69, Краснодар, Краснодарский край, Россия, 350901",
+    "placeId": "51745314f93f82434059fa2070c916864640f00102f901c4e6e90d00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "373": {
+    "address": "350080, Краснодарский край, г.о. город Краснодар, г Краснодар, ул Уральская, д. 152/2",
+    "lat": 45.0375058,
+    "lon": 39.0894039,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Уральская улица 152/2, Комсомольский, Краснодар, Краснодарский край, Россия, 350080",
+    "placeId": "5143514596718b434059853474fdcc844640f00102f90191663a0200000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "375": {
+    "address": "350033 Краснодар, Железнодорожная 31",
+    "lat": 45.0238655,
+    "lon": 38.9921753,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Железнодорожная улица 31, Краснодар, Краснодарский край, Россия, 350033",
+    "placeId": "5112b3a899ff7e434059580053060e834640f00102f9012fa39a0500000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "377": {
+    "address": "350075, Россия, г.Краснодар, улица Стасова 178/2",
+    "lat": 45.0229827,
+    "lon": 39.0452115,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Стасова 178/2, Краснодар, Краснодарский край, Россия, 350000",
+    "placeId": "5199f38c7dc985434059d86fdc18f1824640f00102f901026ca35c00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "378": {
+    "address": "350058, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Селезнева, д. 191/2",
+    "lat": 45.022662,
+    "lon": 39.046136,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Селезнёва 191/2, Краснодар, KD, Россия, 350059",
+    "placeId": "518995d1c8e785434059546ea296e6824640f00102f9018b48070a00000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f313638323439343833",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "379": {
+    "address": "350910, Краснодарский край, г.о. город Краснодар, г Краснодар, тер. Пашковский жилой массив, ул им. Фадеева, д. 234",
+    "lat": 45.0225236,
+    "lon": 39.1102547,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Фадеева 234, Пашковский, Краснодар, Краснодарский край, Россия, 350910",
+    "placeId": "517a5d75d31c8e434059b0b1a60de2824640f00102f9013630932000000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "381": {
+    "address": "385140, Республика Адыгея (Адыгея), м.р-н Тахтамукайский, г.п. Яблоновское, пгт Яблоновский, ул Первомайская, д. 40",
+    "lat": 44.9964786,
+    "lon": 38.943828,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Первомайская улица 40, Яблоновский, Адыгея, Россия, 385140",
+    "placeId": "5149861c5bcf78434059fa145b9c8c7f4640f00102f901779fc44c00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "382": {
+    "address": "350065 г. Краснодар, ул. Гидростроителей, 61",
+    "lat": 45.0035671,
+    "lon": 39.0844756,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Гидростроителей 61, Пашковский, Краснодар, Краснодарский край, Россия, 350000",
+    "placeId": "51ada7b118d08a434059b8eb00e374804640f00102f9015ce38a0b00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "383": {
+    "address": "350065, Краснодарский край, г.о. город Краснодар, г Краснодар, пр-кт им. писателя Знаменского, д. 3/1",
+    "lat": 44.9978801,
+    "lon": 39.0737361,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "проспект Писателя Знаменского 3/1, Краснодар, Краснодарский край, Россия, 350000",
+    "placeId": "516d043d2f7089434059246afd88ba7f4640f00102f9013fcae94b00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "385": {
+    "address": "354053 Краснодарский край, город Сочи, улица Волжская, дом 34/4",
+    "lat": 43.6319108,
+    "lon": 39.6986281,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Волжская улица 34/4, Грузинская Мамайка, Сочи, Краснодарский край, Россия, 354053",
+    "placeId": "5187c844a56cd94340599efefd73e2d04540f00101f9012cb3d30000000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "386": {
+    "address": "354068, Краснодарский край, г.о. город-курорт Сочи, г Сочи, ул Донская, д. 27Б",
+    "lat": 43.6232744,
+    "lon": 39.7203383,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Донская улица 27 Б, Донская, Сочи, Краснодарский край, Россия, 354068",
+    "placeId": "513347a00b34dc4340598e379e74c7cf4540f00102f9013bedc12200000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "387": {
+    "address": "354003, Краснодарский край, г.о. город-курорт Сочи, г Сочи, ул Пластунская, д. 108",
+    "lat": 43.6224059,
+    "lon": 39.7453707,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Пластунская улица 108, Центральный внутригородской район, Сочи, Краснодарский край, Россия, 354003",
+    "placeId": "51c5f29d4e68df43405931ab1cffaacf4540f00102f90194ad2a0300000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "388": {
+    "address": "354000, Краснодарский край, г.о. город-курорт Сочи, г Сочи, ул Юных Ленинцев, д. 10/3",
+    "lat": 43.5965637,
+    "lon": 39.7283912,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Магнит, улица Юных Ленинцев 10/3, Центральный внутригородской район, Сочи, Краснодарский край, Россия, 354000",
+    "placeId": "51db583fec3bdd43405989bd06335ccc4540f00103f901d1bb123800000000c0020192030cd09cd0b0d0b3d0bdd0b8d182",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "389": {
+    "address": "354057, Краснодарский край, г.о. город-курорт Сочи, г Сочи, ул Параллельная, д. 10",
+    "lat": 43.5897618,
+    "lon": 39.7348483,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Параллельная улица 10, Завокзальный, Сочи, Краснодарский край, Россия, 354057",
+    "placeId": "51b70254820fde4340590db78d507dcb4540f00102f901dfa21d0c00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "391": {
+    "address": "354066, Краснодарский край, г.о. город-курорт Сочи, г Сочи, р-н Адлерский, ул Искры, д. 64В",
+    "lat": 43.4936951,
+    "lon": 39.9015812,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Искры 64В, Сочи, Краснодарский край, Россия, 354066",
+    "placeId": "511f58440367f34340590459aa6631bf4540f00102f901ed86f22500000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "392": {
+    "address": "354382, Краснодарский край, г.о. город-курорт Сочи, г Сочи, р-н Адлерский внутригородской, ул Троицкая, д. 78А",
+    "lat": 43.455796,
+    "lon": 39.9120159,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Троицкая улица 78А, Адлер, Сочи, KD, Россия, 354382",
+    "placeId": "514cf7dfefbcf4434059e5d2f88557ba4540f00102f901c16e523400000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f383737383137353337",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "395": {
+    "address": "344010, Ростовская область, м.р-н Мясниковский, с.п. Краснокрымское, х Ленинакан, ул Суворова, зд. 1/9",
+    "lat": 47.318509,
+    "lon": 39.671846,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Суворова 1/9, Ленинакан, RO, Россия, 346815",
+    "placeId": "5166f9ba0cffd5434059a73d25e7c4a84740f00102f9013ad03c5000000000c00203e203246f70656e7374726565746d61703a616464726573733a7761792f31333436313632373436",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "396": {
+    "address": "344114, Ростовская область, г.о. город Ростов-на-Дону, г Ростов-на-Дону, ул Вологодская, д. 32",
+    "lat": 47.2970542,
+    "lon": 39.7226428,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Вологодская улица 32, Мясникован, Ростов-на-Дону, RO, Россия, 344113",
+    "placeId": "514e582c8f7fdc434059d9113ddf05a64740f00102f9016879d85700000000c00203e203246f70656e7374726565746d61703a616464726573733a7761792f31343733383034363438",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "398": {
+    "address": "344065 г. Ростов на Дону, пер. Днепровский, д.110",
+    "lat": 47.2839149,
+    "lon": 39.7576181,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Днепровский переулок 110, промзона Сельмаш, Ростов-на-Дону, RO, Россия, 344026",
+    "placeId": "51c82d41a1f9e04340596e2ccd5257a44740f00102f901b5b52f1700000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f333839303032363737",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "399": {
+    "address": "344069 г. Ростов-на-Дону, ул. Тимошенко, 9д строение 1",
+    "lat": 47.2678609,
+    "lon": 39.6558559,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Тимошенко 9Д с1, Военвед, Ростов-на-Дону, RO, Россия, 344016",
+    "placeId": "51bfb10c16f3d343405946b0164449a24740f00102f90167b8b05800000000c00203e203246f70656e7374726565746d61703a616464726573733a7761792f31343837393736353531",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "400": {
+    "address": "344020, Ростовская область, г.о. город Ростов-на-Дону, г Ростов-на-Дону, ул Щербакова, зд. 104/32",
+    "lat": 47.275284,
+    "lon": 39.782533,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Щербакова 104/32, Ростов-на-Дону, RO, Россия, 344020",
+    "placeId": "513885950a2ae4434059588e90813ca34740f00102f9012511b05800000000c00203e203246f70656e7374726565746d61703a616464726573733a7761792f31343837393333373333",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "401": {
+    "address": "344068, Ростовская область, г.о. город Ростов-на-Дону, г Ростов-на-Дону, ул Нариманова, зд. 23/1",
+    "lat": 47.2634414,
+    "lon": 39.7090704,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Нариманова 23/1, Северный посёлок, Ростов-на-Дону, Ростовская область, Россия, 344068",
+    "placeId": "51e447a1d1c2da434059cbb4a272b8a14740f00102f901cd9c811a00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "403": {
+    "address": "344009, Ростовская область, город Ростов-на-Дону, проспект Шолохова, дом 282А",
+    "lat": 47.260779,
+    "lon": 39.8083167,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "проспект Шолохова 282А, посёлок Пилотов, Ростов-на-Дону, Ростовская область, Россия, 344009",
+    "placeId": "51c3a7efeb76e7434059e63dce3461a14740f00102f901fa5a930500000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "404": {
+    "address": "344038, Ростовская область, г.о. город Ростов-на-Дону, г. Ростов-на-Дону, ул. Нансена, д. 109/4",
+    "lat": 47.2466712,
+    "lon": 39.7070657,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Нансена 109/4, Рабочий городок, Ростов-на-Дону, Ростовская область, Россия, 344038",
+    "placeId": "51cacffc2081da434059bb6e00ec929f4740f00102f901eca73c5000000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "405": {
+    "address": "город Ростов-на-Дону, бульвар Героев СВО, дом 5 строение 1 офис 5",
+    "lat": 47.2497219,
+    "lon": 39.8044722,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "бульвар Героев СВО 5 с1, Фрунзе, Ростов-на-Дону, Ростовская область, Россия, 344072",
+    "placeId": "5145c5eef1f8e643405928cc20e3f69f4740f00101f9016357400100000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "406": {
+    "address": "344015, Ростовская область, г.о. город Ростов-на-Дону, г Ростов-на-Дону, ул Еременко, зд. 54а",
+    "lat": 47.2309729,
+    "lon": 39.625324,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Ерёменко 54А, ЗЖМ, Ростов-на-Дону, RO, Россия, 344015",
+    "placeId": "51b3b3e89d0ad043405992e11d85909d4740f00102f901ed6b302500000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f363233393330333439",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "408": {
+    "address": "344037 г. Ростов на Дону, площадь Толстого, 6А ТЦ Площадь",
+    "lat": 47.2315123,
+    "lon": 39.7651646,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "ТЦ Площадь, площадь Толстого 6А, Нахичевань, Ростов-на-Дону, Ростовская область, Россия, 344037",
+    "placeId": "514987e2e9f0e1434059958fee31a29d4740f00102f9011cc2a10400000000c00201920313d0a2d0a620d09fd0bbd0bed189d0b0d0b4d18c",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "413": {
     "address": "454030, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Бейвеля, д. 49",
@@ -2342,6 +3596,186 @@
     "osmAddress": "Челябинск, бажова, 38а",
     "snapshot": "laroute-chelyabinsk"
   },
+  "428": {
+    "address": "606015, Нижегородская область, г.о. город Дзержинск, г. Дзержинск, пр-кт Ленина, д. 12",
+    "lat": 56.2451054,
+    "lon": 43.4342119,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Рынок, проспект Ленина 12, Северные Ворота, Дзержинск, Нижегородская область, Россия, 606032",
+    "placeId": "515b046b4194b745405958891e9d5f1f4c40f00102f901b295bf0200000000c0020192030ad0a0d18bd0bdd0bed0ba",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "429": {
+    "address": "603142, Нижегородская область, г.о. город Нижний Новгород, г Нижний Новгород, ул Мончегорская, д. 15А",
+    "lat": 56.2338664,
+    "lon": 43.8273418,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Мончегорская улица 15А, Нижний Новгород, NZ, Россия, 603142",
+    "placeId": "5190ce0a56e6e94540590ed18d55ef1d4c40f00103f9015ab2860401000000c0020392030ad09fd180d0b0d0b9d0b4e203256f70656e7374726565746d61703a616464726573733a6e6f64652f34333730393033363432",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "430": {
+    "address": "603111, Нижегородская область, г.о. город Нижний Новгород, г Нижний Новгород, ул Краснодонцев, д. 10",
+    "lat": 56.257354,
+    "lon": 43.8545589,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Ривьера, улица Краснодонцев 10, Соцгород-2, Нижний Новгород, Нижегородская область, Россия, 603138",
+    "placeId": "51bc00a02f62ed45405955bfd2f9f0204c40f00102f901a824df0c00000000c0020192030ed0a0d0b8d0b2d18cd0b5d180d0b0",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "432": {
+    "address": "603074, Нижегородская область, г.о. город Нижний Новгород, г Нижний Новгород, ул Маршала Воронова, д. 1А",
+    "lat": 56.3253103,
+    "lon": 43.9225417,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Маршала Воронова 1А, Нижний Новгород, Нижегородская область, Россия, 603074",
+    "placeId": "511e59afd815f6454059a6c695c4a3294c40f00102f901dbe6170c00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "433": {
+    "address": "Нижегородская область, г.о. город Нижний Новгород, г. Нижний Новгород, б-р Заречный, д. 3В",
+    "lat": 56.2839223,
+    "lon": 43.9394309,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Заречный бульвар 3В, Металлист, Нижний Новгород, Нижегородская область, Россия, 603132",
+    "placeId": "51092d90453ff8454059748de09057244c40f00102f901bb84694b00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "simplified",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "434": {
+    "address": "603011, Нижегородская область, г.о. город Нижний Новгород, г Нижний Новгород, ул Менделеева, д. 15",
+    "lat": 56.304559,
+    "lon": 43.9363473,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Менделеева 15, Нижний Новгород, Нижегородская область, Россия, 603011",
+    "placeId": "515599733adaf7454059ea5910cafb264c40f00101f9012679350100000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "436": {
+    "address": "Нижегородская область, г.о. город Нижний Новгород, г Нижний Новгород, ул Нижегородская, д. 5",
+    "lat": 56.3221784,
+    "lon": 43.9883095,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Нижегородская улица 5, Нижний Новгород, Нижегородская область, Россия, 603109",
+    "placeId": "51be69faec80fe45405922bd4d243d294c40f00102f90128938a0600000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "437": {
+    "address": "603089, Нижегородская область, г.о. город Нижний Новгород, г. Нижний Новгород, ул. Полтавская, д. 30",
+    "lat": 56.313406,
+    "lon": 44.028078,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Полтавская улица 30, Нижний Новгород, NZ, Россия, 603088",
+    "placeId": "5159de550f9803464059622f14b01d284c40f00102f901c5a4890900000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f313630303135353537",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "439": {
+    "address": "603136, Нижегородская обл., г. Нижний Новгород, Нижне-Печерская ул., д. 18",
+    "lat": 56.2867948,
+    "lon": 44.0585984,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Нижне-Печерская улица 18, Верхние Печёры, Нижний Новгород, Нижегородская область, Россия, 603163",
+    "placeId": "5189cc01278007464059d95427b1b5244c40f00102f9013e73d21800000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "440": {
+    "address": "603163, Нижегородская область, г.о. город Нижний Новгород, г Нижний Новгород, ш Казанское, д. 6",
+    "lat": 56.2936894,
+    "lon": 44.0762253,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Дом книги, Казанское шоссе 6, Верхние Печёры, Нижний Новгород, Нижегородская область, Россия, 603163",
+    "placeId": "515b5029c0c1094640594717409d97254c40f00103f90114eb3ece00000000c00201920311d094d0bed0bc20d0bad0bdd0b8d0b3d0b8",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "441": {
     "address": "620036, Свердловская область, г.о. город Екатеринбург, г. Екатеринбург, ул. Тенистая, стр. 43",
     "lat": 56.6791,
@@ -2381,6 +3815,24 @@
     "source": "https://github.com/Airumov/laroute/blob/9c697a6f96a6981ee6037abffc30429f24e3f7f9/data/ekaterinburg_addresses.json",
     "osmAddress": "Екатеринбург, культуры, 25",
     "snapshot": "laroute-ekaterinburg"
+  },
+  "446": {
+    "address": "620143, Свердловская область, г.о. город Екатеринбург, г. Екатеринбург, ул. Уральских рабочих, стр. 50",
+    "lat": 56.8977169,
+    "lon": 60.5948446,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Уральских Рабочих 50, Уралмаш, Екатеринбург, Свердловская область, Россия, 620012",
+    "placeId": "51e2992bde234c4e405983482b63e8724c40f00102f90111a3101300000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "447": {
     "address": "620000, Свердловская область, г.о. город Екатеринбург, г Екатеринбург, ул Карла Либкнехта, д. 23",
@@ -2438,6 +3890,96 @@
     "osmAddress": "Казань, оренбургский тракт, 160к2",
     "snapshot": "laroute-kazan"
   },
+  "455": {
+    "address": "423800, Республика Татарстан, Набережный Челны, Мензелинский тракт, 35",
+    "lat": 55.7009659,
+    "lon": 52.4019144,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Шёлковый путь, Мензелинский тракт 35, Промкомзона, Набережные Челны, Татарстан, Россия, 423800",
+    "placeId": "514fe559ee71334a40593c0e2840b9d94b40f00102f901133beb1100000000c00201920319d0a8d191d0bbd0bad0bed0b2d18bd0b920d0bfd183d182d18c",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "457": {
+    "address": "614023, Пермский край, г.о. Пермский, г. Пермь, ул. Судозаводская, д. 8д",
+    "lat": 58.0319002,
+    "lon": 56.0330928,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "Судозаводская улица 8Д, Судозавод, Пермь, PE, Россия, 614024",
+    "placeId": "51d5dd86623c044c405931de454e15044d40f00102f90169ca873400000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f383831333134343039",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "458": {
+    "address": "614036, Пермский край, г.о. Пермский, г. Пермь, ул. Космонавта Беляева, д. 19",
+    "lat": 57.9714189,
+    "lon": 56.176931,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Космонавта Беляева 19, Нагорный, Пермь, PE, Россия, 614036",
+    "placeId": "510553cdaca5164c4059b01b5b7457fc4c40f00102f90182a69d0e00000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f323435323132383032",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "459": {
+    "address": "614046, Пермский край, г.о. Пермский, г. Пермь, ул. Папанинцев, стр. 17",
+    "lat": 58.0002216,
+    "lon": 56.1781516,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Папанинцев 17, Пермь, Пермский край, Россия, 614046",
+    "placeId": "5173ddefabcd164c40595c60ea4207004d40f00102f901400f002600000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "461": {
+    "address": "614090, Пермский край, г.о. Пермский, г. Пермь, ул. Лодыгина, д. 5а стр. 2",
+    "lat": 57.9665738,
+    "lon": 56.2422151,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Лодыгина 5А с2, Микрорайон Крохалёва, Пермь, PE, Россия, 614021",
+    "placeId": "51778c86e7001f4c4059d115b6b0b8fb4c40f00102f901ded4cf0900000000c00203e203236f70656e7374726565746d61703a616464726573733a7761792f313634363135333930",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
   "463": {
     "address": "614051, Пермский край, г.о. Пермский, г. Пермь, ул. Юрша, д. 86",
     "lat": 58.0016272,
@@ -2446,6 +3988,24 @@
     "osmAddress": "Пермь, улица Юрша, 86",
     "snapshot": "perm-population-mapping",
     "osmPostcode": "614051"
+  },
+  "464": {
+    "address": "614056, Пермский край, г.о. Пермский, г. Пермь, ул. Гашкова, д. 45",
+    "lat": 58.0579324,
+    "lon": 56.3477345,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Гашкова 45, микрорайон Вышка II, Пермь, Пермский край, Россия, 614056",
+    "placeId": "5170986890822c4c40597cb031546a074d40f00102f9019ef2920100000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
   "465": {
     "address": "625049 город Тюмень, улица Московский тракт, дом 142 корпус 4",
@@ -2501,5 +4061,23 @@
     "osmAddress": "Широтная улица, 186В",
     "snapshot": "tyumen-blocksnet",
     "osmVersion": 5
+  },
+  "473": {
+    "address": "Россия, 630015, обл. Новосибирская, г. Новосибирск, ул. Королева, д. 40",
+    "lat": 55.0613538,
+    "lon": 82.9654323,
+    "source": "https://www.geoapify.com/geocoding-api/",
+    "geocoder": "Geoapify",
+    "geocodedAddress": "улица Королёва 40, Новосибирск, Новосибирская область, Россия, 630015",
+    "placeId": "5122c08ea4c9bd5440591f3efa70da874b40f00102f901dbfa6a0e00000000c00203",
+    "datasource": {
+      "sourcename": "openstreetmap",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "Open Database License",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "queryStage": "original",
+    "verifiedOn": "2026-12-08",
+    "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   }
 }

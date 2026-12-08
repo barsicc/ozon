@@ -355,6 +355,7 @@ async function initMap() {
     results.hidden = true;
   });
   byId("coordinate-credit").hidden = !warehouses.some((warehouse) => warehouse.position);
+  byId("geoapify-credit").hidden = !warehouses.some((warehouse) => warehouse.geocoder === "Geoapify");
   setMapStatus("");
   renderMarkers();
   for (const button of [zoomIn, zoomOut, geolocate]) button.disabled = false;
