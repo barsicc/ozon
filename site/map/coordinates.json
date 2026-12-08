@@ -581,15 +581,6 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 7
   },
-  "65": {
-    "address": "117648, г Москва, вн.тер.г. муниципальный округ Чертаново Северное, мкр. Северное Чертаново, д. 1А",
-    "lat": 55.6370076,
-    "lon": 37.5996904,
-    "source": "https://www.openstreetmap.org/way/192940378",
-    "osmAddress": "Москва, микрорайон Северное Чертаново, 1А",
-    "snapshot": "moscow-hack25",
-    "osmVersion": 5
-  },
   "66": {
     "address": "115114, г Москва, ул Кожевническая, д. 1Б с 2",
     "lat": 55.730925,
@@ -965,7 +956,9 @@
     "source": "https://www.openstreetmap.org/node/7480016689",
     "osmAddress": "Красногорск, улица Ленина, 2",
     "snapshot": "moscow-garbagequest",
-    "osmVersion": 3
+    "osmVersion": 3,
+    "buildingSource": "https://www.openstreetmap.org/way/249861617",
+    "verification": "Прежняя точка и кандидаты Geoapify находятся в одном контуре ТЦ «Красный кит», улица Ленина, 2."
   },
   "107": {
     "address": "125464, г Москва, вн.тер.г. муниципальный округ Митино, ш. Пятницкое, д. 12",

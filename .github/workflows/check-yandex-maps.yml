@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_map:
-        description: Опубликовать выпуск карты 6dae4f4 на GitHub Pages
+        description: Опубликовать текущий выпуск ветки site/map на GitHub Pages
         type: boolean
         default: false
       geocode_stage:
@@ -42,7 +42,8 @@ permissions:
   contents: read
 
 env:
-  MAP_RELEASE: 6dae4f445886301d6af661ade59df9526a027f28
+  MAP_RELEASE: ${{ github.sha }}
+  MAP_PREVIOUS_RELEASE: 6dae4f445886301d6af661ade59df9526a027f28
   MAP_URL: https://barsicc.github.io/ozon/site/map/
 
 jobs:
@@ -83,8 +84,8 @@ jobs:
           fi
           if [[ "$map_status" == 200 ]]; then
             current_release=$(curl -fsS --max-time 20 "${MAP_URL}release.txt")
-            if [[ "$current_release" != "$MAP_RELEASE" ]]; then
-              echo '::error::На пути карты уже опубликован другой выпуск.'
+            if [[ "$current_release" != "$MAP_RELEASE" && "$current_release" != "$MAP_PREVIOUS_RELEASE" ]]; then
+              echo '::error::На пути карты опубликован выпуск, который не указан для замены.'
               exit 1
             fi
           elif [[ "$map_status" != 404 ]]; then

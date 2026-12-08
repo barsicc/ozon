@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
 const { chromium, devices } = require("playwright");
 
 const url = new URL(process.env.MAP_URL);
@@ -21,12 +22,22 @@ async function waitForRelease() {
 
 async function checkPublished() {
   await waitForRelease();
+  const expected = JSON.parse(execFileSync("python3", [
+    "-B", "-c", "import json; from build import prepare_data; print(json.dumps(prepare_data()))",
+  ], { cwd: __dirname, encoding: "utf8" }));
+  const newMarkerId = 91;
+  const unmarkedId = 65;
+  const verified = expected.find((warehouse) => warehouse.id === newMarkerId);
+  const unverified = expected.find((warehouse) => warehouse.id === unmarkedId);
+  assert.equal(verified?.geocoder, "Geoapify");
+  assert.ok(unverified && !unverified.position);
+  const [latitude, longitude] = verified.position;
   let stage = "запуск Chrome";
   const browser = await chromium.launch({ channel: "chrome" });
   try {
     const context = await browser.newContext({
       ...devices["Pixel 7"],
-      geolocation: { latitude: 55.7096004, longitude: 37.470771 },
+      geolocation: { latitude, longitude },
       permissions: ["geolocation"],
     });
     stage = "загрузка опубликованного каталога";
@@ -34,9 +45,10 @@ async function checkPublished() {
     assert.ok(dataResponse.ok());
     const warehouses = await dataResponse.json();
     assert.equal(warehouses.length, 475);
-    assert.equal(warehouses.filter((warehouse) => warehouse.position).length, 274);
-    const verified = warehouses.find((warehouse) => warehouse.position);
-    const unverified = warehouses.find((warehouse) => !warehouse.position);
+    assert.deepEqual(warehouses, expected);
+    const marked = warehouses.filter((warehouse) => warehouse.position);
+    const unique = new Set(marked.map((warehouse) => warehouse.position.join(",")));
+    console.log(`Публичный каталог: ${marked.length} складов с координатами; ${unique.size} отдельных точек; ${warehouses.length - marked.length} складов без метки.`);
 
     stage = "HTTPS-адрес, JavaScript API 2.1 и тайл подложки";
     const page = await context.newPage();
@@ -58,13 +70,30 @@ async function checkPublished() {
     assert.equal(new URL(referer).origin, url.origin);
     console.log("HTTPS HTTP 200. JavaScript API 2.1 и тайл подложки получены от Яндекса.");
 
-    stage = "отображение метки склада с проверенными координатами";
+    stage = "отображение новой метки «Одинцово»";
     const search = page.locator("#search");
     await search.fill(verified.name);
     await page.locator(`#search-results button[data-id="${verified.id}"]`).click();
     await page.locator(`.warehouse-pin.is-selected[data-warehouse-id="${verified.id}"]`).waitFor();
     assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
-    console.log(`Видна метка и открылась карточка «${verified.name}».`);
+
+    stage = "открытие карточки нажатием на новую метку";
+    const stateKey = "ozon-map-tab-v1";
+    const view = await page.evaluate((key) => JSON.parse(sessionStorage.getItem(key))?.view, stateKey);
+    for (let zoom = view.zoom; zoom < 18; zoom += 1) {
+      await page.locator("#zoom-in").click();
+      await page.waitForFunction(({ key, previousZoom }) =>
+        JSON.parse(sessionStorage.getItem(key))?.view?.zoom > previousZoom,
+      { key: stateKey, previousZoom: zoom });
+    }
+    await page.locator("#close-card").click();
+    const marker = page.locator(`.warehouse-pin[data-warehouse-id="${verified.id}"]`);
+    await marker.waitFor({ timeout: 10000 });
+    const box = await marker.boundingBox();
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await page.locator("#warehouse-card").waitFor({ timeout: 10000 });
+    assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
+    console.log(`Нажатие на новую метку открыло карточку «${verified.name}».`);
 
     stage = "поиск и карточка склада без координат";
     await search.fill(unverified.address);
