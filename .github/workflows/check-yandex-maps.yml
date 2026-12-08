@@ -16,6 +16,19 @@ on:
           - probe
           - missing
           - existing
+          - pilot
+          - retrieve
+      audit_run_id:
+        description: Номер запуска с артефактом для пилота или извлечения отчёта
+        type: string
+      audit_group:
+        description: Артефакт проверки для чтения
+        type: choice
+        default: missing
+        options:
+          - missing
+          - existing
+          - pilot
   push:
     branches: [main]
     paths:
@@ -153,3 +166,44 @@ jobs:
         env:
           GEOAPIFY_API_KEY: ${{ secrets.GEOAPIFY_API_KEY }}
         run: python3 -B site/map/probe_geoapify.py
+
+  review-geocoding:
+    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && (inputs.geocode_stage == 'pilot' || inputs.geocode_stage == 'retrieve') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: geoapify-${{ inputs.audit_group }}
+          run-id: ${{ inputs.audit_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/geocoding-review
+      - name: Проверить пять нерешённых адресов по OpenStreetMap
+        if: ${{ inputs.geocode_stage == 'pilot' }}
+        run: python3 -B site/map/check_openstreetmap_pilot.py "$RUNNER_TEMP/geocoding-review/audit.json" "$RUNNER_TEMP/pilot.json"
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.geocode_stage == 'pilot' }}
+        with:
+          name: geoapify-pilot
+          path: ${{ runner.temp }}/pilot.json
+          retention-days: 7
+      - name: Передать содержимое отчёта для локальной сверки
+        if: ${{ inputs.geocode_stage == 'retrieve' }}
+        run: |
+          python3 - "$RUNNER_TEMP/geocoding-review" <<'PY'
+          import base64
+          import gzip
+          import pathlib
+          import sys
+
+          (report,) = pathlib.Path(sys.argv[1]).glob('*.json')
+          encoded = base64.b64encode(gzip.compress(report.read_bytes())).decode('ascii')
+          for offset in range(0, len(encoded), 12000):
+              print(f'AUDIT_GZIP {offset // 12000:03d} {encoded[offset:offset + 12000]}')
+          PY
