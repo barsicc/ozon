@@ -62,8 +62,11 @@ AMBIGUOUS_CITIES = {
 # Spelling and component-order corrections apply only to the reference and the retry query.
 REFERENCE_VARIANTS = {
     90: "Москва, улица Земляной Вал, 33",
+    95: "Московский, Солнечная улица, 3",
     224: "Московская область, Салтыковка, Носовихинское шоссе, влд. 4, стр. 16",
+    313: "Санкт-Петербург, Репнинская улица, 7 литер А",
     455: "Республика Татарстан, Набережные Челны, Мензелинский тракт, 35",
+    468: "Тюмень, улица Эрвье, 32 стр. 1",
 }
 STREET_TYPES = {}
 for group in (
@@ -83,7 +86,7 @@ HOUSE_BASE = re.compile(rf"^(?:{HOUSE_LABEL}\s*\.?\s*|№\s*)?({NUMBER})")
 HOUSE_PART = re.compile(
     rf"^[\s.,]*(корпус|корп|к|k|строение|стр|с|c|литера|литер|лит)[\s.]*({NUMBER}|[а-яa-z](?![а-яa-z0-9]))"
 )
-PREMISES = re.compile(r"[\s,;]+(?:помещение|пом\.?|офис|трц|тц|подъезд|этаж|на \d+ этаже)\b.*$", re.I)
+PREMISES = re.compile(r"[\s,;]+(?:пом(?:ещение|ещ)?|офис|трц|тц|подъезд|этаж|на \d+ этаже)\b.*$", re.I)
 LOCALITY_LABELS = {"г", "город", "поселок", "посёлок", "п", "пгт", "гп", "деревня", "д", "хутор", "х"}
 
 
@@ -166,7 +169,8 @@ def reference(row_id, region, address):
             continue
         if re.search(rf"(?<!\w){HOUSE_LABEL}\s*\.?\s*\d", street, re.I):
             continue
-        street = re.sub(r"(?<!\w)(?:пр-кт|ул|пер|б-р)\b\.?", lambda m: STREET_TYPES[m[0].lower().rstrip(".")], street, flags=re.I)
+        street = re.sub(r"(?<!\w)(?:пр-кт|пр-т|ул|пер|б-р)\b\.?\s*",
+                        lambda m: STREET_TYPES[m[0].lower().rstrip(" .")] + " ", street, flags=re.I).strip()
         if normalize(city) in AMBIGUOUS_CITIES and region:
             simplified = f"{region}, {city}, {street}, {number}"
         else:
