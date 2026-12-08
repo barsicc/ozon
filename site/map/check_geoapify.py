@@ -359,10 +359,12 @@ def compare_old(row, old):
     return "coordinate_conflict" if row["distance_m"] > 40 else "building_confirmed"
 
 
-def audit(stage, api_key, output):
+def audit(stage, api_key, output, retry_ids=None):
     coordinates = json.loads((SITE / "coordinates.json").read_text(encoding="utf-8"))
     rows = []
     for row_id, (region, name, address) in enumerate(read_catalog(), 1):
+        if retry_ids is not None and row_id not in retry_ids:
+            continue
         old = coordinates.get(str(row_id))
         if old is not None and old["address"] != address:
             raise ValueError(f"Исходный адрес изменился, строка {row_id}")
@@ -419,11 +421,18 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("prepare", "missing", "existing"))
     parser.add_argument("output", type=Path)
+    parser.add_argument("--retry-from", type=Path)
     args = parser.parse_args()
     api_key = os.environ.get("GEOAPIFY_API_KEY", "").strip()
     if args.stage != "prepare" and not api_key:
         parser.exit(2, "Отсутствует секрет GEOAPIFY_API_KEY. Запросы к сервису не выполнялись.\n")
-    audit(args.stage, api_key, args.output)
+    retry_ids = None
+    if args.retry_from:
+        previous = json.loads(args.retry_from.read_text(encoding="utf-8"))
+        if previous["stage"] != args.stage:
+            parser.error("The previous audit is for a different group.")
+        retry_ids = {row["id"] for row in previous["rows"] if row["status"] in {"api_error", "api_not_run"}}
+    audit(args.stage, api_key, args.output, retry_ids)
 
 
 if __name__ == "__main__":

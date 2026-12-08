@@ -18,6 +18,7 @@ on:
           - existing
           - pilot
           - retrieve
+          - retry
       audit_run_id:
         description: Номер запуска с артефактом для пилота или извлечения отчёта
         type: string
@@ -29,6 +30,8 @@ on:
           - missing
           - existing
           - pilot
+          - retry-missing
+          - retry-existing
   push:
     branches: [main]
     paths:
@@ -168,7 +171,7 @@ jobs:
         run: python3 -B site/map/probe_geoapify.py
 
   review-geocoding:
-    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && (inputs.geocode_stage == 'pilot' || inputs.geocode_stage == 'retrieve') }}
+    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && (inputs.geocode_stage == 'pilot' || inputs.geocode_stage == 'retrieve' || inputs.geocode_stage == 'retry') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -192,6 +195,18 @@ jobs:
         with:
           name: geoapify-pilot
           path: ${{ runner.temp }}/pilot.json
+          retention-days: 7
+      - name: Повторить запросы после технических ошибок
+        if: ${{ inputs.geocode_stage == 'retry' }}
+        env:
+          GEOAPIFY_API_KEY: ${{ secrets.GEOAPIFY_API_KEY }}
+          GEOCODE_GROUP: ${{ inputs.audit_group }}
+        run: python3 -B site/map/check_geoapify.py "$GEOCODE_GROUP" "$RUNNER_TEMP/retry.json" --retry-from "$RUNNER_TEMP/geocoding-review/audit.json"
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.geocode_stage == 'retry' }}
+        with:
+          name: geoapify-retry-${{ inputs.audit_group }}
+          path: ${{ runner.temp }}/retry.json
           retention-days: 7
       - name: Передать содержимое отчёта для локальной сверки
         if: ${{ inputs.geocode_stage == 'retrieve' }}
