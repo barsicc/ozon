@@ -22,6 +22,7 @@ on:
           - building-evidence
           - building-extracts
           - building-nearby
+          - building-followup
       audit_run_id:
         description: Номер запуска с артефактом для пилота или извлечения отчёта
         type: string
@@ -46,7 +47,7 @@ permissions:
 
 env:
   MAP_RELEASE: ${{ github.sha }}
-  MAP_PREVIOUS_RELEASE: 6dae4f445886301d6af661ade59df9526a027f28
+  MAP_PREVIOUS_RELEASE: 49b8e0a56d4d5a58976bb631b52c7c16860eebfa
   MAP_URL: https://barsicc.github.io/ozon/site/map/
 
 jobs:
@@ -137,6 +138,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Подготовить Playwright для установленного Chrome
         run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2
       - name: Открыть опубликованный сайт и проверить метку и поиск
@@ -231,7 +233,7 @@ jobs:
           PY
 
   building-evidence:
-    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && (inputs.geocode_stage == 'building-evidence' || inputs.geocode_stage == 'building-nearby') }}
+    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && (inputs.geocode_stage == 'building-evidence' || inputs.geocode_stage == 'building-nearby' || inputs.geocode_stage == 'building-followup') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
@@ -240,7 +242,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: ${{ fromJSON(inputs.geocode_stage == 'building-nearby' && '["south-nearby"]' || '["osm", "registry"]') }}
+        source: ${{ fromJSON(inputs.geocode_stage == 'building-nearby' && '["south-nearby"]' || inputs.geocode_stage == 'building-followup' && '["followup"]' || '["osm", "registry"]') }}
     steps:
       - uses: actions/checkout@v5
         with:

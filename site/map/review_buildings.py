@@ -21,6 +21,9 @@ EXTRA_WAYS = {44062291, 109831984, 375901139, 93097547, 392994751, 54842621, 251
               249861617, 728773124, 153616318, 77487285, 168297836}
 EXTRA_RELATIONS = {21022396, 13250557, 17008523, 3288248, 13291508}
 EXTRA_NODES = {11155895334, 12199052559, 7480016689, 11071758616, 5329318626}
+FOLLOWUP_WAYS = {125079756, 504287324, 767318634, 895336445, 1293516926, 389700366,
+                 131769194, 182490596, 115932943, 331986462}
+FOLLOWUP_RELATIONS = {5426297}
 
 
 def fetch(url, params=None, timeout=30):
@@ -71,8 +74,9 @@ def load_osm(path, params=None):
         return ET.Element("osm")
 
 
-def osm_evidence(rows):
-    wanted = {"way": set(EXTRA_WAYS), "node": set(EXTRA_NODES), "relation": set(EXTRA_RELATIONS)}
+def osm_evidence(rows, *, followup=False):
+    wanted = ({"way": FOLLOWUP_WAYS.copy(), "node": set(), "relation": FOLLOWUP_RELATIONS.copy()}
+              if followup else {"way": set(EXTRA_WAYS), "node": set(EXTRA_NODES), "relation": set(EXTRA_RELATIONS)})
     associations = {}
     for row in rows:
         objects = set()
@@ -208,7 +212,8 @@ def nearby_south(rows):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    sources = {"osm": osm_evidence, "registry": registry_evidence, "south-nearby": nearby_south}
+    sources = {"osm": osm_evidence, "registry": registry_evidence, "south-nearby": nearby_south,
+               "followup": lambda rows: osm_evidence([], followup=True)}
     parser.add_argument("source", choices=sources)
     parser.add_argument("audit", type=Path)
     parser.add_argument("output", type=Path)

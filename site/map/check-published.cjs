@@ -25,12 +25,19 @@ async function checkPublished() {
   const expected = JSON.parse(execFileSync("python3", [
     "-B", "-c", "import json; from build import prepare_data; print(json.dumps(prepare_data()))",
   ], { cwd: __dirname, encoding: "utf8" }));
-  const newMarkerId = 91;
-  const unmarkedId = 65;
-  const verified = expected.find((warehouse) => warehouse.id === newMarkerId);
-  const unverified = expected.find((warehouse) => warehouse.id === unmarkedId);
-  assert.equal(verified?.geocoder, "Geoapify");
-  assert.ok(unverified && !unverified.position);
+  const previous = JSON.parse(execFileSync("git", [
+    "show", `${process.env.MAP_PREVIOUS_RELEASE}:site/map/coordinates.json`,
+  ], { cwd: __dirname, encoding: "utf8" }));
+  const positionCounts = new Map();
+  for (const warehouse of expected) {
+    if (!warehouse.position) continue;
+    const key = warehouse.position.join(",");
+    positionCounts.set(key, (positionCounts.get(key) ?? 0) + 1);
+  }
+  const verified = expected.find((warehouse) => warehouse.position && !previous[warehouse.id]
+    && positionCounts.get(warehouse.position.join(",")) === 1);
+  const unverified = expected.find((warehouse) => !warehouse.position);
+  assert.ok(verified, "Ожидается новая отдельная метка склада");
   const [latitude, longitude] = verified.position;
   let stage = "запуск Chrome";
   const browser = await chromium.launch({ channel: "chrome" });
@@ -70,7 +77,19 @@ async function checkPublished() {
     assert.equal(new URL(referer).origin, url.origin);
     console.log("HTTPS HTTP 200. JavaScript API 2.1 и тайл подложки получены от Яндекса.");
 
-    stage = "отображение новой метки «Одинцово»";
+    stage = "поиск всех складов по исходным адресам";
+    const absent = await page.evaluate((catalog) => {
+      const input = document.getElementById("search");
+      return catalog.filter(({ id, address }) => {
+        input.value = address;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        return !document.querySelector(`#search-results [data-id="${id}"]`);
+      }).map(({ id }) => id);
+    }, warehouses);
+    assert.deepEqual(absent, []);
+    console.log(`Поиск возвращает все ${warehouses.length} складов по исходным адресам.`);
+
+    stage = "отображение новой метки";
     const search = page.locator("#search");
     await search.fill(verified.name);
     await page.locator(`#search-results button[data-id="${verified.id}"]`).click();
@@ -95,15 +114,17 @@ async function checkPublished() {
     assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
     console.log(`Нажатие на новую метку открыло карточку «${verified.name}».`);
 
-    stage = "поиск и карточка склада без координат";
-    await search.fill(unverified.address);
-    await page.locator(`#search-results button[data-id="${unverified.id}"]`).click();
-    await page.locator("#warehouse-card").waitFor();
-    await page.locator("#warehouse-note").waitFor();
-    assert.equal(await page.locator("#warehouse-name").textContent(), unverified.name);
-    assert.equal(await page.locator("#warehouse-address").textContent(), unverified.address);
-    assert.equal(await page.locator(`.warehouse-pin[data-warehouse-id="${unverified.id}"]`).count(), 0);
-    console.log(`Склад «${unverified.name}» найден по адресу. Карточка открылась, метки нет.`);
+    if (unverified) {
+      stage = "поиск и карточка склада без координат";
+      await search.fill(unverified.address);
+      await page.locator(`#search-results button[data-id="${unverified.id}"]`).click();
+      await page.locator("#warehouse-card").waitFor();
+      await page.locator("#warehouse-note").waitFor();
+      assert.equal(await page.locator("#warehouse-name").textContent(), unverified.name);
+      assert.equal(await page.locator("#warehouse-address").textContent(), unverified.address);
+      assert.equal(await page.locator(`.warehouse-pin[data-warehouse-id="${unverified.id}"]`).count(), 0);
+      console.log(`Склад «${unverified.name}» найден по адресу. Карточка открылась, метки нет.`);
+    }
     console.log(`Проверен опубликованный выпуск ${release} по адресу ${url.href}`);
   } catch {
     // Network diagnostic messages can contain the browser key.
