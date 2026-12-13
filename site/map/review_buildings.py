@@ -18,9 +18,9 @@ SPB = "https://gis.iac.spb.ru/arcgis/rest/services/EAS_SERVICE/EAS_SERVICE_WGS84
 EXTRA_WAYS = {44062291, 109831984, 375901139, 93097547, 392994751, 54842621, 25107551, 506446428,
               73027277, 965622842, 1550239945, 1509139038, 149295144, 53168330, 414351600, 288106740,
               907262692, 164928304, 136194361, 308320784, 192940378, 192940377, 41658373, 1103771223,
-              249861617, 728773124}
-EXTRA_RELATIONS = {21022396, 13250557, 17008523}
-EXTRA_NODES = {11155895334, 12199052559, 7480016689, 11071758616}
+              249861617, 728773124, 153616318, 77487285, 168297836}
+EXTRA_RELATIONS = {21022396, 13250557, 17008523, 3288248, 13291508}
+EXTRA_NODES = {11155895334, 12199052559, 7480016689, 11071758616, 5329318626}
 
 
 def fetch(url, params=None, timeout=30):
@@ -91,7 +91,7 @@ def osm_evidence(rows):
         for elm in root:
             if elm.tag == "way":
                 ways[int(elm.attrib["id"])] = elm
-            elif elm.tag == "node":
+            elif elm.tag == "node" and {"lat", "lon"} <= elm.attrib.keys():
                 nodes[int(elm.attrib["id"])] = elm
             elif elm.tag == "relation":
                 relations[int(elm.attrib["id"])] = elm
