@@ -20,6 +20,7 @@ on:
           - retrieve
           - retry
           - building-evidence
+          - building-extracts
       audit_run_id:
         description: Номер запуска с артефактом для пилота или извлечения отчёта
         type: string
@@ -253,3 +254,25 @@ jobs:
         env:
           SOURCE: ${{ matrix.source }}
         run: python3 -B site/map/review_buildings.py "$SOURCE" "$RUNNER_TEMP/evidence-input/audit.json" "$RUNNER_TEMP/building-evidence.json"
+
+  building-extracts:
+    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && inputs.geocode_stage == 'building-extracts' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [moscow, petersburg, south]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Прочитать свежую выгрузку OpenStreetMap
+        env:
+          REGION: ${{ matrix.region }}
+        run: |
+          python3 -m pip install --target "$RUNNER_TEMP/ozon-geo" osmium shapely
+          export PYTHONPATH="$RUNNER_TEMP/ozon-geo:site/map"
+          url="$(python3 -B -c 'import sys; from read_building_extract import DATASETS; print(DATASETS[sys.argv[1]][1])' "$REGION")"
+          curl --retry 2 --max-time 180 -fsSL "$url" -o "$RUNNER_TEMP/region.osm.pbf"
+          python3 -B site/map/read_building_extract.py "$REGION" "$RUNNER_TEMP/region.osm.pbf"
