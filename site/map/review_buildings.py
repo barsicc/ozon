@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 from build import SITE, read_catalog
-from check_geoapify import reference, street_key
+from check_geoapify import normalize, reference, street_key
 
 OSM = "https://api.openstreetmap.org/api/0.6"
 SPB = "https://gis.iac.spb.ru/arcgis/rest/services/EAS_SERVICE/EAS_SERVICE_WGS84/MapServer/3"
@@ -168,14 +168,53 @@ def registry_evidence(rows):
     return {"url": SPB, "fields": fields, "rows": selected}
 
 
+def nearby_south(rows):
+    results = {}
+    southern = ("Краснодарский", "Ростовская")
+    for row in rows:
+        if not row["region"].startswith(southern):
+            continue
+        ref = row["reference"]
+        street = street_key(ref["street"])[0]
+        candidates = [candidate for candidate in row["candidates"]
+                      if street and street_key(candidate.get("street") or "")[0] == street
+                      and normalize(ref["city"]) in normalize(candidate.get("formatted") or "")
+                      and candidate.get("result_type") in {"building", "amenity"}
+                      and isinstance(candidate.get("lat"), (int, float))
+                      and isinstance(candidate.get("lon"), (int, float))]
+        if not candidates:
+            continue
+        point = candidates[0]
+        lon, lat = point["lon"], point["lat"]
+        bounds = [lon - 0.0025, lat - 0.0016, lon + 0.0025, lat + 0.0016]
+        root = load_osm("/map", {"bbox": ",".join(f"{coordinate:.6f}" for coordinate in bounds)})
+        vertices = {node.attrib["id"]: [float(node.attrib["lon"]), float(node.attrib["lat"])]
+                    for node in root.findall("node") if {"lon", "lat"} <= node.attrib.keys()}
+        shapes = []
+        for way in root.findall("way"):
+            tags = {tag.attrib["k"]: tag.attrib["v"] for tag in way.findall("tag")
+                    if tag.attrib["k"].startswith("addr:") or tag.attrib["k"] in {"name", "building", "shop", "amenity"}}
+            if not tags.get("building"):
+                continue
+            refs = [node.attrib["ref"] for node in way.findall("nd")]
+            if len(refs) < 4 or refs[0] != refs[-1] or not all(ref in vertices for ref in refs):
+                continue
+            shapes.append({"id": f"way/{way.attrib['id']}", "version": way.attrib["version"],
+                           "geometry": [vertices[ref] for ref in refs], "tags": tags})
+        results[row["id"]] = {"bounds": bounds, "shapes": shapes}
+    print(f"OSM: окрестности {len(results)} южных адресов.", flush=True)
+    return {"url": OSM + "/map", "rows": results}
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("source", choices=("osm", "registry"))
+    sources = {"osm": osm_evidence, "registry": registry_evidence, "south-nearby": nearby_south}
+    parser.add_argument("source", choices=sources)
     parser.add_argument("audit", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     rows = list(source_rows(args.audit))
-    evidence = (osm_evidence if args.source == "osm" else registry_evidence)(rows)
+    evidence = sources[args.source](rows)
     payload = json.dumps(evidence, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     args.output.write_bytes(payload)
     encoded = base64.b64encode(gzip.compress(payload)).decode("ascii")

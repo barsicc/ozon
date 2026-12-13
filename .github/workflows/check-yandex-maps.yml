@@ -21,6 +21,7 @@ on:
           - retry
           - building-evidence
           - building-extracts
+          - building-nearby
       audit_run_id:
         description: Номер запуска с артефактом для пилота или извлечения отчёта
         type: string
@@ -230,7 +231,7 @@ jobs:
           PY
 
   building-evidence:
-    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && inputs.geocode_stage == 'building-evidence' }}
+    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && (inputs.geocode_stage == 'building-evidence' || inputs.geocode_stage == 'building-nearby') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
@@ -239,7 +240,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [osm, registry]
+        source: ${{ fromJSON(inputs.geocode_stage == 'building-nearby' && '["south-nearby"]' || '["osm", "registry"]') }}
     steps:
       - uses: actions/checkout@v5
         with:
