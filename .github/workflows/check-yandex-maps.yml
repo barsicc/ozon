@@ -37,10 +37,11 @@ on:
           - retry-missing
           - retry-existing
   push:
-    branches: [main]
+    branches: [main, site/map]
     paths:
       - .github/workflows/check-yandex-maps.yml
       - tools/check_yandex_maps.cjs
+      - site/map/coordinates.json
 
 permissions:
   contents: read
