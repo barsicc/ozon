@@ -74,6 +74,17 @@ def load_osm(path, params=None):
         return ET.Element("osm")
 
 
+def vertex(node):
+    """Deleted nodes and incomplete API responses cannot define a ring."""
+    try:
+        lon, lat = float(node.attrib["lon"]), float(node.attrib["lat"])
+    except (KeyError, ValueError):
+        return None
+    if node.get("visible") == "false" or not (-180 <= lon <= 180 and -90 <= lat <= 90):
+        return None
+    return [lon, lat]
+
+
 def osm_evidence(rows, *, followup=False):
     wanted = ({"way": FOLLOWUP_WAYS.copy(), "node": set(), "relation": FOLLOWUP_RELATIONS.copy()}
               if followup else {"way": set(EXTRA_WAYS), "node": set(EXTRA_NODES), "relation": set(EXTRA_RELATIONS)})
@@ -95,7 +106,7 @@ def osm_evidence(rows, *, followup=False):
         for elm in root:
             if elm.tag == "way":
                 ways[int(elm.attrib["id"])] = elm
-            elif elm.tag == "node" and {"lat", "lon"} <= elm.attrib.keys():
+            elif elm.tag == "node" and vertex(elm) is not None:
                 nodes[int(elm.attrib["id"])] = elm
             elif elm.tag == "relation":
                 relations[int(elm.attrib["id"])] = elm
@@ -112,18 +123,15 @@ def osm_evidence(rows, *, followup=False):
         return {tag.attrib["k"]: tag.attrib["v"] for tag in element.findall("tag")
                 if tag.attrib["k"].startswith("addr:") or tag.attrib["k"] in {"name", "brand", "type", "building", "shop", "amenity"}}
 
-    def vertex(ref):
-        return [float(nodes[ref].attrib[key]) for key in ("lon", "lat")]
-
     def outline(way):
         refs = [int(nd.attrib["ref"]) for nd in way.findall("nd")]
-        return [vertex(ref) for ref in refs] if all(ref in nodes for ref in refs) else []
+        return [vertex(nodes[ref]) for ref in refs] if all(ref in nodes for ref in refs) else []
 
     features = {}
     for identifier, way in ways.items():
         features[f"way/{identifier}"] = {"tags": tags(way), "geometry": outline(way), "version": way.attrib["version"]}
     for identifier in wanted["node"] & nodes.keys():
-        features[f"node/{identifier}"] = {"tags": tags(nodes[identifier]), "geometry": vertex(identifier),
+        features[f"node/{identifier}"] = {"tags": tags(nodes[identifier]), "geometry": vertex(nodes[identifier]),
                                            "version": nodes[identifier].attrib["version"]}
     for identifier, relation in relations.items():
         features[f"relation/{identifier}"] = {
@@ -192,8 +200,7 @@ def nearby_south(rows):
         lon, lat = point["lon"], point["lat"]
         bounds = [lon - 0.0025, lat - 0.0016, lon + 0.0025, lat + 0.0016]
         root = load_osm("/map", {"bbox": ",".join(f"{coordinate:.6f}" for coordinate in bounds)})
-        vertices = {node.attrib["id"]: [float(node.attrib["lon"]), float(node.attrib["lat"])]
-                    for node in root.findall("node") if {"lon", "lat"} <= node.attrib.keys()}
+        vertices = {node.attrib["id"]: xy for node in root.findall("node") if (xy := vertex(node))}
         shapes = []
         for way in root.findall("way"):
             tags = {tag.attrib["k"]: tag.attrib["v"] for tag in way.findall("tag")

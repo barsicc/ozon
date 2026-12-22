@@ -23,6 +23,7 @@ on:
           - building-extracts
           - building-nearby
           - building-followup
+          - building-blocks
       audit_run_id:
         description: Номер запуска с артефактом для пилота или извлечения отчёта
         type: string
@@ -280,3 +281,14 @@ jobs:
           url="$(python3 -B -c 'import sys; from read_building_extract import DATASETS; print(DATASETS[sys.argv[1]][1])' "$REGION")"
           curl --retry 2 --max-time 180 -fsSL "$url" -o "$RUNNER_TEMP/region.osm.pbf"
           python3 -B site/map/read_building_extract.py "$REGION" "$RUNNER_TEMP/region.osm.pbf"
+
+  building-blocks:
+    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && inputs.geocode_stage == 'building-blocks' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Сравнить контуры зданий с ориентирами на схемах Ozon
+        run: python3 -B site/map/review_blocks.py
