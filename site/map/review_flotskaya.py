@@ -27,7 +27,7 @@ def main():
         url = urlsplit(link)
         if url.scheme != "https" or url.hostname not in {
             "bfppub.blob.core.windows.net", "minedbuildings.z5.web.core.windows.net",
-            "minedbuildings.blob.core.windows.net",
+            "minedbuildings.blob.core.windows.net", "bfppub.z5.web.core.windows.net",
         }:
             raise ValueError(f"Unexpected footprint host {url.hostname}")
         print(link)
