@@ -360,6 +360,21 @@
     "osmVersion": 13,
     "osmPostcode": "119121"
   },
+  "38": {
+    "address": "117437, г Москва, вн.тер.г. муниципальный округ Коньково, ул Профсоюзная, д. 104",
+    "lat": 55.64151275,
+    "lon": 37.52399817,
+    "source": "https://www.openstreetmap.org/way/39495904",
+    "osmVersion": 8,
+    "osmAddress": "Профсоюзная улица, 104",
+    "snapshot": "osm-api-20261222-blocks",
+    "verification": "На схеме склада у южного проезда видны «Арабская шаурма» и «Донер». Обе точки OSM внутри южного торгового блока №104. Два северных блока и жилой контур ЖК «Галина» исключены.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_belyaevo.jpg",
+      "https://www.openstreetmap.org/node/12323445430",
+      "https://www.openstreetmap.org/node/12323445431"
+    ]
+  },
   "39": {
     "address": "117133, г. Москва, Академика Варги 40А",
     "lat": 55.6323934,
@@ -434,6 +449,21 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 3
   },
+  "47": {
+    "address": "125284, г Москва, вн.тер.г. муниципальный округ Хорошевский, ул Маргелова, д. 3 стр. 6",
+    "lat": 55.7780997,
+    "lon": 37.5420735,
+    "source": "https://www.openstreetmap.org/way/1293516926",
+    "osmVersion": 2,
+    "osmAddress": "улица Маргелова, 3 соор6",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "Схема Ozon показывает склад и «Пятёрочку» в одном низком корпусе севернее башни 3 к5. Узел супермаркета внутри именно этого контура. В OSM остались тип kindergarten и номер 3 соор6. Схема и вакансия Ozon указывают 3с6.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_margelova.jpg",
+      "https://www.openstreetmap.org/node/13475633941",
+      "https://career.ozon.ru/vacancy/administrator-na-sklad-ozon-fresh-m-begovaya-ul-margelova-3s6-139080882"
+    ]
+  },
   "48": {
     "address": "123557, г Москва, ул Пресненский Вал, д. 14",
     "lat": 55.7668498,
@@ -479,6 +509,19 @@
     "osmAddress": "Можайское шоссе, 76А",
     "snapshot": "moscow-garbagequest",
     "osmVersion": 4
+  },
+  "53": {
+    "address": "143006, Московская область, г.о. Одинцовский, д Глазынино, стр. 121",
+    "lat": 55.6654814,
+    "lon": 37.30560054,
+    "source": "https://www.openstreetmap.org/way/1329626293",
+    "osmVersion": 4,
+    "osmAddress": "Глазынино, 121",
+    "snapshot": "osm-api-20261222-blocks",
+    "verification": "Точный номер и деревня в addr:place. Треугольный контур между Минским шоссе и прудом совпадает со схемой.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_odintsovo_glazynino.jpg"
+    ]
   },
   "54": {
     "address": "119634,Россия,Москва г,,,,Федосьино ул,12",
@@ -581,6 +624,22 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 7
   },
+  "65": {
+    "address": "117648, г Москва, вн.тер.г. муниципальный округ Чертаново Северное, мкр. Северное Чертаново, д. 1А",
+    "lat": 55.63683825,
+    "lon": 37.59873077,
+    "source": "https://www.openstreetmap.org/relation/5426297",
+    "osmVersion": 7,
+    "osmAddress": "микрорайон Северное Чертаново, 1А",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "Вместо отдельного фрагмента старого контура использован весь адресованный мультиполигон с источником ЕГРН и индексом 117648. Внутри находятся ТРЦ «Авентура» и магазин с номером 1А. Вакансия Ozon подтверждает номер без корпуса. У БЦ «Авиньон» отдельный адрес 1А к1.",
+    "evidence": [
+      "https://www.openstreetmap.org/node/1975180053",
+      "https://www.openstreetmap.org/node/11071758616",
+      "https://nesiditsa.ru/vacancy/138547854",
+      "https://www.trc-aventura.ru/"
+    ]
+  },
   "66": {
     "address": "115114, г Москва, ул Кожевническая, д. 1Б с 2",
     "lat": 55.730925,
@@ -589,6 +648,20 @@
     "osmAddress": "Кожевническая улица, 1Б с2",
     "snapshot": "moscow-hack25",
     "osmVersion": 3
+  },
+  "67": {
+    "address": "ООО \"Интернет Решения\" склад Каширский двор 115230, РОССИЯ, Москва г. Каширское ш,19,1",
+    "lat": 55.6651825,
+    "lon": 37.6317341,
+    "source": "https://www.openstreetmap.org/way/389700366",
+    "osmVersion": 5,
+    "osmAddress": "Каширское шоссе, 19 к1",
+    "snapshot": "osm-api-20261222",
+    "verification": "Название склада «Каширский двор» и индекс 115230 совпадают с карточкой торгового комплекса на Каширском шоссе, 19 к1. Его контур OSM несёт полный адрес. Координаты внутри контура.",
+    "evidence": [
+      "https://2gis.ru/moscow/search/%D0%9A%D0%B0%D1%88%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2019%20%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81%201%20%D0%9A%D0%B0%D1%88%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B4%D0%B2%D0%BE%D1%80",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_ngr_msk_kashirskiy_dvor.jpg"
+    ]
   },
   "68": {
     "address": "115487, г. Москва, ул. Нагатинская д.16",
@@ -949,6 +1022,20 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 5
   },
+  "105": {
+    "address": "125212, г Москва, вн.тер.г. муниципальный округ Головинский, ш Ленинградское, д. 58 стр. 26",
+    "lat": 55.842371,
+    "lon": 37.4843493,
+    "source": "https://www.openstreetmap.org/way/50069003",
+    "osmVersion": 13,
+    "osmAddress": "Ленинградское шоссе, 58 с26",
+    "snapshot": "osm-api-20261222",
+    "verification": "В актуальном OSM контур торгового центра «Персей детский» обозначен полным номером 58 с26. Адрес 58 стр. 26 подтверждён схемой Ozon и адресным справочником.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_pulkovskaya.jpg",
+      "https://2gis.ru/moscow/search/%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2058%20%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%2026"
+    ]
+  },
   "106": {
     "address": "143404, Московская область, г.о. Красногорск, г. Красногорск, ул. Ленина, д. 2",
     "lat": 55.8193767,
@@ -978,6 +1065,20 @@
     "osmAddress": "Коломенская улица, 17",
     "snapshot": "moscow-hack25",
     "osmVersion": 42
+  },
+  "109": {
+    "address": "143402, Россия, Московская обл., г. Красногорск, тер. Коммунальная зона Красногорск-Митино, стр. 5",
+    "lat": 55.8324484,
+    "lon": 37.3461609,
+    "source": "https://www.openstreetmap.org/way/90255712",
+    "osmVersion": 7,
+    "osmAddress": "коммунальная зона Красногорск-Митино, 5",
+    "snapshot": "osm-api-20261222",
+    "verification": "Номер 5 и коммунальная зона Красногорск-Митино совпадают с адресом контура OSM. Схема Ozon подтверждает зону, справочник уточняет строение 5.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_ngr_msk_mitino.jpg",
+      "https://2gis.ru/moscow/search/%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA%20%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B7%D0%BE%D0%BD%D0%B0%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA-%D0%9C%D0%B8%D1%82%D0%B8%D0%BD%D0%BE%20%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%205"
+    ]
   },
   "110": {
     "address": "105066,Россия,Москва г,Бауманская ул,6,стр. 2",
@@ -1250,6 +1351,33 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 8
   },
+  "138": {
+    "address": "109387, г.Москва, Тихая улица, 18",
+    "lat": 55.6848157,
+    "lon": 37.7396832,
+    "source": "https://www.openstreetmap.org/way/30853846",
+    "osmVersion": 6,
+    "osmAddress": "Тихая улица, 18 с1",
+    "snapshot": "osm-api-20261222",
+    "verification": "В исходной строке указан дом 18. Схема разгрузки Ozon уточняет строение 1 и показывает его отдельно от 18 с2. В контуре OSM совпадают улица, город и индекс 109387.",
+    "evidence": [
+      "https://2gis.ru/moscow/search/%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%A2%D0%B8%D1%85%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2018"
+    ]
+  },
+  "139": {
+    "address": "143441, Россия, Московская обл, Красногорск г.о., Путилково пгт, Путилковское ш, д. 23, стр. 1",
+    "lat": 55.8636297,
+    "lon": 37.3885089,
+    "source": "https://www.openstreetmap.org/way/1371040206",
+    "osmVersion": 2,
+    "osmAddress": "Путилковское шоссе, 23 с1",
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема склада подписана «д. 23 стр. 1». В OSM этому адресу соответствует отдельное строение 23 с1, к северу от него отдельно размечено 23 с2.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_putilkovo.jpg",
+      "https://2gis.ru/moscow/search/%D0%9F%D1%83%D1%82%D0%B8%D0%BB%D0%BA%D0%BE%D0%B2%D0%BE%20%D0%9F%D1%83%D1%82%D0%B8%D0%BB%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2023%20%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%201"
+    ]
+  },
   "140": {
     "address": "125310, г Москва, вн.тер.г. муниципальный округ Митино, ш. Пятницкое, д. 43",
     "lat": 55.8572127,
@@ -1323,6 +1451,20 @@
     "osmAddress": "Измайловское шоссе, 6",
     "snapshot": "moscow-hack25",
     "osmVersion": 13
+  },
+  "147": {
+    "address": "127474, г Москва, вн.тер.г. муниципальный округ Бескудниковский, ул Селигерская, д. 16А стр. 1",
+    "lat": 55.8654663,
+    "lon": 37.5532774,
+    "source": "https://www.openstreetmap.org/way/28189597",
+    "osmVersion": 13,
+    "osmAddress": "Селигерская улица, 16А",
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема разгрузки Ozon подписывает здание 16А с1. Адресный справочник подтверждает полный суффикс. Отдельно стоящий контур OSM этого магазина подписан сокращённо 16А и совпадает со схемой по стороне улицы и расположению подъезда.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_seligerskaya.jpg",
+      "https://2gis.ru/moscow/search/%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%A1%D0%B5%D0%BB%D0%B8%D0%B3%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2016%D0%90%20%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%201"
+    ]
   },
   "148": {
     "address": "117042, г Москва, вн.тер.г. муниципальный округ Южное Бутово, ул Адмирала Лазарева, д. 2",
@@ -1598,6 +1740,37 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 3
   },
+  "175": {
+    "address": "127566, г.Москва, ул. Римского-Корсакова, 11с12",
+    "lat": 55.87626355,
+    "lon": 37.60468584,
+    "source": "https://www.openstreetmap.org/way/895336445",
+    "osmVersion": 9,
+    "osmAddress": "улица Римского-Корсакова, 11 к12",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "На схеме Ozon отмечено продолговатое здание восточнее корпуса 8, к северу от корпуса 9. Внутри паркинга OSM с подписью 11 к12 находится «ЕвроАвто», у которого указан адрес 11с12. Объявление о машино-месте подтверждает, что по 11с12 расположен многоуровневый паркинг.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_rimskogo_korsakova.jpg",
+      "https://www.openstreetmap.org/node/12702441940",
+      "https://yandex.com/maps/org/yevroavto/171673384237/",
+      "https://www.cian.ru/sale/commercial/323337526/"
+    ]
+  },
+  "176": {
+    "address": "142718 Московская область,Ленинский городской округ, посёлок городского типа Боброво, 239,",
+    "lat": 55.5402137,
+    "lon": 37.611431,
+    "source": "https://www.openstreetmap.org/way/1002425340",
+    "osmVersion": 4,
+    "osmAddress": "Боброво, 239",
+    "snapshot": "osm-api-20261222-blocks",
+    "verification": "В addr:place указан посёлок Боброво, номер 239. ТЦ подтверждают «Додо Пицца», «Винлаб» и «Пятёрочка» внутри одного двухэтажного контура.",
+    "evidence": [
+      "https://www.openstreetmap.org/node/12378814917",
+      "https://www.openstreetmap.org/node/14078177737",
+      "https://totadres.ru/moskovskaya_oblast/address/120114/bobrovo/239"
+    ]
+  },
   "177": {
     "address": "141407, Московская область, г.о. Химки, г Химки, ш Нагорное, д. 4",
     "lat": 55.894323,
@@ -1778,6 +1951,20 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 3
   },
+  "195": {
+    "address": "129281, г. Москва, Староватутинский пр., д.14",
+    "lat": 55.875816,
+    "lon": 37.6655083,
+    "source": "https://www.openstreetmap.org/way/260093756",
+    "osmVersion": 43,
+    "osmAddress": "Староватутинский проезд, 14",
+    "snapshot": "osm-api-20261222",
+    "verification": "Официальная схема склада привязывает разгрузку к зданию ТЦ «Клён» на западной стороне Енисейской улицы. Совпадают адрес проезда, номер 14 и индекс 129281. Координаты внутри контура ТЦ.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_starovatutinskiy.jpg",
+      "https://2gis.ru/moscow/search/%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%20%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%83%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%2014"
+    ]
+  },
   "196": {
     "address": "105425,Россия,Москва г. , Парковая 3-я ул д.57",
     "lat": 55.8053336,
@@ -1843,6 +2030,19 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 35
   },
+  "203": {
+    "address": "Московская обл,,Видное г,,Радужная ул,ОНС5",
+    "lat": 55.54199885,
+    "lon": 37.71566074,
+    "source": "https://www.openstreetmap.org/way/1308770545",
+    "osmVersion": 2,
+    "osmAddress": "Радужная улица, 5",
+    "snapshot": "osm-api-20261222-blocks",
+    "verification": "Обозначение ОНС5 в каталоге соответствует ЗУ 5 в старой ведомости и дому 5 на схеме склада. Контур коммерческого здания на изгибе улицы между гаражами и домом 10 совпадает со схемой.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_vidnoe_raduzhnaya.jpg"
+    ]
+  },
   "204": {
     "address": "111531,г Москва, ш Энтузиастов, д. 98Б стр. 1",
     "lat": 55.7715288,
@@ -1900,6 +2100,34 @@
     "osmVersion": 1,
     "osmPostcode": "129347"
   },
+  "210": {
+    "address": "143581, Российская Федерация, Московская обл., г. Истра, Лобаново д., 256",
+    "lat": 55.82691965,
+    "lon": 37.12097335,
+    "source": "https://www.openstreetmap.org/relation/19478945",
+    "osmVersion": 1,
+    "osmAddress": "Лобаново, 256",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "В полном мультиполигоне указаны деревня Лобаново и номер 256. Соседний склад 259 имеет собственный контур. Использован адрес исходного каталога.",
+    "evidence": [
+      "https://www.openstreetmap.org/way/412819535",
+      "https://www.cian.ru/rent/commercial/326724206/"
+    ]
+  },
+  "211": {
+    "address": "141700, Московская область, г Долгопрудный, пр-кт Лихачевский, д. 68",
+    "lat": 55.9335707,
+    "lon": 37.4933102,
+    "source": "https://www.openstreetmap.org/way/1286291079",
+    "osmVersion": 6,
+    "osmAddress": "Лихачёвский проспект, 68",
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема склада показывает разгрузку в здании на восточной стороне Лихачёвского проспекта и подписана домом 68. В OSM контур торгового центра «Центральный» несёт адрес Лихачёвский проспект, 68. Справочник подтверждает здание и индекс.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_dolgoprudnyy_lihachevskiy.jpg",
+      "https://2gis.ru/moscow/search/%D0%94%D0%BE%D0%BB%D0%B3%D0%BE%D0%BF%D1%80%D1%83%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9B%D0%B8%D1%85%D0%B0%D1%87%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%2068"
+    ]
+  },
   "212": {
     "address": "143968, Московская область, г.о. Реутов, г Реутов, ул Победы, д. 31Б",
     "lat": 55.7659263,
@@ -1926,6 +2154,20 @@
     "osmAddress": "Москва, Щёлковское шоссе, 86",
     "snapshot": "moscow-hack25",
     "osmVersion": 9
+  },
+  "214": {
+    "address": "140056,Россия,Московская обл,, г. Котельники, 2-й Покровский проезд, стр. 11",
+    "lat": 55.6645675,
+    "lon": 37.8603077,
+    "source": "https://www.openstreetmap.org/way/1370236449",
+    "osmVersion": 2,
+    "osmAddress": "2-й Покровский проезд, с11",
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема склада подписана «2-й Покровский проезд с11» у длинного здания на западной стороне проезда. Такой же контур гаража подписан в OSM «с11». Адресный справочник показывает автостоянку № 11 на том же проезде.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_kotelniki_pokrovskiy.jpg",
+      "https://2gis.ru/moscow/search/%D0%9A%D0%BE%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B8%202-%D0%B9%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%20%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%2011"
+    ]
   },
   "215": {
     "address": "140090, Московская область, г.о. Люберцы, г. Дзержинский, ул Угрешская, д. 15",
@@ -1993,6 +2235,20 @@
     "osmVersion": 6,
     "osmPostcode": "140002"
   },
+  "222": {
+    "address": "140013, МО, г. Люберцы, ул. С.П. Попова 1",
+    "lat": 55.6958724,
+    "lon": 37.8907746,
+    "source": "https://www.openstreetmap.org/way/131769194",
+    "osmVersion": 25,
+    "osmAddress": "улица Попова, 1",
+    "snapshot": "osm-api-20261222",
+    "verification": "ТЦ «Парк-сити» имеет адрес улица С.П. Попова, дом 1, индекс 140013. Контур OSM того же ТЦ подписан сокращённо «улица Попова, 1». Карточка соседнего строения 1 ст1 относится к ресторану «Солнечный берег». Координаты внутри контура ТЦ.",
+    "evidence": [
+      "https://2gis.ru/moscow/search/%D0%9B%D1%8E%D0%B1%D0%B5%D1%80%D1%86%D1%8B%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A1.%20%D0%9F.%20%D0%9F%D0%BE%D0%BF%D0%BE%D0%B2%D0%B0%201",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_lyubertsy_popova.jpg"
+    ]
+  },
   "223": {
     "address": "108823, г Москва, вн.тер.г. муниципальный округ Щербинка, п Знамя Октября, мкр Родники, д. 9",
     "lat": 55.46665,
@@ -2002,6 +2258,19 @@
     "snapshot": "moscow-hack25",
     "osmVersion": 10,
     "osmPostcode": "108823"
+  },
+  "224": {
+    "address": "143914,Россия,Московская обл.Балашиха г.Носовихинское (Салтыковка мкр.) ш,влд. 4,стр. 16",
+    "lat": 55.7501695,
+    "lon": 37.88750798,
+    "source": "https://www.openstreetmap.org/way/89474437",
+    "osmVersion": 31,
+    "osmAddress": "Носовихинское шоссе, 4 с16",
+    "snapshot": "osm-api-20261222-blocks",
+    "verification": "Номер строения 16 и название ТЦ «Никольский парк» в OSM. Схема склада показывает корпус через шоссе от «Реутов Парка». Строения 2, 3 и 4 размечены отдельно.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_balashiha_nosovihinskoe_shosse.jpg"
+    ]
   },
   "225": {
     "address": "111625, г. Москва, ул. Лухмановская д.2",
@@ -2131,6 +2400,19 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "236": {
+    "address": "143988, Московская область, г.о. Балашиха, г Балашиха, мкр. Павлино, д. 36А",
+    "lat": 55.72534205,
+    "lon": 37.96438842,
+    "source": "https://www.openstreetmap.org/way/1535270642",
+    "osmVersion": 1,
+    "osmAddress": "Павлино, 36А",
+    "snapshot": "osm-api-20261222-blocks",
+    "verification": "У контура в Павлине номер 36А. Расположение между Павлино, 37 и Павли́нским шоссе совпадает со схемой. Дом 36 западнее.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_balashiha_pavlino.jpg"
+    ]
+  },
   "237": {
     "address": "140016,Московская область, г.о. Люберцы, г Люберцы, мкр. Зенино ЖК Самолёт, ул Вертолетная, д. 15",
     "lat": 55.69958,
@@ -2166,6 +2448,20 @@
     "queryStage": "simplified",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "239": {
+    "address": "143907, МО, г. Балашиха, ш. Энтузиастов 39А",
+    "lat": 55.7954283,
+    "lon": 37.95047,
+    "source": "https://www.openstreetmap.org/way/386812788",
+    "osmVersion": 4,
+    "osmAddress": "шоссе Энтузиастов, 39А",
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема Ozon подписывает 39А у длинного здания севернее шоссе. Контур OSM имеет точный номер 39А и отделён от детского сада № 39.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_balashiha_entuziastov.jpg",
+      "https://2gis.ru/moscow/search/%D0%91%D0%B0%D0%BB%D0%B0%D1%88%D0%B8%D1%85%D0%B0%20%D0%AD%D0%BD%D1%82%D1%83%D0%B7%D0%B8%D0%B0%D1%81%D1%82%D0%BE%D0%B2%2039%D0%90"
+    ]
   },
   "240": {
     "address": "141070,Россия,Московская обл.Королёв г.Фрунзе ул,2Б",
@@ -2240,6 +2536,20 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "245": {
+    "address": "143980, МО, г. Балашиха, мкр. Железнодорожный, ул. Октябрьская 33",
+    "lat": 55.7513455,
+    "lon": 37.9980474,
+    "source": "https://www.openstreetmap.org/way/156137719",
+    "osmVersion": 28,
+    "osmAddress": "Октябрьская улица, 33",
+    "snapshot": "osm-api-20261222",
+    "verification": "Официальная схема называет дом 33 и показывает разгрузку у ТОЦ «Марс». Контур OSM того же центра подписан «Октябрьская улица, 33».",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_zheleznodorozhnyy_oktyabrskaya.jpg",
+      "https://2gis.ru/moscow/search/%D0%91%D0%B0%D0%BB%D0%B0%D1%88%D0%B8%D1%85%D0%B0%20%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%2033"
+    ]
+  },
   "246": {
     "address": "Московская область, г.о. Люберцы, пгт. Октябрьский, ул Ленина, стр. 42/1Б",
     "lat": 55.6053636,
@@ -2286,6 +2596,61 @@
     "osmVersion": 7,
     "osmPostcode": "141080"
   },
+  "249": {
+    "address": "124683, г. Зеленоград, к1550, ТЦ Грин",
+    "lat": 55.9778891,
+    "lon": 37.1537896,
+    "source": "https://www.openstreetmap.org/way/182490596",
+    "osmVersion": 6,
+    "osmAddress": "к1550",
+    "snapshot": "osm-api-20261222",
+    "verification": "Корпус к1550 и Зеленоград совпадают с контуром OSM и узлом ТЦ «Грин». Отдельно размечено строение к1550 с1. Контур к1550 подтверждён карточкой ТЦ с индексом 124683. Координаты внутри контура.",
+    "evidence": [
+      "https://2gis.ru/moscow/search/%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%201550%20%D0%A2%D0%A6%20%D0%93%D1%80%D0%B8%D0%BD",
+      "https://www.openstreetmap.org/node/2446670690"
+    ]
+  },
+  "250": {
+    "address": "141090, Московская область, микрорайон Болшево, Московская улица д. 1",
+    "lat": 55.93804275,
+    "lon": 37.86335794,
+    "source": "https://www.openstreetmap.org/way/767318634",
+    "osmVersion": 3,
+    "osmAddress": "Московская улица, 1",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "В Болшеве схема ведёт к северному корпусу №1 у въезда с Московской улицы, западнее железнодорожной ветки. Дом 3 и соседний 1 к1 размечены отдельно.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_korolev_moskovskaya.jpg",
+      "https://www.openstreetmap.org/way/1457732341"
+    ]
+  },
+  "251": {
+    "address": "143987, Московская область, г.о. Балашиха, г Балашиха, мкр. Железнодорожный, ул Дачная, стр. 26 к. 3",
+    "lat": 55.74961295,
+    "lon": 38.02901708,
+    "source": "https://www.openstreetmap.org/way/698235405",
+    "osmVersion": 4,
+    "osmAddress": "Дачная улица, 26",
+    "snapshot": "osm-api-20261222-blocks",
+    "verification": "На схеме склада с полным адресом стр. 26 к. 3 подписан дом 26 с «Пятёрочкой». Совпадает расположение между домами Дачная, 24 и Новая, 49, у поворота Дачной. Контур корпуса подписан 26 без суффикса.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_msk_zheleznodorozhnyy_dachnaya.jpg",
+      "https://dreamjob.ru/employers/25921/vakansii/136460379"
+    ]
+  },
+  "252": {
+    "address": "142000,Россия,Московская обл,,Домодедово г,Каширское шоссе (Центральный мкр.) ул,63",
+    "lat": 55.4320639,
+    "lon": 37.76852591,
+    "source": "https://www.openstreetmap.org/way/100410934",
+    "osmVersion": 5,
+    "osmAddress": "Каширское шоссе, 63",
+    "snapshot": "osm-api-20261222-blocks",
+    "verification": "Контур №63 в центре Домодедова между домами 61 и 65. Адрес подтверждён вакансией Ozon. Метка на адресованном здании, без уточнения входа со стороны торговой пристройки.",
+    "evidence": [
+      "https://nesiditsa.ru/vacancy/137253336"
+    ]
+  },
   "253": {
     "address": "140150 Московская область, Раменский район, рабочий пос. Быково, ул. Аэропортовская, д.14к18",
     "lat": 55.6265834,
@@ -2303,6 +2668,20 @@
     "queryStage": "simplified",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "254": {
+    "address": "141201 Московская область, Пушкино, Ярославское ш. 2B стр. 3",
+    "lat": 55.98146645,
+    "lon": 37.86449557,
+    "source": "https://www.openstreetmap.org/way/92211175",
+    "osmVersion": 5,
+    "osmAddress": "Ярославское шоссе, 2В с3",
+    "snapshot": "osm-api-20261223-supplement",
+    "verification": "В Пушкине полный номер 2В с3, внутри контура узел Ozon. Строения 1 и 2 и здание ДПС №2 расположены отдельно. Латинская B в исходнике сохранена.",
+    "evidence": [
+      "https://www.openstreetmap.org/node/10786953808",
+      "https://pushkino.spravka.city/company/ozon-fresh-90"
+    ]
   },
   "255": {
     "address": "140188,Россия,Московская обл.Жуковский г.Лацкова ул,3",
@@ -2457,6 +2836,68 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 3
   },
+  "264": {
+    "address": "196624, Санкт-Петербург г, п. Шушары, Валдайская ул, д. 2, к. 1, стр.1",
+    "lat": 59.8026296,
+    "lon": 30.38239292,
+    "source": "https://www.openstreetmap.org/way/797520911",
+    "verification": "В каталоге Ozon у схемы указан полный адрес со строением 1. Схема показывает здание 2к1 к востоку от отдельного дома 2к2, на северной стороне Пушкинской улицы. Этот торговый контур OSM соответствует зданию «Супер Ленты».",
+    "snapshot": "osm-api-20261222",
+    "osmVersion": 6,
+    "osmAddress": "Валдайская улица, 2 к1",
+    "directoryIds": [
+      216706
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_shushary_valdayskaya.jpg",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/data/darkstores.json"
+    ]
+  },
+  "265": {
+    "address": "192012 г. Санкт-Петербург, Обуховской Обороны пр-кт, д. 295, ас",
+    "lat": 59.8481524,
+    "lon": 30.46277718,
+    "source": "https://www.openstreetmap.org/way/61418480",
+    "verification": "В исходной строке «ас» указано отдельным суффиксом после дома 295. В OSM есть контур этого дома с адресом 295 литАС. Соседние литера АТ, БЖ и З размечены отдельно.",
+    "osmAddress": "проспект Обуховской Обороны, 295 литАС",
+    "osmVersion": 6,
+    "snapshot": "osm-api-20261222",
+    "directoryIds": [
+      93463
+    ]
+  },
+  "266": {
+    "address": "192283, г Санкт-Петербург, вн.тер.г. муниципальный округ Балканский, б-р Загребский, д. 45 литера А",
+    "lat": 59.8275564,
+    "lon": 30.4171561,
+    "source": "https://www.openstreetmap.org/way/407702364",
+    "verification": "Полный адрес с литерой А указан на схеме Ozon. На схеме отмечен основной торговый корпус 45 непосредственно у Загребского бульвара и севернее газовой заправки. В свежем OSM это коммерческий контур к востоку от отдельных зданий 45 с2, с3 и с4.",
+    "snapshot": "osm-api-20261222",
+    "osmVersion": 7,
+    "osmAddress": "Загребский бульвар, 45",
+    "directoryIds": [
+      205252
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_zagrebskiy_bulvar.jpg"
+    ]
+  },
+  "267": {
+    "address": "192012, г Санкт-Петербург, вн.тер.г. муниципальный округ Обуховский, ул Бабушкина, д. 84 к. 2 стр. 1",
+    "lat": 59.8631968,
+    "lon": 30.46577526,
+    "source": "https://www.openstreetmap.org/relation/7793306",
+    "verification": "Схема Ozon указывает 84 к. 2 стр. 1 и отмечает жилой корпус 84к2 севернее улицы Бабушкина, к западу от соседнего детсада. Контуры жилого корпуса 1 и детсада 84 в OSM отделены от подтверждённого корпуса 2.",
+    "snapshot": "osm-api-20261222",
+    "osmVersion": 4,
+    "osmAddress": "улица Бабушкина, 84 к2",
+    "directoryIds": [
+      220371
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_babushkina.jpg"
+    ]
+  },
   "268": {
     "address": "192288, г Санкт-Петербург, ул Малая Бухарестская, д. 12 стр. 1",
     "lat": 59.8460491,
@@ -2475,6 +2916,22 @@
     "osmAddress": "Пражская улица, 16",
     "snapshot": "petersburg-20260925",
     "osmVersion": 7
+  },
+  "270": {
+    "address": "196158, г Санкт-Петербург, вн.тер.г. муниципальный округ Гагаринское, пр-кт Дунайский, д. 27 к. 1 стр. 1",
+    "lat": 59.831817,
+    "lon": 30.36328261,
+    "source": "https://www.openstreetmap.org/way/389248357",
+    "verification": "Схема Ozon со строением 1 указывает часть ТЦ «Дунай» к югу от Дунайского проспекта и к востоку от перекрёстка. OSM содержит адресованный контур 27 к1 и отдельный POI Ozon внутри него. Дом 27 к2 нанесён отдельно.",
+    "snapshot": "osm-api-20261222",
+    "osmVersion": 26,
+    "osmAddress": "Дунайский проспект, 27 к1",
+    "directoryIds": [
+      213768
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_svirskaya.jpg"
+    ]
   },
   "271": {
     "address": "188692, Ленинградская область, г. Кудрово, ул Центральная, д. 16а",
@@ -2495,6 +2952,22 @@
     "osmVersion": 5,
     "osmPostcode": "196158"
   },
+  "273": {
+    "address": "192239, г Санкт-Петербург, вн.тер.г. муниципальный округ Георгиевский, ул Будапештская, д. 53 литера А",
+    "lat": 59.85190855,
+    "lon": 30.38270903,
+    "source": "https://www.openstreetmap.org/way/50593689",
+    "verification": "Полный адрес с литерой А установлен схемой Ozon. На схеме отмечен торговый дом 53 на западной стороне Будапештской улицы севернее школьного двора. Сопоставлен с OSM-контуром дома 53.",
+    "snapshot": "osm-api-20261222",
+    "osmVersion": 10,
+    "osmAddress": "Будапештская улица, 53",
+    "directoryIds": [
+      88087
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_budapeshtskaya.jpg"
+    ]
+  },
   "274": {
     "address": "188691, Ленинградская область, м.р-н Всеволожский, г.п. Заневское, г. Кудрово, мкр Новый Оккервиль, ул Ленинградская, д. 1",
     "lat": 59.9124715,
@@ -2505,6 +2978,22 @@
     "osmVersion": 5,
     "osmPostcode": "188680"
   },
+  "275": {
+    "address": "193230, г Санкт-Петербург, вн.тер.г. муниципальный округ № 54, ул Дыбенко, д. 7 к. 4 стр. 1",
+    "lat": 59.89901385,
+    "lon": 30.45517536,
+    "source": "https://www.openstreetmap.org/way/697711518",
+    "verification": "Схема Ozon указывает полный адрес 7 к. 4 стр. 1. Склад отмечен в южной части низкого прямоугольного корпуса 4 внутри жилого комплекса, отдельно от жилых корпусов 1–3. Координаты взяты у адресованного контура корпуса 4 в OSM.",
+    "snapshot": "osm-api-20261222",
+    "osmVersion": 6,
+    "osmAddress": "улица Дыбенко, 7 к4",
+    "directoryIds": [
+      222102
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_dalnevostochnyy.jpg"
+    ]
+  },
   "276": {
     "address": "193168 г.Санкт-Петербург,ул.Антонова-Овсеенко,20",
     "lat": 59.9098144,
@@ -2513,6 +3002,48 @@
     "osmAddress": "Санкт-Петербург, улица Антонова-Овсеенко, 20",
     "snapshot": "petersburg-20260925",
     "osmVersion": 6
+  },
+  "277": {
+    "address": "192241, Россия, Санкт-Петербург г, муниципальный округ № 72 вн.тер.г., Белы Куна ул, д. 15, к. 3 литера А",
+    "lat": 59.87455685,
+    "lon": 30.3923183,
+    "source": "https://www.openstreetmap.org/way/29984789",
+    "osmVersion": 14,
+    "osmAddress": "улица Белы Куна, 15 к3",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "Совпадают улица и корпус. В адресном справочнике для дома 15 к3 указана литера А. У корпуса 5 отдельный контур.",
+    "evidence": [
+      "https://www.openstreetmap.org/way/32946965"
+    ],
+    "directoryIds": [
+      96095
+    ]
+  },
+  "278": {
+    "address": "188510, ЛО, м.р-н Ломоносовский, г.п. Виллозское, тер Южная часть промзоны Горелово, ул Понссе, д. 20",
+    "lat": 59.77444195,
+    "lon": 30.19103235,
+    "source": "https://www.openstreetmap.org/way/504287324",
+    "verification": "Контур OSM для Понссе, 20. Не путать с соседним 20/1.",
+    "osmVersion": 6,
+    "osmAddress": "улица Понссе, 20",
+    "snapshot": "osm-api-20261222"
+  },
+  "279": {
+    "address": "196135, г Санкт-Петербург, вн.тер.г. муниципальный округ Гагаринское, ул Типанова, д. 21 литера А",
+    "lat": 59.8535745,
+    "lon": 30.34042663,
+    "source": "https://www.openstreetmap.org/way/44195247",
+    "verification": "Полный адрес с литерой А указан на схеме Ozon. Схема отмечает участок внутри крыши ТРК «Питер» на северной стороне улицы Типанова. Контур торгового центра OSM содержит адрес 21.",
+    "snapshot": "osm-api-20261222",
+    "osmVersion": 39,
+    "osmAddress": "улица Типанова, 21",
+    "directoryIds": [
+      130720
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_tipanova.jpg"
+    ]
   },
   "280": {
     "address": "192148, Санкт-Петербург, улица Ольги Берггольц 36с1",
@@ -2523,6 +3054,55 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 3
   },
+  "281": {
+    "address": "Россия, г. Санкт-Петербург, г Санкт-Петербург, вн.тер.г. муниципальный округ Пороховые, ул Белорусская, д. 4 литера А",
+    "lat": 59.9358736,
+    "lon": 30.49987538,
+    "source": "https://www.openstreetmap.org/relation/16379525",
+    "verification": "Запись адресного реестра Санкт-Петербурга в OpenAddresses, полученная при прежней сверке, содержит литеральный номер 4А и улицу с дублированным «Дом 4». Её адресная точка лежит внутри единственного контура OSM с адресом Белорусская улица, 4. Координаты взяты из контура OSM.",
+    "osmAddress": "Белорусская улица, 4",
+    "osmVersion": 2,
+    "snapshot": "osm-api-20261222",
+    "directoryIds": [
+      16985
+    ],
+    "evidence": [
+      "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/ru/spe/statewide.json"
+    ]
+  },
+  "282": {
+    "address": "192029, г Санкт-Петербург, вн.тер.г. муниципальный округ Невская застава, пер Ногина, д. 3 стр. 1",
+    "lat": 59.899854,
+    "lon": 30.42574439,
+    "source": "https://www.openstreetmap.org/way/537903174",
+    "verification": "Схема Ozon содержит полный адрес 3 стр. 1 и отмечает прямоугольный торговый контур на западной границе зелёной площадки у переулка Ногина. В OSM точка взята из контура дома 3 по нужному переулку.",
+    "snapshot": "osm-api-20261222",
+    "osmVersion": 4,
+    "osmAddress": "переулок Ногина, 3",
+    "directoryIds": [
+      212654
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_nogina.jpg"
+    ]
+  },
+  "283": {
+    "address": "193318, г Санкт-Петербург, вн.тер.г. муниципальный округ Правобережный, пр-кт Пятилеток, д. 2 литера А",
+    "lat": 59.91957445,
+    "lon": 30.46513778,
+    "source": "https://www.openstreetmap.org/relation/6282522",
+    "verification": "Карточка здания подтверждает полный номер 2 литера А, район Правобережный, индекс 193318 и второй адрес улица Коллонтай, 18. В OSM этому большому многосекционному дому соответствует контур дома 2. 2 к. 2 литера А — отдельное служебное здание. Точка взята из контура жилого дома OSM. В обоих источниках в том же здании указан Dublin Pub.",
+    "osmVersion": 1,
+    "snapshot": "osm-api-20261222",
+    "osmAddress": "проспект Пятилеток, 2",
+    "directoryIds": [
+      63267
+    ],
+    "evidence": [
+      "https://2gis.ru/spb/geo/5348660212748456",
+      "https://2gis.ru/spb/geo/5348660212748456/tab/inside"
+    ]
+  },
   "284": {
     "address": "193312, Россия, Санкт-Петербург г, муниципальный округ Правобережный вн.тер.г., Чудновского ул, д. 6, к. 4, литера Б",
     "lat": 59.9276125,
@@ -2532,6 +3112,53 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 7
   },
+  "285": {
+    "address": "196240, г Санкт-Петербург, ул Краснопутиловская, д. 111 литера А",
+    "lat": 59.848872,
+    "lon": 30.3076576,
+    "source": "https://www.openstreetmap.org/relation/7009474",
+    "verification": "Запись адресного реестра Санкт-Петербурга в OpenAddresses, полученная при прежней сверке, содержит литеральный номер 111А, нужную улицу и индекс исходного CSV. Её адресная точка и POI Ozon лежат внутри одного адресованного контура OSM. Координаты взяты из контура OSM.",
+    "osmAddress": "Краснопутиловская улица, 111",
+    "osmVersion": 4,
+    "snapshot": "osm-api-20261222",
+    "directoryIds": [
+      125030
+    ],
+    "evidence": [
+      "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/ru/spe/statewide.json"
+    ]
+  },
+  "286": {
+    "address": "198320, г Санкт-Петербург, вн.тер.г. город Красное Село, ул. Юных пионеров, д. 38 литера А",
+    "lat": 59.7320511,
+    "lon": 30.07252131,
+    "source": "https://www.openstreetmap.org/way/1278707511",
+    "osmVersion": 1,
+    "osmAddress": "улица Юных Пионеров, 38 литА",
+    "snapshot": "osm-api-20261222-blocks",
+    "verification": "В Красном Селе литера А явно указана у здания БЦ «Реформа». Литеры Б, В и З имеют другие адресные записи.",
+    "evidence": [],
+    "directoryIds": [
+      106110
+    ]
+  },
+  "287": {
+    "address": "196247, г Санкт-Петербург, вн.тер.г. муниципальный округ Новоизмайловское, пр-кт Новоизмайловский, д. 81 к. 2 литера А",
+    "lat": 59.85557245,
+    "lon": 30.3035172,
+    "source": "https://www.openstreetmap.org/way/31005780",
+    "osmVersion": 10,
+    "osmAddress": "Новоизмайловский проспект, 81 к2",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "Внутри контура 81 к2 отмечена «Пятёрочка». Адрес магазина с литерой А есть в вакансии и совпадает с записью адресного справочника.",
+    "evidence": [
+      "https://www.openstreetmap.org/node/14155860231",
+      "https://nesiditsa.ru/vacancy/137825640"
+    ],
+    "directoryIds": [
+      43434
+    ]
+  },
   "288": {
     "address": "Россия, Санкт-Петербург, проспект Народного Ополчения, 22 литп",
     "lat": 59.844607,
@@ -2540,6 +3167,39 @@
     "osmAddress": "Санкт-Петербург, проспект Народного Ополчения, 22 литП",
     "snapshot": "petersburg-20260925",
     "osmVersion": 11
+  },
+  "289": {
+    "address": "196105, г Санкт-Петербург, вн.тер.г. муниципальный округ Московская застава, ул Свеаборгская, д. 10 литера А",
+    "lat": 59.8742736,
+    "lon": 30.33063482,
+    "source": "https://www.openstreetmap.org/way/223445574",
+    "verification": "На схеме Ozon приведены литера А и подпись «Свеаборгская улица, 10А». Отмечен северный корпус у Свеаборгской улицы, совпадающий с контуром БЦ «Квартал» в OSM. Корпус АТС южнее нанесён в OSM под номером 10.",
+    "snapshot": "osm-api-20261222",
+    "osmVersion": 12,
+    "osmAddress": "Свеаборгская улица, 10А",
+    "directoryIds": [
+      44570
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_sevastyanova.jpg"
+    ]
+  },
+  "290": {
+    "address": "Россия, г. Санкт-Петербург, г Санкт-Петербург, вн.тер.г. муниципальный округ Пороховые, пр-кт Индустриальный, д. 24 литера А",
+    "lat": 59.9461406,
+    "lon": 30.4741578,
+    "source": "https://www.openstreetmap.org/way/38656233",
+    "osmAddress": "Индустриальный проспект, 24",
+    "osmVersion": 46,
+    "snapshot": "osm-api-20261222",
+    "verification": "На схеме Ozon указан полный адрес 24 литера А. Склад находится в крупном торговом здании у перекрёстка и парка Малиновка, которое в свежем OSM называется ТРЦ «Малина Молл».",
+    "osmPostcode": "195279",
+    "directoryIds": [
+      87547
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_industrialnyy.jpg"
+    ]
   },
   "291": {
     "address": "188510, Ленинградская область, м.р-н Ломоносовский, г.п. Виллозское, п Новогорелово, ул Современников, д. 2А",
@@ -2558,6 +3218,22 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "292": {
+    "address": "195279, г Санкт-Петербург, вн.тер.г. муниципальный округ Пороховые, пр-кт Ударников, д. 34 литера А",
+    "lat": 59.953366,
+    "lon": 30.4756595,
+    "source": "https://www.openstreetmap.org/way/121436405",
+    "osmAddress": "проспект Ударников, 34",
+    "osmVersion": 3,
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема Ozon указывает 34 литера А и отмечает отдельно стоящее здание внутри квартала. Его положение соответствует контуру 34 на проспекте Ударников.",
+    "directoryIds": [
+      37814
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_nastavnikov.jpg"
+    ]
   },
   "293": {
     "address": "198255,г. Санкт-Петербург, проспект Ветеранов, дом 53/56, литера И",
@@ -2587,6 +3263,68 @@
     "osmVersion": 5,
     "osmPostcode": "195112"
   },
+  "297": {
+    "address": "198152, г. Санкт-Петербург, вн.тер.г. муниципальный округ Автово, ул. Краснопутиловская, д. 31 литера А",
+    "lat": 59.8688777,
+    "lon": 30.2718386,
+    "source": "https://www.openstreetmap.org/way/32700885",
+    "osmAddress": "Краснопутиловская улица, 31 литер А",
+    "osmVersion": 8,
+    "snapshot": "osm-api-20261222",
+    "verification": "В свежей выгрузке OSM контур жилого здания содержит полный адрес с литерой А.",
+    "directoryIds": [
+      52595
+    ]
+  },
+  "298": {
+    "address": "198261, Россия, Санкт-Петербург г, муниципальный округ Ульянка вн.тер.г., Маршала Жукова пр-кт, д. 78, литера А",
+    "lat": 59.8266439,
+    "lon": 30.1901634,
+    "source": "https://www.openstreetmap.org/way/126827023",
+    "osmAddress": "проспект Маршала Жукова, 78",
+    "osmVersion": 16,
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема Ozon указывает 78 литера А. На ней склад находится в основном здании ТЦ «Лига» рядом с парковкой на восточной стороне проспекта.",
+    "directoryIds": [
+      42157
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_marshala_zhukova.jpg"
+    ]
+  },
+  "299": {
+    "address": "191167, г Санкт-Петербург, вн.тер.г. муниципальный округ Смольнинское, ул Херсонская, д. 43/12 стр. 1",
+    "lat": 59.9267567,
+    "lon": 30.38490403,
+    "source": "https://www.openstreetmap.org/relation/6344344",
+    "osmVersion": 7,
+    "osmAddress": "Херсонская улица, 43/12",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "Дробный номер и индекс совпадают. Строение 1 подтверждено адресным справочником. Схема указывает на угловое здание гостиницы. Из полигона исключены оба двора.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_hersonskaya.jpg"
+    ],
+    "directoryIds": [
+      215619
+    ]
+  },
+  "300": {
+    "address": "195248,Россия,Санкт-Петербург г, Большая Пороховская ул д.47 литер А",
+    "lat": 59.9527047,
+    "lon": 30.4312752,
+    "source": "https://www.openstreetmap.org/way/28886292",
+    "osmAddress": "Большая Пороховская улица, 47",
+    "osmVersion": 9,
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема Ozon указывает 47 литера А. Характерный контур магазина на южной стороне улицы совпадает с контуром 47 в OSM. 47Б размечено отдельным зданием южнее.",
+    "osmPostcode": "195248",
+    "directoryIds": [
+      75845
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_bolshaya_porohovskaya.jpg"
+    ]
+  },
   "301": {
     "address": "Россия, Санкт-Петербург, улица Красного Текстильщика, 10-12 литс",
     "lat": 59.939526,
@@ -2597,6 +3335,38 @@
     "osmVersion": 5,
     "osmPostcode": "191124"
   },
+  "302": {
+    "address": "192007, г Санкт-Петербург, вн.тер.г. муниципальный округ Волковское, ул Боровая, д. 55 к. 3 литера А",
+    "lat": 59.9122414,
+    "lon": 30.3380399,
+    "source": "https://www.openstreetmap.org/way/51849398",
+    "osmAddress": "Боровая улица, 55 к3",
+    "osmVersion": 9,
+    "snapshot": "osm-api-20261222",
+    "verification": "На схеме Ozon указан полный адрес 55 корпус 3 литера А. Торговое здание корпуса 3 совпадает с отдельным контуром корпуса 3 в OSM. Дом 55 и корпус 2 имеют свои контуры.",
+    "directoryIds": [
+      31289
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_borovaya.jpg"
+    ]
+  },
+  "303": {
+    "address": "198332, Россия, Санкт-Петербург г, муниципальный округ Юго-Запад вн.тер.г., Маршала Жукова пр-кт, д. 35, к. 1, литера А",
+    "lat": 59.8557681,
+    "lon": 30.224311,
+    "source": "https://www.openstreetmap.org/way/45725853",
+    "osmAddress": "проспект Маршала Жукова, 35 к1",
+    "osmVersion": 42,
+    "snapshot": "osm-api-20261222",
+    "verification": "На схеме Ozon указан полный адрес 35 корпус 1 литера А. Склад находится в здании ТЦ «Юго-Запад», которое OSM адресует как 35 корпус 1.",
+    "directoryIds": [
+      6521
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_krasnoselskiy.jpg"
+    ]
+  },
   "304": {
     "address": "190005,Россия,Санкт-Петербург г, Обводного канала наб,118а литер У",
     "lat": 59.9044854,
@@ -2606,6 +3376,22 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 2
   },
+  "305": {
+    "address": "198332, г Санкт-Петербург, вн.тер.г. муниципальный округ Юго-Запад, ул Котина, д. 2 к. 3 литера А",
+    "lat": 59.8564511,
+    "lon": 30.2093215,
+    "source": "https://www.openstreetmap.org/way/45695799",
+    "osmAddress": "улица Котина, 2 к3",
+    "osmVersion": 12,
+    "snapshot": "osm-api-20261222",
+    "verification": "На схеме Ozon указан полный адрес 2 корпус 3 литера А и отдельное торговое здание корпуса 3. Корпуса 1 и 2 размечены в OSM отдельными контурами.",
+    "directoryIds": [
+      13631
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_kotina.jpg"
+    ]
+  },
   "306": {
     "address": "198097 г. Санкт-Петербург,пр..Стачек,39",
     "lat": 59.8874761,
@@ -2614,6 +3400,22 @@
     "osmAddress": "проспект Стачек, 39",
     "snapshot": "petersburg-20260925",
     "osmVersion": 15
+  },
+  "307": {
+    "address": "198259, г Санкт-Петербург, вн.тер.г. муниципальный округ Константиновское, ул Пограничника Гарькавого, д. 36 к. 7 литера А",
+    "lat": 59.8322942,
+    "lon": 30.1478235,
+    "source": "https://www.openstreetmap.org/way/77487285",
+    "osmAddress": "улица Пограничника Гарькавого, 36 к7",
+    "osmVersion": 27,
+    "snapshot": "osm-api-20261222",
+    "verification": "На схеме Ozon указан полный адрес 36 корпус 7 литера А. Склад находится в отдельно стоящем ТЦ «Виктория», который OSM адресует как 36 корпус 7.",
+    "directoryIds": [
+      84651
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_garkavogo.jpg"
+    ]
   },
   "308": {
     "address": "Россия, Санкт-Петербург, Муринская дорога, 9 корпус 2",
@@ -2644,6 +3446,22 @@
     "osmVersion": 14,
     "osmPostcode": "190020"
   },
+  "311": {
+    "address": "198264, Россия, Санкт-Петербург г, муниципальный округ Сосновая поляна вн.тер.г., Ветеранов пр-кт, д. 147, литера А",
+    "lat": 59.8360146,
+    "lon": 30.1359528,
+    "source": "https://www.openstreetmap.org/relation/13291508",
+    "osmAddress": "проспект Ветеранов, 147",
+    "osmVersion": 31,
+    "snapshot": "osm-api-20261222",
+    "verification": "Полный адрес в реестре Ozon совпадает с названием склада «Оазис». В OSM точка Ozon 9076613474 находится внутри контура одноимённого ТРЦ. Другие литеры и корпуса дома 147 размечены отдельно.",
+    "directoryIds": [
+      30048
+    ],
+    "evidence": [
+      "https://2gis.ru/spb/firm/70000001030795673"
+    ]
+  },
   "312": {
     "address": "188507, Ленинградская область, м.р-н Ломоносовский, г.п. Аннинское, гп Новоселье, ш Красносельское, зд. 20",
     "lat": 59.8068769,
@@ -2662,6 +3480,23 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 2
   },
+  "314": {
+    "address": "198335,Россия,Санкт-Петербург г,Ленинский пр-кт,66,к. 2 стр. 1",
+    "lat": 59.8642368,
+    "lon": 30.1734028,
+    "source": "https://www.openstreetmap.org/way/168297836",
+    "osmAddress": "Ленинский проспект, 66 к2",
+    "osmVersion": 9,
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема Ozon указывает 66 корпус 2 строение 1 и отмечает жилой комплекс. Контур в OSM относится к корпусу 2. Соседний корпус 1 адресован отдельно.",
+    "osmPostcode": "198335",
+    "directoryIds": [
+      215985
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_yuzhno_primorskiy.jpg"
+    ]
+  },
   "315": {
     "address": "195197, г Санкт-Петербург, вн.тер.г. муниципальный округ Финляндский округ, пр-кт Полюстровский, д. 59 литера Й",
     "lat": 59.9723837,
@@ -2670,6 +3505,22 @@
     "osmAddress": "Полюстровский проспект, 59 литЙ",
     "snapshot": "petersburg-20260925",
     "osmVersion": 2
+  },
+  "316": {
+    "address": "194044, г Санкт-Петербург, вн.тер.г. муниципальный округ Сампсониевское, пр-кт Финляндский, д. 4 литера А",
+    "lat": 59.9572951,
+    "lon": 30.3419709,
+    "source": "https://www.openstreetmap.org/relation/3288248",
+    "osmAddress": "Финляндский проспект, 4",
+    "osmVersion": 16,
+    "snapshot": "osm-api-20261222",
+    "verification": "На схеме Ozon указан адрес 4 литера А и показан круглый бизнес-центр «Петровский форт». В OSM его контур включает адресные точки Финляндского проспекта, 4а.",
+    "directoryIds": [
+      47878
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_finlyandskiy.jpg"
+    ]
   },
   "317": {
     "address": "195272, г Санкт-Петербург, вн.тер.г. муниципальный округ Пискаревка, ул Бестужевская, д. 10 литера А",
@@ -2680,6 +3531,24 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 33,
     "osmPostcode": "195271"
+  },
+  "318": {
+    "address": "195273, г Санкт-Петербург, вн.тер.г. муниципальный округ Пискаревка, ул Руставели, д. 31 литера А",
+    "lat": 60.0087067,
+    "lon": 30.43857749,
+    "source": "https://www.openstreetmap.org/relation/19714848",
+    "osmVersion": 2,
+    "osmAddress": "улица Руставели, 31А",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "В вакансии Ozon используются обе записи адреса, 31 литера А и 31А. На схеме склад в северной части комплекса. У салона Toyota южнее собственный контур с номером 31.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_rustaveli.jpg",
+      "https://finder.work/vacancies/38649361",
+      "https://www.openstreetmap.org/way/365209131"
+    ],
+    "directoryIds": [
+      106957
+    ]
   },
   "319": {
     "address": "195272, г. Санкт-Петербург, вн.тер.г. муниципальный округ Пискаревка, ул Бестужевская, д. 10 литера А",
@@ -2699,6 +3568,38 @@
     "osmAddress": "Санкт-Петербург, проспект Маршала Блюхера, 4 к1 литА",
     "snapshot": "petersburg-20260925",
     "osmVersion": 1
+  },
+  "321": {
+    "address": "199178,Россия,Санкт-Петербург г, 6-я В.О. линия д.55 литер А",
+    "lat": 59.9479137,
+    "lon": 30.2736384,
+    "source": "https://www.openstreetmap.org/relation/9493613",
+    "osmAddress": "6-я линия В.О., 55",
+    "osmVersion": 1,
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема Ozon указывает 6-ю линию В.О., 55 литера А и показывает именно угловой контур исторического дома. В свежем OSM этому зданию соответствует контур с адресом 6-я линия В.О., 55.",
+    "directoryIds": [
+      74225
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_vasilevskiy_ostrov.jpg"
+    ]
+  },
+  "322": {
+    "address": "195257, г. Санкт-Петербург, Гражданский проспект, 75к7стр1",
+    "lat": 60.0172071,
+    "lon": 30.4030137,
+    "source": "https://www.openstreetmap.org/way/406014183",
+    "osmAddress": "Гражданский проспект, 75 к7",
+    "osmVersion": 4,
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема Ozon указывает 75 корпус 7 строение 1 и показывает отдельно стоящий магазин. OSM содержит совпадающий торговый контур корпуса 7.",
+    "directoryIds": [
+      86053
+    ],
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_grazhdanskiy.jpg"
+    ]
   },
   "323": {
     "address": "194021, г. Санкт-Петербург, муниципальный округ Светлановское вн.тер.г, пр-кт 2-й Муринский, дом 36, строение 1.",
@@ -2728,6 +3629,23 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 5
   },
+  "326": {
+    "address": "199106 Санкт-Петербург, Шкиперский проток д. 18 к 8 Литера Л",
+    "lat": 59.9362907,
+    "lon": 30.22127718,
+    "source": "https://www.openstreetmap.org/way/17562830",
+    "osmVersion": 5,
+    "snapshot": "osm-api-20261222",
+    "verification": "В адресном справочнике единственная актуальная запись по дому 18, корпусу 8 — литера Л (№55203). Действующая адресная карточка подтверждает этот номер и индекс 199106. Контур в OpenStreetMap несёт номер 18 к8 на той же улице.",
+    "evidence": [
+      "https://github.com/ludanekrasova/SPb-Address-Correction/blob/3d34da8bcc87a84d680a384473f6e9540cff1380/data/building_20230808.csv",
+      "https://2gis.ru/spb/geo/5348660212662857"
+    ],
+    "osmAddress": "Шкиперский проток, 18 к8",
+    "directoryIds": [
+      55203
+    ]
+  },
   "327": {
     "address": "188678, Ленинградская область, м.р-н Всеволожский, г.п. Муринское, г. Мурино, ул Шоссе в Лаврики, д. 38",
     "lat": 60.0526015,
@@ -2736,6 +3654,42 @@
     "osmAddress": "шоссе в Лаврики, 38",
     "snapshot": "petersburg-20260925",
     "osmVersion": 3
+  },
+  "328": {
+    "address": "199225, г Санкт-Петербург, вн.тер.г. муниципальный округ Гавань, ул Вадима Шефнера, д. 4 стр. 1",
+    "lat": 59.93454225,
+    "lon": 30.20880141,
+    "source": "https://www.openstreetmap.org/way/723080167",
+    "osmVersion": 5,
+    "snapshot": "osm-api-20261222",
+    "verification": "Адресный справочник (№215613) и карточка ЖК «Магеллан» подтверждают дом 4, строение 1. Схема Ozon указывает на единственный контур дома 4 вдоль ЗСД в ЖК «Гавань Капитанов».",
+    "evidence": [
+      "https://github.com/ludanekrasova/SPb-Address-Correction/blob/3d34da8bcc87a84d680a384473f6e9540cff1380/data/building_20230808.csv",
+      "https://2gis.ru/spb/firm/70030076188840067",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_vadima_shefnera.jpg"
+    ],
+    "osmAddress": "улица Вадима Шефнера, 4",
+    "directoryIds": [
+      215613
+    ]
+  },
+  "329": {
+    "address": "197342, г Санкт-Петербург, вн.тер.г. муниципальный округ Ланское, ул Торжковская, д. 11 литера А",
+    "lat": 59.9900422,
+    "lon": 30.31538026,
+    "source": "https://www.openstreetmap.org/way/24543944",
+    "osmVersion": 9,
+    "snapshot": "osm-api-20261222",
+    "verification": "Адресный справочник (№68914) подтверждает единственную литеру А у дома 11. Схема Ozon и карточка Ozon Fresh подтверждают дом 11 вдоль Торжковской и отличают его от построек во дворе.",
+    "evidence": [
+      "https://github.com/ludanekrasova/SPb-Address-Correction/blob/3d34da8bcc87a84d680a384473f6e9540cff1380/data/building_20230808.csv",
+      "https://2gis.ru/spb/firm/70000001117436865",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_torzhkovskaya.jpg"
+    ],
+    "osmAddress": "Торжковская улица, 11",
+    "directoryIds": [
+      68914
+    ]
   },
   "330": {
     "address": "195297, Санкт-Петербург, пр. Просвещения, 80к1",
@@ -2783,6 +3737,50 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 1
   },
+  "335": {
+    "address": "195274, г Санкт-Петербург, ул Демьяна Бедного, д. 18 к. 1 литера А",
+    "lat": 60.04148425,
+    "lon": 30.38376683,
+    "source": "https://www.openstreetmap.org/way/22818306",
+    "osmVersion": 12,
+    "snapshot": "osm-api-20261222",
+    "verification": "Адресный справочник (№64857) подтверждает литеру А корпуса 1. Схема Ozon и карточка Ozon Fresh связывают склад с отдельно стоящим корпусом 1 к западу от парка. У корпуса 3 своя поликлиника.",
+    "evidence": [
+      "https://github.com/ludanekrasova/SPb-Address-Correction/blob/3d34da8bcc87a84d680a384473f6e9540cff1380/data/building_20230808.csv",
+      "https://2gis.ru/spb/firm/70000001115653266",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_demyana_bednogo.jpg"
+    ],
+    "osmAddress": "улица Демьяна Бедного, 18 к1",
+    "directoryIds": [
+      64857
+    ]
+  },
+  "336": {
+    "address": "188660, Ленинградская область, м.р-н Всеволожский, г.п. Бугровское, г. Бугры, ул Нижняя, стр. 5",
+    "lat": 60.06612935,
+    "lon": 30.39462118,
+    "source": "https://www.openstreetmap.org/way/1194961051",
+    "osmVersion": 3,
+    "osmAddress": "Нижняя улица, 5",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "В Буграх здание 5 на схеме расположено восточнее сквозного проезда от Нижней улицы к Петровскому бульвару и западнее «Магнита» в 5 к1. Совпадают форма здания и номер. У жилых корпусов отдельные контуры.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_bugry_nizhnyaya.jpg"
+    ]
+  },
+  "337": {
+    "address": "188660, Ленинградская область, м.р-н Всеволожский, г.п. Бугровское, г. Бугры, ул Тихая, стр. 9 к. 4",
+    "lat": 60.0767304,
+    "lon": 30.41633605,
+    "source": "https://www.openstreetmap.org/way/1364949847",
+    "osmVersion": 1,
+    "osmAddress": "Тихая улица, 9 к4",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "На схеме ЖК «Новые Горизонты» отмечен узкий корпус между 9 к3 и 9 к5 западнее школы. У контура паркинга на этом месте полный номер 9 к4.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_novye_gorizonty.jpg"
+    ]
+  },
   "338": {
     "address": "197374, г.Санкт-Петербург, Мебельная ул, 5, литер Б",
     "lat": 59.991794,
@@ -2791,6 +3789,44 @@
     "osmAddress": "Санкт-Петербург, Мебельная улица, 5 литБ",
     "snapshot": "petersburg-20260925",
     "osmVersion": 5
+  },
+  "339": {
+    "address": "197349, Россия, Санкт-Петербург г, муниципальный округ Озеро Долгое вн.тер.г., Комендантский пр-кт, д. 9 к. 2 литера А",
+    "lat": 60.00490985,
+    "lon": 30.26288803,
+    "source": "https://www.openstreetmap.org/way/31134575",
+    "osmVersion": 37,
+    "snapshot": "osm-api-20261222",
+    "verification": "Адресный справочник (№113695) и схема Ozon подтверждают дом 9, корпус 2, литеру А. В старой версии этого же объекта OpenStreetMap указана литера А отдельно. Контур соответствует ТК «Променад».",
+    "evidence": [
+      "https://github.com/ludanekrasova/SPb-Address-Correction/blob/3d34da8bcc87a84d680a384473f6e9540cff1380/data/building_20230808.csv",
+      "https://www.openstreetmap.org/way/31134575/history",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_komendantskiy.jpg"
+    ],
+    "osmAddress": "Комендантский проспект, 9 к2",
+    "directoryIds": [
+      113695
+    ]
+  },
+  "340": {
+    "address": "197374, Россия, Санкт-Петербург г, муниципальный округ № 65 вн.тер.г., Савушкина ул, д. 119, литера А",
+    "lat": 59.98660865,
+    "lon": 30.2262167,
+    "source": "https://www.openstreetmap.org/way/23772815",
+    "osmVersion": 17,
+    "snapshot": "osm-api-20261222",
+    "verification": "Адресный справочник отличает дом 119, литера А, от дома 119а, литера А. Схема склада отмечает прямоугольное трёхэтажное здание севернее трамвайной линии и к северо-западу от отдельно стоящего ресторана в доме 119а. Эти ориентиры совпадают с контурами в OSM.",
+    "evidence": [
+      "https://github.com/ludanekrasova/SPb-Address-Correction/blob/3d34da8bcc87a84d680a384473f6e9540cff1380/data/building_20230808.csv",
+      "https://2gis.ru/spb/geo/5348660212712564",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_savushkina.jpg"
+    ],
+    "osmAddress": "улица Савушкина, 119",
+    "directoryIds": [
+      982,
+      202770,
+      203788
+    ]
   },
   "341": {
     "address": "197375, г. Санкт-Петербург, ул. Афонская 25",
@@ -2801,6 +3837,24 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 32
   },
+  "342": {
+    "address": "194352,Россия,Санкт-Петербург г Просвещения пр-кт д.46 к. 1 литер А",
+    "lat": 60.0504567,
+    "lon": 30.34958708,
+    "source": "https://www.openstreetmap.org/relation/10773033",
+    "osmVersion": 2,
+    "snapshot": "osm-api-20261222",
+    "verification": "Из литер дома 46 к. 1 только литера А в адресном справочнике относится к многоквартирному зданию. Схема Ozon отмечает западную часть этого дома напротив сада, а контуры литер Б и В в OSM принадлежат отдельно стоящим подстанциям.",
+    "evidence": [
+      "https://github.com/ludanekrasova/SPb-Address-Correction/blob/3d34da8bcc87a84d680a384473f6e9540cff1380/data/building_20230808.csv",
+      "https://2gis.ru/spb/geo/5348660212764123",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_prosvescheniya.jpg"
+    ],
+    "osmAddress": "проспект Просвещения, 46 к1",
+    "directoryIds": [
+      6929
+    ]
+  },
   "343": {
     "address": "194356, г Санкт-Петербург, вн.тер.г. муниципальный округ Шувалово-Озерки, ш Выборгское, д. 3 к. 2 стр. 1",
     "lat": 60.0389014,
@@ -2809,6 +3863,24 @@
     "osmAddress": "Выборгское шоссе, 3 к2 с1",
     "snapshot": "petersburg-20260925",
     "osmVersion": 2
+  },
+  "345": {
+    "address": "197345, г Санкт-Петербург, вн.тер.г. муниципальный округ № 65, ул Оптиков, д. 30 стр. 1",
+    "lat": 59.9991405,
+    "lon": 30.22020867,
+    "source": "https://www.openstreetmap.org/way/408643368",
+    "osmVersion": 4,
+    "snapshot": "osm-api-20261222",
+    "verification": "В адресном справочнике дом 30 указан как строение 1. Схема Ozon отмечает отдельно стоящее коммерческое здание у юго-западного угла перекрёстка улиц Оптиков и Туристской. Его положение и прямоугольная форма совпадают с домом 30 в OSM.",
+    "evidence": [
+      "https://github.com/ludanekrasova/SPb-Address-Correction/blob/3d34da8bcc87a84d680a384473f6e9540cff1380/data/building_20230808.csv",
+      "https://2gis.ru/spb/geo/5348660235429490",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_optikov.jpg"
+    ],
+    "osmAddress": "улица Оптиков, 30",
+    "directoryIds": [
+      209705
+    ]
   },
   "346": {
     "address": "Россия, Санкт-Петербург, Долгоозёрная улица, 12 корпус 1",
@@ -2837,6 +3909,23 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 2
   },
+  "348": {
+    "address": "194363, г Санкт-Петербург, пр-д Толубеевский, д. 8 к. 2 стр. 1",
+    "lat": 60.0713986,
+    "lon": 30.34357213,
+    "source": "https://www.openstreetmap.org/relation/21141060",
+    "osmVersion": 1,
+    "osmAddress": "Толубеевский проезд, 8 к2",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "Схема указывает на корпус 2 комплекса Start. Номер и индекс соответствуют OSM. В справочнике у 8 к2 стр. 1 указан другой индекс 194362. У 8 к1 отдельный контур.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_tolubeevskiy.jpg",
+      "https://www.openstreetmap.org/way/1215207023"
+    ],
+    "directoryIds": [
+      221483
+    ]
+  },
   "349": {
     "address": "194363 Санкт-Петербург,ул.Меркурьева 3",
     "lat": 60.072817,
@@ -2864,6 +3953,66 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 5,
     "osmPostcode": "197350"
+  },
+  "352": {
+    "address": "Санкт-Петербург, внутригородское муниципальное образование Санкт-Петербурга муниципальный округ поселок Парголово, улица Архитектора Белова, дом 6, корпус 3, строение 1, помещение 6Н",
+    "lat": 60.07073055,
+    "lon": 30.32137324,
+    "source": "https://www.openstreetmap.org/way/297443611",
+    "osmVersion": 11,
+    "snapshot": "osm-api-20261222",
+    "verification": "Адресный справочник подтверждает для дома 6, корпуса 3 единственное строение 1. Схема Ozon отмечает средний из трёх длинных жилых домов к северу от улицы Архитектора Белова, напротив крупного здания в промзоне. Три дома подписаны в OSM как корпуса 1, 3 и 5.",
+    "evidence": [
+      "https://github.com/ludanekrasova/SPb-Address-Correction/blob/3d34da8bcc87a84d680a384473f6e9540cff1380/data/building_20230808.csv",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_zarechnaya.jpg"
+    ],
+    "osmAddress": "улица Архитектора Белова, 6 к3",
+    "directoryIds": [
+      221436
+    ]
+  },
+  "353": {
+    "address": "188660 Ленинградская область, Всеволожский район, д. Порошкино, ул. 23 км КАД (внутреннее кольцо), стр.2",
+    "lat": 60.09309395,
+    "lon": 30.34902115,
+    "source": "https://www.openstreetmap.org/way/135594936",
+    "osmVersion": 7,
+    "osmAddress": "23 км КАД, с2",
+    "snapshot": "osm-api-20261223-supplement",
+    "verification": "Совпадает полный номер склада у внутреннего кольца КАД между строениями 1 и 3. Офисное строение 4 расположено отдельно.",
+    "evidence": [
+      "https://raum.express/bugry",
+      "https://www.openstreetmap.org/way/135594937",
+      "https://www.openstreetmap.org/way/135594938"
+    ]
+  },
+  "354": {
+    "address": "197376, г Санкт-Петербург, вн.тер.г. муниципальный округ Юнтолово, ал. Арцеуловская, д. 5 стр. 1",
+    "lat": 60.03572495,
+    "lon": 30.19404699,
+    "source": "https://www.openstreetmap.org/way/1134235186",
+    "osmVersion": 4,
+    "snapshot": "osm-api-20261222",
+    "verification": "Схема Ozon и адресная карточка подтверждают дом 5, строение 1. В ЖК «Полис Приморский 2» ему соответствует вытянутый одноэтажный контур дома 5 с фасадом к Арцеуловской аллее. Многоэтажные соседние дома подписаны в OSM под номером 7.",
+    "evidence": [
+      "https://2gis.ru/spb/geo/70030076346382622",
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_artseulovskaya.jpg"
+    ],
+    "osmAddress": "Арцеуловская аллея, 5"
+  },
+  "355": {
+    "address": "350053, Краснодарский край, г.о. город Краснодар, г Краснодар, ул Гамбургская, д. 16",
+    "lat": 45.1136675,
+    "lon": 38.9251084,
+    "source": "https://www.openstreetmap.org/way/965622842",
+    "osmVersion": 3,
+    "osmAddress": "Гамбургская улица, 16",
+    "verification": "Полный адрес совпадает с контуром единого торгового здания. Схема склада отмечает это здание на Гамбургской улице в микрорайоне Немецкая деревня рядом с «Вкусно — и точка».",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_gamburgskaya.jpg",
+      "https://2gis.ru/krasnodar/search/%D0%93%D0%B0%D0%BC%D0%B1%D1%83%D1%80%D0%B3%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2016"
+    ],
+    "snapshot": "osm-api-20261222"
   },
   "356": {
     "address": "350087, Краснодарский край, г.о. город Краснодар, п Российский, ул Очаковская, д. 24",
@@ -2901,6 +4050,35 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "359": {
+    "address": "350087,Краснодарский край, город Краснодар, улица им. Григория Пономаренко, дом 41",
+    "lat": 45.1014881,
+    "lon": 39.002963,
+    "source": "https://www.openstreetmap.org/relation/13250557",
+    "osmVersion": 3,
+    "osmAddress": "улица Григория Пономаренко, 41",
+    "verification": "ТЦ «Аллея» имеет полный адрес и индекс 350087. Узел Ozon расположен внутри наружного контура этого же здания.",
+    "evidence": [
+      "https://2gis.ru/krasnodar/search/%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%20%D0%9F%D0%BE%D0%BD%D0%BE%D0%BC%D0%B0%D1%80%D0%B5%D0%BD%D0%BA%D0%BE%2041",
+      "https://2gis.ru/krasnodar/search/%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%20%D0%9F%D0%BE%D0%BD%D0%BE%D0%BC%D0%B0%D1%80%D0%B5%D0%BD%D0%BA%D0%BE%2041%20Ozon",
+      "https://www.openstreetmap.org/node/11155895334"
+    ],
+    "snapshot": "osm-api-20261222"
+  },
+  "360": {
+    "address": "350005, Краснодарский край, г.о. город Краснодар, г Краснодар, ул Кореновская, д. 10",
+    "lat": 45.0976815,
+    "lon": 38.9736629,
+    "source": "https://www.openstreetmap.org/way/1550239945",
+    "osmVersion": 1,
+    "osmAddress": "Кореновская улица, 10",
+    "verification": "Схема склада отмечает длинное административное здание с южной стороны Кореновской улицы. Полный адрес совпадает с контуром OSM и карточкой здания.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_korenovskaya.jpg",
+      "https://2gis.ru/krasnodar/search/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2010"
+    ],
+    "snapshot": "osm-api-20261222"
+  },
   "361": {
     "address": "Краснодарский край, г.о. город Краснодар, г Краснодар, ул Западный Обход, д. 41/1",
     "lat": 45.0930902,
@@ -2918,6 +4096,19 @@
     "queryStage": "simplified",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "362": {
+    "source": "https://www.openstreetmap.org/way/691275219",
+    "verification": "Исходная запись «28 стр. А» подтверждена схемой Ozon. На ней отмечено отдельное торговое здание между «Табрисом» и жилым домом 28. В OSM оно подписано 28А. У жилого дома другой контур.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_metalnikova.jpg"
+    ],
+    "address": "350087, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Петра Метальникова, д. 28 стр. А",
+    "lat": 45.09547215,
+    "lon": 39.00485543,
+    "osmVersion": 15,
+    "osmAddress": "улица Петра Метальникова, 28А",
+    "snapshot": "geofabrik-south-261221"
   },
   "364": {
     "address": "350022, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Кирилла Россинского, д. 62",
@@ -2991,6 +4182,46 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "368": {
+    "address": "350072, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Карякина, д. 10/1",
+    "lat": 45.0648598,
+    "lon": 39.0075825,
+    "source": "https://www.openstreetmap.org/way/441572045",
+    "osmVersion": 5,
+    "osmAddress": "улица Карякина, 10/1",
+    "verification": "Полный номер 10/1 и индекс 350072 подтверждены адресом отдельного торгового здания OSM. Схема склада отмечает это строение у перекрёстка с улицей Байбакова. Дом 10 нанесён отдельно.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_baybakova.jpg"
+    ],
+    "snapshot": "osm-api-20261222"
+  },
+  "369": {
+    "source": "https://www.openstreetmap.org/way/1226160397",
+    "verification": "Точный номер 10Б к21, западный корпус у Природной. К востоку отдельно нанесены к22 и к23. На схеме видна школа №113.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_prirodnaya.jpg"
+    ],
+    "address": "350055, Краснодарский край, г.о. город Краснодар, п Знаменский, ул Природная, д. 10Б к. 21",
+    "lat": 45.06373745,
+    "lon": 39.14208769,
+    "osmVersion": 3,
+    "osmAddress": "Природная улица, 10Б к21",
+    "snapshot": "geofabrik-south-261221"
+  },
+  "370": {
+    "address": "350020, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Гаврилова П.М., д. 88",
+    "lat": 45.0527145,
+    "lon": 38.9771346,
+    "source": "https://www.openstreetmap.org/relation/17008523",
+    "osmVersion": 3,
+    "osmAddress": "улица Гаврилова, 88",
+    "verification": "Карточка Ozon fresh и схема склада помещают склад в жилой дом по ул. им. Гаврилова П. М., 88. OSM называет ту же улицу сокращённо и показывает один контур дома № 88.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_gavrilova.jpg",
+      "https://2gis.ru/krasnodar/search/%D0%93%D0%B0%D0%B2%D1%80%D0%B8%D0%BB%D0%BE%D0%B2%D0%B0%2088%20Ozon"
+    ],
+    "snapshot": "osm-api-20261222"
+  },
   "371": {
     "address": "350901, Краснодарский край, г.о. город Краснодар, г Краснодар, ул Первомайская, д. 69",
     "lat": 45.0475704,
@@ -3008,6 +4239,19 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "372": {
+    "source": "https://www.openstreetmap.org/way/234397407",
+    "verification": "Отдельное здание 8А на повороте у реки. Форма контура соответствует схеме, оба соседних контура 8 исключены.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_bulvar_evskina.jpg"
+    ],
+    "address": "350089, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. 70-летия Октября, д. 8А",
+    "lat": 45.0295469,
+    "lon": 38.90256793,
+    "osmVersion": 6,
+    "osmAddress": "улица 70 лет Октября, 8А",
+    "snapshot": "geofabrik-south-261221"
   },
   "373": {
     "address": "350080, Краснодарский край, г.о. город Краснодар, г Краснодар, ул Уральская, д. 152/2",
@@ -3027,6 +4271,19 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "374": {
+    "address": "350075, Краснодарский край, г. Краснодар, ул. им. Селезнева, д. 2/5",
+    "lat": 45.0278361,
+    "lon": 39.0173488,
+    "source": "https://www.openstreetmap.org/way/102843027",
+    "osmVersion": 6,
+    "osmAddress": "улица Селезнёва, 2/5",
+    "verification": "У контура OSM указан полный номер 2/5. Схема Ozon подтверждает расположение строения южнее улицы Селезнёва рядом с «Автолигой». Контуры домов 2 и 2/2 нанесены отдельно.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_selezneva.jpg"
+    ],
+    "snapshot": "osm-api-20261222"
+  },
   "375": {
     "address": "350033 Краснодар, Железнодорожная 31",
     "lat": 45.0238655,
@@ -3044,6 +4301,20 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "376": {
+    "address": "​350063, Краснодарский край, г.о. город Краснодар, г Краснодар, ул Комсомольская, д. 40",
+    "lat": 45.0195397,
+    "lon": 38.9658278,
+    "source": "https://www.openstreetmap.org/way/1509139038",
+    "osmVersion": 1,
+    "osmAddress": "Комсомольская улица, 40",
+    "verification": "Схема склада отмечает административное здание на Комсомольской улице в центре Краснодара. Номер 40 в Пашковском имеет другой индекс и находится на другой одноимённой улице.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_rashpilevskaya.jpg",
+      "https://2gis.ru/krasnodar/search/%D0%9A%D0%BE%D0%BC%D1%81%D0%BE%D0%BC%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%2040"
+    ],
+    "snapshot": "osm-api-20261222"
   },
   "377": {
     "address": "350075, Россия, г.Краснодар, улица Стасова 178/2",
@@ -3099,6 +4370,19 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "380": {
+    "source": "https://www.openstreetmap.org/way/473631091",
+    "verification": "Контур 24/4 совпадает с северным вытянутым зданием у улицы на схеме. 24/4/2 и 24 находятся западнее.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_bolotnikova.jpg"
+    ],
+    "address": "350001, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Болотникова, д. 24/4",
+    "lat": 45.00876405,
+    "lon": 39.02236228,
+    "osmVersion": 2,
+    "osmAddress": "улица Болотникова, 24/4",
+    "snapshot": "geofabrik-south-261221"
+  },
   "381": {
     "address": "385140, Республика Адыгея (Адыгея), м.р-н Тахтамукайский, г.п. Яблоновское, пгт Яблоновский, ул Первомайская, д. 40",
     "lat": 44.9964786,
@@ -3152,6 +4436,17 @@
     "queryStage": "simplified",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "384": {
+    "source": "https://www.openstreetmap.org/way/1011410302",
+    "verification": "OSM содержит квартал Успенка и точный номер 2/15, рядом 2/13 и проезд ЖСТ Чаевод, way/54611385.",
+    "evidence": [],
+    "address": "354207 Краснодарский край, городской округ город-курорт Сочи, город Сочи, территория Чаевод квартал Успенка ЖСТ, дом 2/15",
+    "lat": 43.66137165,
+    "lon": 39.65831749,
+    "osmVersion": 2,
+    "osmAddress": "квартал \"Успенка\", 2/15",
+    "snapshot": "geofabrik-south-261221"
   },
   "385": {
     "address": "354053 Краснодарский край, город Сочи, улица Волжская, дом 34/4",
@@ -3243,6 +4538,19 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "390": {
+    "address": "354002, Краснодарский край, г. Сочи, Транспортная (Центральный р-н) ул, 74В",
+    "lat": 43.5882972,
+    "lon": 39.7595148,
+    "source": "https://www.openstreetmap.org/way/53168330",
+    "osmVersion": 5,
+    "osmAddress": "Транспортная улица, 74В",
+    "verification": "На Транспортной улице Сочи полный номер 74В соответствует единственному точному контуру, ЖК «Облака». Карточка здания подтверждает номер 74В. Соседние 74Б и 74/5 имеют отдельные контуры.",
+    "evidence": [
+      "https://2gis.ru/sochi/search/%D0%A2%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%BD%D0%B0%D1%8F%2074%D0%92"
+    ],
+    "snapshot": "osm-api-20261222"
+  },
   "391": {
     "address": "354066, Краснодарский край, г.о. город-курорт Сочи, г Сочи, р-н Адлерский, ул Искры, д. 64В",
     "lat": 43.4936951,
@@ -3279,6 +4587,34 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "393": {
+    "address": "354340 Сочи, жилой район Адлер, улица Ромашек, 1",
+    "lat": 43.4327648,
+    "lon": 39.9136578,
+    "source": "https://www.openstreetmap.org/way/288106740",
+    "osmVersion": 3,
+    "osmAddress": "улица Ромашек, 1",
+    "verification": "Схема склада и карточка здания подтверждают административное здание № 1 на улице Ромашек в Адлере. Контур OSM подписан полным номером и улицей. Отдельный узел Ozon в 730 м не использован.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_sochi_romashek.jpg",
+      "https://2gis.ru/sochi/search/%D0%A0%D0%BE%D0%BC%D0%B0%D1%88%D0%B5%D0%BA%201"
+    ],
+    "snapshot": "osm-api-20261222"
+  },
+  "394": {
+    "address": "354340, Краснодарский край, ф.т. Сириус, пгт. Сириус, ул Новогорная, д. 1А",
+    "lat": 43.4216861,
+    "lon": 39.9400423,
+    "source": "https://www.openstreetmap.org/way/414351600",
+    "osmVersion": 5,
+    "osmAddress": "Новогорная улица, 1А",
+    "verification": "Схема Ozon отмечает отдельное здание № 1А на Новогорной улице у выезда на Каспийскую улицу. Тот же дом содержит супермаркет по адресу Сириус, Новогорная улица, 1А. На контуре OSM сохранилась подпись города Сочи.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_sochi_novogornaya.jpg",
+      "https://2gis.ru/sochi/search/%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D1%80%D0%BD%D0%B0%D1%8F%201%D0%90"
+    ],
+    "snapshot": "osm-api-20261222"
+  },
   "395": {
     "address": "344010, Ростовская область, м.р-н Мясниковский, с.п. Краснокрымское, х Ленинакан, ул Суворова, зд. 1/9",
     "lat": 47.318509,
@@ -3314,6 +4650,19 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "397": {
+    "source": "https://www.openstreetmap.org/way/155430749",
+    "verification": "Полный номер 1Д у Темерника. На границе контура отмечен «Интерио», node/1678248140.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_rst_temernik.jpg"
+    ],
+    "address": "344096, Ростовская область, г.о. город Ростов-на-Дону, г Ростов-на-Дону, пр-кт Королева, зд. 1д",
+    "lat": 47.28826215,
+    "lon": 39.69357093,
+    "osmVersion": 2,
+    "osmAddress": "проспект Королёва, 1Д",
+    "snapshot": "geofabrik-south-261221"
   },
   "398": {
     "address": "344065 г. Ростов на Дону, пер. Днепровский, д.110",
@@ -3386,6 +4735,19 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "402": {
+    "source": "https://www.openstreetmap.org/way/461175548",
+    "verification": "Клубная 19А, отдельное здание севернее улицы на схеме. Здание 19 восточнее.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_rst_klubnaya.jpg"
+    ],
+    "address": "Ростовская область, г.о. город Ростов-на-Дону, г Ростов-на-Дону, ул Клубная, зд. 19а",
+    "lat": 47.2581874,
+    "lon": 39.77603465,
+    "osmVersion": 2,
+    "osmAddress": "Клубная улица, 19А",
+    "snapshot": "geofabrik-south-261221"
   },
   "403": {
     "address": "344009, Ростовская область, город Ростов-на-Дону, проспект Шолохова, дом 282А",
@@ -3476,6 +4838,59 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "409": {
+    "source": "https://www.openstreetmap.org/way/173797419",
+    "verification": "Западное одноэтажное здание 290 с южной стороны проспекта, на схеме различимы 290 и 292.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_rst_kamenogorskaya.jpg"
+    ],
+    "address": "344111, Ростовская область, г.о. город Ростов-на-Дону, г Ростов-на-Дону, пр-кт 40-летия Победы, зд. 290",
+    "lat": 47.2375893,
+    "lon": 39.82377118,
+    "osmVersion": 2,
+    "osmAddress": "проспект 40-летия Победы, 290",
+    "snapshot": "geofabrik-south-261221"
+  },
+  "410": {
+    "address": "344011, Ростовская область, г.о. город Ростов-на-Дону, г Ростов-на-Дону, пр-кт Сиверса, зд. 23",
+    "lat": 47.2231104,
+    "lon": 39.6877606,
+    "source": "https://www.openstreetmap.org/way/824682875",
+    "osmVersion": 2,
+    "osmAddress": "проспект Сиверса, 23",
+    "verification": "Карточка ТЦ «Сиверс» подтверждает точный адрес. Схема Ozon отмечает западное здание ТЦ у поворота проспекта. Контур #23 совпадает с этим зданием, от соседнего дома 21 отделён проездом.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_rst_siversa.jpg",
+      "https://2gis.ru/rostov/search/%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%A1%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B0%2023"
+    ],
+    "snapshot": "osm-api-20261222"
+  },
+  "411": {
+    "source": "https://www.openstreetmap.org/way/1463535920",
+    "verification": "Точный адрес 2/2, торговое здание у изгиба улицы рядом со спортивной площадкой на схеме.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_rst_koltsevaya.jpg"
+    ],
+    "address": "Ростовская область, г.о. город Ростов-на-Дону, г Ростов-на-Дону, ул 3-я Кольцевая, зд. 2/2",
+    "lat": 47.21534125,
+    "lon": 39.67308004,
+    "osmVersion": 2,
+    "osmAddress": "3-я Кольцевая улица, 2/2",
+    "snapshot": "geofabrik-south-261221"
+  },
+  "412": {
+    "address": "344019, Ростовская область, г.о. город Ростов-на-Дону, г. Ростов-на-Дону, ул. 1-я линия, влд. 74/95",
+    "lat": 47.2206333,
+    "lon": 39.7522937,
+    "source": "https://www.openstreetmap.org/way/308320917",
+    "osmVersion": 3,
+    "osmAddress": "1-я линия, 74/95",
+    "verification": "Полный двойной номер 74/95 указан на длинном контуре здания возле железной дороги и порта. Схема Ozon помещает склад в это здание рядом с «Ростов-Файтер». Соседние дома № 74 нанесены отдельно.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_rst_listopadova.jpg"
+    ],
+    "snapshot": "osm-api-20261222"
   },
   "413": {
     "address": "454030, Челябинская область, г.о. Челябинский, г. Челябинск, ул. Бейвеля, д. 49",
@@ -3589,6 +5004,21 @@
     "osmAddress": "Челябинск, бажова, 38а",
     "snapshot": "laroute-chelyabinsk"
   },
+  "427": {
+    "address": "606033 Нижегородская область, город Дзержинск, пр-кт Циолковского, д. 79",
+    "lat": 56.22594995,
+    "lon": 43.3968734,
+    "source": "https://www.openstreetmap.org/way/44062291",
+    "license": "ODbL-1.0",
+    "verification": "Схема Ozon Fresh для Дзержинска указывает проспект Циолковского, 79. Контур с этим номером содержит отделение Ozon и соседние магазины из OpenStreetMap.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_nino_dzerzhinsk_sverdlova.jpg",
+      "https://www.openstreetmap.org/node/11622554001"
+    ],
+    "osmVersion": 7,
+    "osmAddress": "проспект Циолковского, 79",
+    "snapshot": "osm-api-20261222"
+  },
   "428": {
     "address": "606015, Нижегородская область, г.о. город Дзержинск, г. Дзержинск, пр-кт Ленина, д. 12",
     "lat": 56.2451054,
@@ -3697,6 +5127,20 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "435": {
+    "address": "603107, Нижегородская область, г.о. город Нижний Новгород, г Нижний Новгород, пл Маршала Жукова, д. 7",
+    "lat": 56.2368682,
+    "lon": 43.96294184,
+    "source": "https://www.openstreetmap.org/way/109831984",
+    "license": "ODbL-1.0",
+    "verification": "Номер 7 и площадь Маршала Жукова совпадают с адресом контура ТЦ «Жанто». Адрес и индекс подтверждает карточка здания. Ошибочная схема из старого каталога не использовалась.",
+    "evidence": [
+      "https://2gis.ru/n_novgorod/geo/2674540563210329"
+    ],
+    "osmVersion": 11,
+    "osmAddress": "площадь Маршала Жукова, 7",
+    "snapshot": "osm-api-20261222"
+  },
   "436": {
     "address": "Нижегородская область, г.о. город Нижний Новгород, г Нижний Новгород, ул Нижегородская, д. 5",
     "lat": 56.3221784,
@@ -3732,6 +5176,21 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "438": {
+    "address": "603106, Нижегородская область, г.о. город Нижний Новгород, г Нижний Новгород, пл Советская, д. 7",
+    "lat": 56.29620265,
+    "lon": 44.04602667,
+    "source": "https://www.openstreetmap.org/way/375901139",
+    "license": "ODbL-1.0",
+    "verification": "На схеме Ozon Fresh изображено отдельное здание «Жар-птица» по адресу Советская площадь, 7. Название, номер и контур совпадают с OpenStreetMap.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_nino_sovetskaya.jpg",
+      "https://2gis.ru/n_novgorod/firm/70000001024653247"
+    ],
+    "osmVersion": 5,
+    "osmAddress": "Советская площадь, 7",
+    "snapshot": "osm-api-20261222"
   },
   "439": {
     "address": "603136, Нижегородская обл., г. Нижний Новгород, Нижне-Печерская ул., д. 18",
@@ -3835,6 +5294,19 @@
     "osmAddress": "Екатеринбург, карла либкнехта, 23",
     "snapshot": "laroute-ekaterinburg"
   },
+  "448": {
+    "address": "Екатеринбург, улица Старых Большевиков дом 82/1",
+    "lat": 56.90125965,
+    "lon": 60.6198815,
+    "source": "https://www.openstreetmap.org/relation/21022396",
+    "osmVersion": 1,
+    "osmAddress": "улица Старых Большевиков, 82/1",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "Дробный номер торгового здания совпадает с вакансией склада Ozon Fresh. Использован общий адресованный мультиполигон, исключён соседний жилой дом на Фрезеровщиков, 5.",
+    "evidence": [
+      "https://dreamjob.ru/employers/26029/vakansii/135689198"
+    ]
+  },
   "449": {
     "address": "620041, Свердловская область, г.о. город Екатеринбург, г. Екатеринбург, ул. Уральская, д. 61",
     "lat": 56.85691,
@@ -3901,6 +5373,21 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "456": {
+    "address": "614101, Пермский край, г.о. Пермский, г. Пермь, ул. Ласьвинская, д. 22",
+    "lat": 58.00226745,
+    "lon": 55.94469786,
+    "source": "https://www.openstreetmap.org/way/93097547",
+    "license": "ODbL-1.0",
+    "verification": "Схема Ozon Fresh показывает длинное здание Ласьвинская, 22 вдоль улицы. Оно совпадает с контуром OpenStreetMap и отделено от соседнего детского сада 22А.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_pem_lasvinskaya.jpg",
+      "https://www.openstreetmap.org/way/93097534"
+    ],
+    "osmVersion": 5,
+    "osmAddress": "Ласьвинская улица, 22",
+    "snapshot": "osm-api-20261222"
+  },
   "457": {
     "address": "614023, Пермский край, г.о. Пермский, г. Пермь, ул. Судозаводская, д. 8д",
     "lat": 58.0319002,
@@ -3955,6 +5442,22 @@
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
   },
+  "460": {
+    "address": "614068, Пермский край, г.о. Пермский, г. Пермь, ул. Борчанинова, д. 13",
+    "lat": 58.00478255,
+    "lon": 56.22056486,
+    "source": "https://www.openstreetmap.org/way/54842621",
+    "license": "ODbL-1.0",
+    "verification": "Схема Ozon Fresh показывает западную часть основного корпуса гипермаркета на Борчанинова, 13. Склад находится южнее примыкающего узкого крыла у Екатерининской улицы. OpenStreetMap разделяет контуры корпуса и крыла, а торговые организации находятся в основном корпусе.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_pem_borchaninova.jpg",
+      "https://www.openstreetmap.org/way/392994751",
+      "https://2gis.ru/perm/firm/70000001066006180"
+    ],
+    "osmVersion": 8,
+    "osmAddress": "улица Борчанинова, 13",
+    "snapshot": "osm-api-20261222"
+  },
   "461": {
     "address": "614090, Пермский край, г.о. Пермский, г. Пермь, ул. Лодыгина, д. 5а стр. 2",
     "lat": 57.9665738,
@@ -3972,6 +5475,21 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "462": {
+    "address": "614107, Пермский край, г.о. Пермский, г. Пермь, ул. Лебедева, д. 34",
+    "lat": 58.0217362,
+    "lon": 56.28819228,
+    "source": "https://www.openstreetmap.org/way/25107551",
+    "license": "ODbL-1.0",
+    "verification": "Схема Ozon Fresh помещает склад в ЖК «Олимпия» на Лебедева, 34. Контур OpenStreetMap подписан полным адресом, а индекс и название комплекса подтверждает адресная карточка.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_pem_lebedeva.jpg",
+      "https://2gis.ru/perm/geo/2252435468861582"
+    ],
+    "osmVersion": 4,
+    "osmAddress": "улица Лебедева, 34",
+    "snapshot": "osm-api-20261222"
   },
   "463": {
     "address": "614051, Пермский край, г.о. Пермский, г. Пермь, ул. Юрша, д. 86",
@@ -4055,6 +5573,18 @@
     "snapshot": "tyumen-blocksnet",
     "osmVersion": 5
   },
+  "472": {
+    "address": "Россия, 443030, обл. Самарская, г. Самара, ул. Красноармейская, д. 131",
+    "lat": 53.1866623,
+    "lon": 50.12810418,
+    "source": "https://www.openstreetmap.org/way/506446428",
+    "license": "ODbL-1.0",
+    "verification": "Название склада «Гудок WMS» и адрес Красноармейская, 131 совпадают с названием и адресом единого контура ТРК «Гудок» в OpenStreetMap.",
+    "evidence": [],
+    "osmVersion": 9,
+    "osmAddress": "Красноармейская улица, 131",
+    "snapshot": "osm-api-20261222"
+  },
   "473": {
     "address": "Россия, 630015, обл. Новосибирская, г. Новосибирск, ул. Королева, д. 40",
     "lat": 55.0613538,
@@ -4072,5 +5602,34 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "474": {
+    "address": "400137, Волгоградская область, г. Волгоград, им. Землячки ул, 94",
+    "lat": 48.74977675,
+    "lon": 44.52534525,
+    "source": "https://www.openstreetmap.org/way/153616318",
+    "license": "ODbL-1.0",
+    "verification": "Справочник Ozon Job и публичная карточка Ozon Fresh указывают Волгоград, улица Землячки, 94. Полный адрес здания совпадает с актуальным контуром OpenStreetMap. В OpenStreetMap отличается почтовый индекс, индекс 400137 приведён в каталоге и адресной карточке.",
+    "evidence": [
+      "https://2gis.ru/volgograd/firm/70000001060975089",
+      "https://2gis.ru/volgograd/geo/4644972770937209"
+    ],
+    "osmVersion": 8,
+    "osmAddress": "улица Землячки, 94",
+    "snapshot": "osm-api-20261222"
+  },
+  "475": {
+    "address": "170001, Россия, Тверская обл., г.Тверь, проспект Калинина, 13А",
+    "lat": 56.853308,
+    "lon": 35.8704611,
+    "source": "https://www.openstreetmap.org/way/73027277",
+    "license": "ODbL-1.0",
+    "verification": "В OpenStreetMap контур ТРЦ «Рубин-2» имеет адрес Тверь, проспект Калинина, 13А и индекс 170001. Тот же адрес и индекс подтверждает карточка торгового центра «Рубин Мебель».",
+    "evidence": [
+      "https://2gis.ru/tver/firm/70000001038540109"
+    ],
+    "osmVersion": 22,
+    "osmAddress": "проспект Калинина, 13А",
+    "snapshot": "osm-api-20261222"
   }
 }
