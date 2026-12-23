@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 from build import SITE, read_catalog
+from spb_addresses import SNAPSHOT, find_addresses
 from check_geoapify import normalize, reference, street_key
 
 OSM = "https://api.openstreetmap.org/api/0.6"
@@ -23,7 +24,8 @@ EXTRA_RELATIONS = {21022396, 13250557, 17008523, 3288248, 13291508}
 EXTRA_NODES = {11155895334, 12199052559, 7480016689, 11071758616, 5329318626}
 FOLLOWUP_WAYS = {125079756, 504287324, 767318634, 895336445, 1293516926, 389700366,
                  131769194, 182490596, 115932943, 331986462}
-FOLLOWUP_RELATIONS = {5426297}
+FOLLOWUP_RELATIONS = {5426297, 19478945, 6344344, 19714848, 2013934, 21141060, 21022396}
+FOLLOWUP_WAYS.update({29984789, 31005780, 1194961051, 1364949847, 79549716})
 
 
 def fetch(url, params=None, timeout=30):
@@ -36,7 +38,9 @@ def fetch(url, params=None, timeout=30):
 
 def source_rows(audit_file):
     old = json.loads((SITE / "coordinates.json").read_text(encoding="utf-8"))
-    audit = {row["id"]: row for row in json.loads(audit_file.read_text(encoding="utf-8"))["rows"]}
+    audit = {}
+    if audit_file is not None:
+        audit = {row["id"]: row for row in json.loads(audit_file.read_text(encoding="utf-8"))["rows"]}
     for index, (region, name, address) in enumerate(read_catalog(), 1):
         if str(index) not in old:
             yield {
@@ -143,12 +147,27 @@ def osm_evidence(rows, *, followup=False):
     return {"rows": associations, "features": features}
 
 
-def registry_evidence(rows):
+def registry_evidence(rows, snapshot=None):
+    city = [row for row in rows if row["region"].startswith("Ленинградская")
+            and "Санкт-Петербург" in row["address"]]
+    result = live_registry(city) if snapshot is None else {"url": SPB, "offline": True}
+    incomplete = [row for row in city if not isinstance(result.get("rows", {}).get(row["id"]), list)
+                  or not result["rows"][row["id"]]]
+    if incomplete:
+        print(f"ЕАС: {result.get('error', 'неполные данные')}. Сверка {len(incomplete)} строк со снимком 2023-08-08.")
+        raw = snapshot.read_bytes() if snapshot else fetch(SNAPSHOT, timeout=60)
+        result["directory"] = {"url": SNAPSHOT, "rows": find_addresses(incomplete, raw)}
+    return result
+
+
+def live_registry(rows):
     try:
         metadata = json.loads(fetch(SPB, {"f": "json"}))
     except (OSError, ValueError) as error:
         return {"error": type(error).__name__, "url": SPB}
     fields = [field["name"] for field in metadata.get("fields", [])]
+    if not {"PADDRESS", "HOUSE"} <= set(fields):
+        return {"error": "unexpected_schema", "url": SPB}
     print(f"Петербургский реестр: {metadata.get('name')}, поля {fields}", flush=True)
 
     def query(row):
@@ -163,7 +182,7 @@ def registry_evidence(rows):
         conditions = [f"UPPER(PADDRESS) LIKE '%{word.upper().replace(chr(39), chr(39) * 2)}%'" for word in words]
         conditions.append(f"HOUSE LIKE '{number[0]}%'")
         params = {"f": "json", "where": " AND ".join(conditions),
-                  "outFields": "PADDRESS,HOUSE,LITER,КОРПУС,ID_BUILDING_EAS", "outSR": 4326,
+                  "outFields": ",".join(f for f in fields if f in {"PADDRESS", "HOUSE", "LITER", "КОРПУС", "ID_BUILDING_EAS"}), "outSR": 4326,
                   "returnGeometry": "true", "resultRecordCount": 60}
         try:
             result = json.loads(fetch(SPB + "/query", params, timeout=18))
@@ -222,11 +241,14 @@ def main():
     sources = {"osm": osm_evidence, "registry": registry_evidence, "south-nearby": nearby_south,
                "followup": lambda rows: osm_evidence([], followup=True)}
     parser.add_argument("source", choices=sources)
-    parser.add_argument("audit", type=Path)
+    parser.add_argument("audit", type=Path, nargs="?")
+    parser.add_argument("--directory", type=Path, help="Local copy of building_20230808.csv for offline review")
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
+    if args.source in {"osm", "south-nearby"} and not args.audit:
+        parser.error("Provide the original audit JSON for this source")
     rows = list(source_rows(args.audit))
-    evidence = sources[args.source](rows)
+    evidence = registry_evidence(rows, args.directory) if args.source == "registry" else sources[args.source](rows)
     payload = json.dumps(evidence, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     args.output.write_bytes(payload)
     encoded = base64.b64encode(gzip.compress(payload)).decode("ascii")
