@@ -4110,6 +4110,22 @@
     "osmAddress": "улица Петра Метальникова, 28А",
     "snapshot": "geofabrik-south-261221"
   },
+  "363": {
+    "address": "350087, Краснодарский край, г.о. город Краснодар, г Краснодар, ул Российская, з/у 267Д",
+    "lat": 45.0913176,
+    "lon": 39.01282986,
+    "source": "https://www.openstreetmap.org/way/1249933589",
+    "osmVersion": 1,
+    "osmAddress": "Российская улица, 267 сД",
+    "snapshot": "osm-api-20261223-supplement",
+    "verification": "Каталог приводит номер участка 267Д. В перечне филиалов Ozon Fresh указан адрес 267 стр. Д. Схема заезда показывает южную секцию паркинга у Российской. Соседняя северная секция подписана сГ, а отдельно стоящее здание 267Д западнее не совпадает со схемой. Индекс OSM отличается.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_musorgskogo.jpg",
+      "https://www.otzywy.com/Краснодар/филиалы/70000001111210856/",
+      "https://www.openstreetmap.org/way/1249933590",
+      "https://www.openstreetmap.org/way/1208104210"
+    ]
+  },
   "364": {
     "address": "350022, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Кирилла Россинского, д. 62",
     "lat": 45.0879183,
@@ -4820,6 +4836,23 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "407": {
+    "address": "344002, Ростовская область, г.о. город Ростов-на-Дону, г Ростов-на-Дону, пр-кт Соколова, зд. 80/206",
+    "lat": 47.23297265,
+    "lon": 39.71766129,
+    "source": "https://www.openstreetmap.org/way/218964014",
+    "osmVersion": 4,
+    "osmAddress": "проспект Соколова, 80",
+    "snapshot": "osm-api-20261223-supplement",
+    "verification": "На схеме Ozon номер 80/206, склад и подъезд со двора показаны на западном крыле вдоль проспекта. В OSM оно подписано 80, дробный номер есть у примыкающего северного крыла. Независимая проверка по нотариальной конторе в западном крыле даёт полный адрес 80/206, офис 108. Вакансия Ozon подтверждает дробный номер. Индекс на схеме отличается от CSV.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_rst_sokolova.jpg",
+      "https://www.openstreetmap.org/way/218964015",
+      "https://www.openstreetmap.org/node/6755971085",
+      "https://xn----7sbybvecfnlhpr8g.xn--p1ai/ростовская-область/попов-игорь-юрьевич",
+      "https://dreamjob.ru/employers/26029/vakansii/133826485"
+    ]
   },
   "408": {
     "address": "344037 г. Ростов на Дону, площадь Толстого, 6А ТЦ Площадь",
@@ -5535,6 +5568,22 @@
     "osmAddress": "Тюмень, улица Володарского, 14",
     "snapshot": "tyumen-blocksnet",
     "osmVersion": 11
+  },
+  "467": {
+    "address": "625026, Тюменская область, г.о. город Тюмень, г. Тюмень, ул. Холодильная, д. 83 стр. 1",
+    "lat": 57.13812985,
+    "lon": 65.55634426,
+    "source": "https://www.openstreetmap.org/way/75560298",
+    "osmVersion": 3,
+    "osmAddress": "Холодильная улица, пристройка между 83 и 83/1",
+    "snapshot": "osm-api-20261222-blocks",
+    "verification": "В описании помещения 72:23:0218004:4377 по адресу 83/1 указаны многоквартирный дом, цоколь Ozon Fresh и первый этаж. Двухуровневая торговая пристройка в OSM имеет общие стены с девятиэтажным домом 83 и входной частью 83/1 площадью около 40 м². Метка в пристройке, собственный номер на её контуре отсутствует.",
+    "evidence": [
+      "https://gab-service.ru/ads/view/738/",
+      "https://dreamjob.ru/employers/26029/vakansii/137786141",
+      "https://www.openstreetmap.org/way/75512434",
+      "https://www.openstreetmap.org/way/1584998990"
+    ]
   },
   "468": {
     "address": "625022, Тюменская область, г.о. город Тюмень, г. Тюмень, ул. Ю.-Р.Г.Эрвье, д. 32 стр. 1",
