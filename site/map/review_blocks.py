@@ -36,6 +36,19 @@ BLOCKS = {
 }
 
 
+# Adjacent blocks and addresses with competing letters or building numbers.
+SUPPLEMENT = {
+    254: (37.855, 55.977, 37.868, 55.984),
+    287: (30.301, 59.854, 30.306, 59.857),
+    344: (30.247, 60.011, 30.255, 60.015),
+    353: (30.345, 60.078, 30.390, 60.095),
+    358: (38.910, 45.098, 38.916, 45.102),
+    363: (39.009, 45.090, 39.016, 45.094),
+    407: (39.715, 47.231, 39.721, 47.235),
+    431: (43.906, 56.275, 43.919, 56.283),
+}
+
+
 def objects(root):
     nodes = {node.get("id"): vertex(node) for node in root.findall("node")}
     for element in root:
@@ -67,13 +80,21 @@ if __name__ == "__main__":
     import base64
     import gzip
 
-    for row_id, bounds in BLOCKS.items():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--supplement", action="store_true")
+    args = parser.parse_args()
+    missing = []
+    for row_id, bounds in (SUPPLEMENT if args.supplement else BLOCKS).items():
         root = load_osm("/map", {"bbox": ",".join(map(str, bounds))})
         results = list(objects(root))
         if not results:
-            print(f"::warning::Нет объектов OSM для строки {row_id}")
+            missing.append(row_id)
         data = json.dumps(results, ensure_ascii=False, separators=(",", ":")).encode()
         encoded = base64.b64encode(gzip.compress(data)).decode()
         for offset in range(0, len(encoded), 12000):
             print(f"BLOCK {row_id} {offset // 12000} {encoded[offset:offset+12000]}", flush=True)
         time.sleep(1.2)
+    if missing:
+        raise SystemExit(f"Нет объектов OSM для строк {missing}")

@@ -25,6 +25,7 @@ on:
           - building-followup
           - building-blocks
           - building-registry
+          - building-supplement
       audit_run_id:
         description: Номер запуска с артефактом для пилота или извлечения отчёта
         type: string
@@ -290,7 +291,7 @@ jobs:
           python3 -B site/map/read_building_extract.py "$REGION" "$RUNNER_TEMP/region.osm.pbf"
 
   building-blocks:
-    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && inputs.geocode_stage == 'building-blocks' }}
+    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && (inputs.geocode_stage == 'building-blocks' || inputs.geocode_stage == 'building-supplement') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -298,4 +299,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Сравнить контуры зданий с ориентирами на схемах Ozon
-        run: python3 -B site/map/review_blocks.py
+        run: python3 -B site/map/review_blocks.py ${{ inputs.geocode_stage == 'building-supplement' && '--supplement' || '' }}
