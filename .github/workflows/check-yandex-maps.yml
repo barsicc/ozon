@@ -26,6 +26,7 @@ on:
           - building-blocks
           - building-registry
           - building-supplement
+          - building-flotskaya
       audit_run_id:
         description: Номер запуска с артефактом для пилота или извлечения отчёта
         type: string
@@ -309,3 +310,14 @@ jobs:
           persist-credentials: false
       - name: Сравнить контуры зданий с ориентирами на схемах Ozon
         run: python3 -B site/map/review_blocks.py ${{ inputs.geocode_stage == 'building-supplement' && '--supplement' || '' }}
+
+  building-flotskaya:
+    if: ${{ github.ref == 'refs/heads/site/map' && !inputs.publish_map && inputs.geocode_stage == 'building-flotskaya' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Сверить здания по открытым данным Microsoft
+        run: python3 -B site/map/review_flotskaya.py
