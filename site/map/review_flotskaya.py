@@ -7,6 +7,7 @@ import csv
 import gzip
 import io
 import json
+from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
@@ -22,6 +23,7 @@ def main():
     if not links:
         raise ValueError(f"No data for {TILE}")
     print("Microsoft Global ML Building Footprints, https://cdla.dev/permissive-2-0/")
+    print(Path(__file__).with_name("CDLA-Permissive-2.0.txt").read_text(encoding="utf-8"))
     west, south, east, north = BOUNDS
     for link in links:
         url = urlsplit(link)

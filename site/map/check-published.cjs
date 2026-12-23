@@ -114,6 +114,18 @@ async function checkPublished() {
     assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
     console.log(`Нажатие на новую метку открыло карточку «${verified.name}».`);
 
+    stage = "проверка карточек Москвы, Подмосковья, Петербурга и юга России";
+    for (const id of [65, 175, 203, 251, 254, 294, 344, 358, 407]) {
+      const item = warehouses.find((w) => w.id === id);
+      await search.fill(item.address);
+      await page.locator(`#search-results button[data-id="${id}"]`).click();
+      await page.locator(`.warehouse-pin.is-selected[data-warehouse-id="${id}"]`).waitFor();
+      assert.equal(await page.locator("#warehouse-address").textContent(), item.address);
+      const route = new URL(await page.locator("#route").getAttribute("href"));
+      assert.equal(route.searchParams.get("rtext"), "~" + item.position.join(","));
+    }
+    console.log("Проверены карточки, метки и маршруты 9 дополнительных складов.");
+
     if (unverified) {
       stage = "поиск и карточка склада без координат";
       await search.fill(unverified.address);

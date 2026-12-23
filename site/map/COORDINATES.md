@@ -32,6 +32,12 @@
 
 [Контуры зданий](verified-buildings.geojson) © OpenStreetMap contributors, ODbL 1.0. Координаты GeoJSON идут в порядке долгота, широта. Включены мультиполигоны с вырезанными дворами. Для автономной проверки из корня репозитория с Python 3 и Shapely 2.x выполните `python3 -B site/map/check_buildings.py`. Тест сверяет SHA-256 каталога, адреса и источники, валидность контуров, попадание точек, отсутствие других меток в этих контурах и полный перечень отложенных строк. Файлы проверки в сборку сайта не копируются.
 
+### Открытый вопрос по «Флотской»
+
+Проверена [вакансия Ozon](https://nesiditsa.ru/vacancy/136873848) по проспекту Ленина, 51 к11 в Нижнем Новгороде. В [описании комплекса](https://www.gipernn.ru/prodazha-imuschestvennyh-kompleksov/prosp-lenina-d-51-k11-id2748471) есть здание 540,3 м² у котельной. [Городская схема теплоснабжения, с. 49](https://admgor.nnov.ru/uploads/editor/c2/70/22401.%D0%9E%D0%9C-%D0%9F%D0%A1%D0%A2.001.000.%20%D0%93%D0%BB%D0%B0%D0%B2%D0%B0%201.pdf#page=49) подтверждает котельную [51 к10](https://www.openstreetmap.org/way/56040886). [Сверка крыш](https://github.com/barsicc/ozon/actions/runs/51207141063) выявила рядом с ней длинный контур около 613 м². У него нет привязки к арендатору. Контур [51 к11 в OSM](https://www.openstreetmap.org/way/174568498) площадью около 65 м² содержит офис. В этом же комплексе нужно различить [новое здание с магазином](https://nizhniy-novgorod.olan.ru/for-rent-free-appointment/164488785-300-0-m-300000-rub-pr-kt-lenina) и склад. Сведения для исследования крыш взяты из [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints) по [CDLA Permissive 2.0](CDLA-Permissive-2.0.txt), в сборке они не используются.
+
+## Ранее добавленные координаты
+
 По итогам сверки 8 декабря 2026 года добавили 86 точек OpenStreetMap, полученных через Geoapify, и три точки по контурам OpenStreetMap, подтверждённым при разборе результатов. Для найденных через Geoapify точек сохраняются `geocoder`, проверенный адрес из ответа `geocodedAddress`, идентификатор `placeId`, атрибуция `datasource` и ссылка на прогон `auditRun`. Geoapify разрешает хранить результаты при соблюдении требований к атрибуции. [Документация Geoapify](https://www.geoapify.com/geocoding-api/) · [Условия использования](https://www.geoapify.com/terms-and-conditions/)
 
 ## Проверка и формат

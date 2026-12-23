@@ -50,6 +50,11 @@ on:
       - site/map/verified-buildings.geojson
       - site/map/UNRESOLVED.csv
       - site/map/build.py
+      - site/map/app.js
+      - site/map/check.cjs
+      - site/map/check-published.cjs
+      - site/map/index.html
+      - site/map/styles.css
       - ozon-job/ozon-catalog-20261201-003739/warehouses.csv
 
 permissions:

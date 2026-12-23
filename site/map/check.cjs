@@ -5,7 +5,7 @@ const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 const { chromium, devices } = require("playwright");
 
-const siteUrl = "https://barsicc.github.io/ozon/";
+const siteUrl = "https://barsicc.github.io/ozon/site/map/";
 const stateKey = "ozon-map-tab-v1";
 
 async function readView(page) {

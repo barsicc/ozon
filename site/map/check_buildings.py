@@ -18,7 +18,7 @@ def check():
     features = json.loads((SITE / "verified-buildings.geojson").read_bytes())["features"]
     reviewed = {int(i) for i, record in coordinates.items()
                 if record.get("snapshot", "").startswith(("osm-api-202612", "geofabrik-south-261221"))}
-    assert len(features) == len(reviewed) >= 105
+    assert len(features) == len(reviewed) >= 112
     assert {f["id"] for f in features} == reviewed
 
     groups = defaultdict(list)
@@ -28,8 +28,8 @@ def check():
             groups[tuple(row["position"])].append(row["id"])
         else:
             missing[row["id"]] = (row["name"], row["address"])
-    assert all(i > 262 for i in missing), missing
-    assert sorted(len(g) for g in groups.values() if len(g) > 1) == [2, 2]
+    assert set(missing) <= {431}, missing
+    assert sorted(g for g in groups.values() if len(g) > 1) == [[317, 319], [421, 422]]
     with (SITE / "UNRESOLVED.csv").open(encoding="utf-8", newline="") as stream:
         pending = list(csv.DictReader(stream))
     assert len(pending) == len(missing)
