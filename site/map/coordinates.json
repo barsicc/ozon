@@ -3244,6 +3244,25 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 3
   },
+  "294": {
+    "address": "Россия, г. Санкт-Петербург, г Санкт-Петербург, вн.тер.г. муниципальный округ Московская застава, ул Варшавская, д. 3 к. 1 литера В",
+    "lat": 59.8815,
+    "lon": 30.31063989,
+    "source": "https://www.openstreetmap.org/way/48099109",
+    "osmVersion": 35,
+    "osmAddress": "Варшавская улица, 3 к1",
+    "snapshot": "osm-api-20261223-varshavskaya",
+    "verification": "В вакансии Ozon Fresh указан 3к1В, в заголовке карточки — 3к1. В карточке бывшего салона Divanger по 3к1В указана секция IV/139. План «Мебельного континента» подтверждает общий адрес 3 к1 и четыре соединённых переходами корпуса. В OSM это единый четырёхэтажный контур с названием комплекса. Привязка к зданию, без указания секции склада.",
+    "evidence": [
+      "https://finder.work/vacancies/38734384",
+      "https://nesiditsa.ru/vacancy/138049282",
+      "https://yandex.com/maps/org/divanger/64888586338/panorama/",
+      "https://mkmebel.online/shops/scheme/"
+    ],
+    "directoryIds": [
+      68132
+    ]
+  },
   "295": {
     "address": "196006, г. Санкт-Петербург, просп. Лиговский, д. 254, лит. В",
     "lat": 59.8955991,
@@ -3864,6 +3883,25 @@
     "snapshot": "petersburg-20260925",
     "osmVersion": 2
   },
+  "344": {
+    "address": "197372, г Санкт-Петербург, вн.тер.г. муниципальный округ Озеро Долгое, пр-кт Комендантский, д. 24 к. 1 литера Б",
+    "lat": 60.01302545,
+    "lon": 30.25064613,
+    "source": "https://www.openstreetmap.org/way/128679438",
+    "osmVersion": 3,
+    "osmAddress": "Комендантский проспект, 24Д",
+    "snapshot": "osm-api-20261223-supplement",
+    "verification": "В каталоге и на схеме склада указан 24 к1 литера Б. Вакансия ночного администратора Ozon Fresh даёт фактический адрес 24Д. На схеме склад у западной стороны торгового здания между ним и жилым корпусом 3. Именно там расположен отдельный одноэтажный контур 24Д. Литера А относится к супермаркету.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_dolgoozernaya.jpg",
+      "https://dreamjob.ru/employers/26029/vakansii/136805018",
+      "https://www.perekrestok.ru/shops/shop/1065",
+      "https://www.openstreetmap.org/relation/2013934"
+    ],
+    "directoryIds": [
+      45315
+    ]
+  },
   "345": {
     "address": "197345, г Санкт-Петербург, вн.тер.г. муниципальный округ № 65, ул Оптиков, д. 30 стр. 1",
     "lat": 59.9991405,
@@ -3943,6 +3981,26 @@
     "queryStage": "simplified",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "350": {
+    "address": "194355, г Санкт-Петербург, вн.тер.г. муниципальный округ Шувалово-Озерки, ул Композиторов, д. 32 стр. 1",
+    "lat": 60.0646698,
+    "lon": 30.31942109,
+    "source": "https://www.openstreetmap.org/way/79549716",
+    "osmVersion": 8,
+    "osmAddress": "улица Композиторов, 32 литБ",
+    "snapshot": "osm-api-20261223-followup",
+    "verification": "В схеме Ozon отдельно оговорено расхождение выписки и адреса на картах (дом 32). Отмечено торговое здание параллельно Суздальскому проспекту на северной стороне треугольного участка, между разворотным кольцом и гаражами, севернее АЗС №30 и мойки. Внутри него «Светофор» с адресом Композиторов, 32 и тем же индексом. Литера Б в OSM и стр. 1 в справочнике — разные записи. Сопоставление по схеме фактической разгрузки.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_spb_kompozitorov.jpg",
+      "https://www.openstreetmap.org/node/8938912697",
+      "https://www.openstreetmap.org/way/79549715",
+      "https://www.openstreetmap.org/way/1448086304",
+      "https://blizko.pro/ru/sankt-peterburg/firm/svetofor-sklad-magazin"
+    ],
+    "directoryIds": [
+      218658
+    ]
   },
   "351": {
     "address": "197350, Санкт-Петербург, Парашютная улица д. 61к4",
@@ -4049,6 +4107,23 @@
     "queryStage": "original",
     "verifiedOn": "2026-12-08",
     "auditRun": "https://github.com/barsicc/ozon/actions/runs/48025923566"
+  },
+  "358": {
+    "address": "350053, Краснодарский край, г.о. город Краснодар, г Краснодар, ул им. Дмитрия Есаулко, з/у 59",
+    "lat": 45.09980975,
+    "lon": 38.91292921,
+    "source": "https://www.openstreetmap.org/way/1365573968",
+    "osmVersion": 3,
+    "osmAddress": "улица Дмитрия Есаулко, 59",
+    "snapshot": "osm-api-20261223-supplement",
+    "verification": "На участке два контура 59. На правой части схемы Ozon под значком видна точка на длинной восточной крыше со стороны Западного Обхода. Вдоль проезда к западу три коротких корпуса, в том числе второй №59 и дом 57. Выбран вытянутый корпус со стороны обхода.",
+    "evidence": [
+      "https://github.com/barsicc/ozon/blob/2a827a2b5cc0d5c96f7d90d5e40604c80433df98/images/schemes/fresh_grc_kdr_esaulko.jpg",
+      "https://www.openstreetmap.org/way/1365573966",
+      "https://www.openstreetmap.org/way/1365573967",
+      "https://www.openstreetmap.org/way/1365573969",
+      "https://dreamjob.ru/employers/26029/vakansii/137101231"
+    ]
   },
   "359": {
     "address": "350087,Краснодарский край, город Краснодар, улица им. Григория Пономаренко, дом 41",

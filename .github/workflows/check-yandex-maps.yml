@@ -45,6 +45,11 @@ on:
       - .github/workflows/check-yandex-maps.yml
       - tools/check_yandex_maps.cjs
       - site/map/coordinates.json
+      - site/map/check_buildings.py
+      - site/map/verified-buildings.geojson
+      - site/map/UNRESOLVED.csv
+      - site/map/build.py
+      - ozon-job/ozon-catalog-20261201-003739/warehouses.csv
 
 permissions:
   contents: read
@@ -61,6 +66,10 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
+      - name: Сверить каталог, контуры зданий и список отложенных адресов
+        run: |
+          python3 -m pip install --target "$RUNNER_TEMP/geometry" 'shapely>=2,<3'
+          PYTHONPATH="$RUNNER_TEMP/geometry" python3 -B site/map/check_buildings.py
       - name: Проверить наличие ключа
         env:
           YANDEX_MAPS_JS_API_KEY: ${{ secrets.YANDEX_MAPS_JS_API_KEY }}
