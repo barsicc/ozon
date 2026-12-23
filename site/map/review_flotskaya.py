@@ -7,6 +7,7 @@ import csv
 import gzip
 import io
 import json
+from urllib.parse import urlsplit
 from urllib.request import urlopen
 
 INDEX = "https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv"
@@ -23,8 +24,12 @@ def main():
     print("Microsoft Global ML Building Footprints, https://cdla.dev/permissive-2-0/")
     west, south, east, north = BOUNDS
     for link in links:
-        if not link.startswith("https://bfppub.blob.core.windows.net/"):
-            raise ValueError("Unexpected footprint host")
+        url = urlsplit(link)
+        if url.scheme != "https" or url.hostname not in {
+            "bfppub.blob.core.windows.net", "minedbuildings.z5.web.core.windows.net",
+            "minedbuildings.blob.core.windows.net",
+        }:
+            raise ValueError(f"Unexpected footprint host {url.hostname}")
         print(link)
         with urlopen(link, timeout=90) as response, gzip.GzipFile(fileobj=response) as stream:
             for line in stream:
