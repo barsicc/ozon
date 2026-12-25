@@ -22,6 +22,14 @@ async function checkCatalog(page, warehouses) {
       input.value = value;
       input.dispatchEvent(new Event("input", { bubbles: true }));
       check(!results.hidden && card.hidden, "Search state");
+      const total = Number(results.querySelector("button")?.getAttribute("aria-setsize") ?? 0);
+      while (results.childElementCount < total) {
+        const before = results.childElementCount;
+        results.scrollTop = results.scrollHeight;
+        results.dispatchEvent(new Event("scroll"));
+        check(results.childElementCount > before, "Unreachable rows");
+      }
+      results.scrollTop = 0;
       return [...results.querySelectorAll("button")].map((button) => +button.dataset.id);
     }
     function enter() {
@@ -68,6 +76,7 @@ async function checkCatalog(page, warehouses) {
       "Нежинская 6 стр 1", "Нежинская владение 6", "Ленинградское дом 5", "Кунцево дом 1",
       "Дальневосточный д 54", "Савушкина д 65", "Еремино д 3", "Алтуфьево д 4/1"]) {
       check(!query(value).length, "False match");
+      enter();
     }
     for (const [value, expected] of [
       ["Химки Нагорное шоссе 4", 177], ["Химки Нагорное 4", 177], ["Химки Нагорное ш. 4", 177],
@@ -94,6 +103,22 @@ async function checkInteraction(page, warehouses, touch) {
   const activate = (locator) => touch ? locator.tap() : locator.click();
   const active = () => search.getAttribute("aria-activedescendant");
   const scroll = () => list.evaluate((element) => element.scrollTop);
+  async function checkList(count) {
+    assert.equal(await page.locator("#announcement").textContent(), "Найдено складов: " + count);
+    assert.equal(await scroll(), 0);
+    // Traverse with native scroll events. Every position must become reachable.
+    while (await list.locator("button").count() < count) {
+      const before = await list.locator("button").count();
+      await list.evaluate((el) => { el.scrollTop = el.scrollHeight; });
+      await list.locator("button").nth(before).waitFor({ state: "attached" });
+    }
+    const ids = await list.locator("button").evaluateAll((buttons) => buttons.map((b) => +b.dataset.id));
+    const { createSearch } = await import("./search.js");
+    const expected = createSearch(warehouses)(await search.inputValue(), "").matches;
+    assert.equal(ids.length, count);
+    assert.deepEqual(ids, expected.map(({ warehouse }) => warehouse.id));
+    await list.evaluate((el) => { el.scrollTop = 0; });
+  }
   const selected = async (id) => {
     assert.ok(await card.isVisible());
     assert.equal(await card.getAttribute("data-id"), String(id));
@@ -109,7 +134,7 @@ async function checkInteraction(page, warehouses, touch) {
   await selected(167);
   await page.evaluate(() => navigator.clipboard.writeText("unchanged"));
   await search.fill("Москва");
-  assert.equal(await list.locator("button").count(), 262);
+  await checkList(262);
   assert.ok(await card.isHidden() && await copy.isDisabled());
   assert.equal(await route.getAttribute("href"), null);
   assert.doesNotMatch(await page.locator("body").ariaSnapshot(), /Скопировать адрес|Построить маршрут/);
@@ -137,7 +162,7 @@ async function checkInteraction(page, warehouses, touch) {
 
   for (const [query, count] of [["Краснодар", 41], ["Химки Нагорно", 1], ["Москва", 262]]) {
     await search.fill(query);
-    assert.equal(await list.locator("button").count(), count);
+    await checkList(count);
     await search.press("Enter");
     assert.ok(await card.isHidden() && await list.isVisible());
   }
@@ -154,6 +179,7 @@ async function checkInteraction(page, warehouses, touch) {
   assert.equal(await scroll(), 3200);
   assert.equal(await active(), null);
   await search.fill("м");
+  await checkList(447);
   await list.evaluate((el) => { el.scrollTop = 4200; });
   await page.keyboard.press("End");
   await page.keyboard.insertText("о");
@@ -195,6 +221,90 @@ async function checkInteraction(page, warehouses, touch) {
   assert.ok(await card.isHidden());
 }
 
+async function checkNavigation(page, warehouses) {
+  const search = page.locator("#search");
+  const list = page.locator("#search-results");
+  const card = page.locator("#warehouse-card");
+  const { createSearch } = await import("./search.js");
+  const find = createSearch(warehouses);
+  const ids = find("м", "").matches.map(({ warehouse }) => warehouse.id);
+  const frames = () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const shot = async (name) => {
+    if (process.env.SHOTS) await page.screenshot({ path: join(process.env.SHOTS, name + ".png") });
+  };
+
+  // Consecutive edits without an idle pause, including a real clipboard paste.
+  await search.clear();
+  await search.pressSequentially("Москва");
+  assert.equal(await page.textContent("#announcement"), "Найдено складов: 262");
+  for (let i = 0; i < 5; i++) await search.press("Backspace");
+  assert.equal(await search.inputValue(), "М");
+  assert.equal(await page.textContent("#announcement"), "Найдено складов: 447");
+  await search.press("ArrowUp");
+  assert.equal(await search.getAttribute("aria-activedescendant"), "warehouse-option-" + ids.at(-1));
+  await shot("last");
+  await page.evaluate(() => navigator.clipboard.writeText("Химки"));
+  await search.press("Control+a");
+  await search.press("Control+v");
+  await frames();
+  assert.equal(await search.inputValue(), "Химки");
+  assert.equal(await search.getAttribute("aria-activedescendant"), null);
+  assert.equal(await list.locator("button").first().getAttribute("data-id"), "167");
+  await search.press("ArrowDown");
+  await search.press("Enter");
+  await search.fill("Москва");
+  await list.locator("button").first().tap();
+  assert.equal(await card.getAttribute("data-id"), "1");
+  await page.tap("#copy-address");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), warehouses[0].address);
+  assert.equal(new URL(await page.getAttribute("#route", "href")).searchParams.get("rtext"), "~" + warehouses[0].position.join());
+
+  // Each arrow must expose the actual option, including the tail and batch boundaries.
+  for (const reverse of [true, false]) {
+    await search.clear();
+    await search.fill("м");
+    await page.evaluate(async ({ ids, reverse }) => {
+      const input = document.querySelector("#search");
+      const list = document.querySelector("#search-results");
+      for (let step = 0; step < ids.length; step++) {
+        const index = reverse ? ids.length - 1 - step : step;
+        input.dispatchEvent(new KeyboardEvent("keydown", {
+          key: reverse ? "ArrowUp" : "ArrowDown", bubbles: true, cancelable: true,
+        }));
+        if (step % 13 === 0) await new Promise(requestAnimationFrame);
+        const option = document.getElementById(input.getAttribute("aria-activedescendant"));
+        const box = option?.getBoundingClientRect();
+        const view = list.getBoundingClientRect();
+        if (!option || document.activeElement !== input || +option.dataset.id !== ids[index]
+            || option.ariaSelected !== "true" || +option.ariaPosInSet !== index + 1
+            || +option.ariaSetSize !== ids.length || box.top < view.top || box.top >= view.bottom) {
+          throw Error("Invalid active option at " + index);
+        }
+      }
+    }, { ids, reverse });
+    await search.press("Enter");
+    assert.equal(await card.getAttribute("data-id"), String(reverse ? ids[0] : ids.at(-1)));
+  }
+
+  await search.clear();
+  await search.fill("м");
+  await search.evaluate((input) => {
+    for (let i = 0; i < 100; i++) input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown" }));
+  });
+  await frames();
+  await page.setViewportSize({ width: 320, height: 568 });
+  await frames();
+  await page.addStyleTag({ content: "html { font-size: 150% }" });
+  await frames();
+  assert.equal(await search.getAttribute("aria-activedescendant"), "warehouse-option-" + ids[99]);
+  assert.ok(await page.evaluate(() => document.querySelector("#map-status").getBoundingClientRect().bottom
+    <= document.querySelector(".map-tools").getBoundingClientRect().top), "Large text status over controls");
+  await shot("large-text");
+  await search.press("Enter");
+  assert.equal(await card.getAttribute("data-id"), String(ids[99]));
+  console.log("Rapid edits, paste, updated commands, both directions ×447 and active row after resize OK");
+}
+
 async function run() {
   const build = mkdtempSync(join(tmpdir(), "ozon-search-"));
   let browser;
@@ -227,6 +337,7 @@ async function run() {
       assert.equal(await page.locator("#region option").count(), 15);
       await checkInteraction(page, warehouses, touch);
       console.log(width + "×" + height, "selection, keyboard, scrolling, reload and popup OK");
+      if (width === 390) await checkNavigation(page, warehouses);
       if (!touch) await checkCatalog(page, warehouses);
       assert.deepEqual(errors, []);
       await context.close();

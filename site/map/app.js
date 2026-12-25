@@ -15,6 +15,7 @@ const zoomIn = byId("zoom-in");
 const zoomOut = byId("zoom-out");
 
 const overview = { center: [56, 49], zoom: 4 };
+const batchSize = 16;
 const storageKey = "ozon-map-tab-v1";
 
 let warehouses = [];
@@ -22,9 +23,12 @@ let warehouseById = new Map();
 let selected;
 let findWarehouses;
 let resultsKey;
-let activeOption;
+let matches = [];
+let firstRow = 0;
+let activeIndex = -1;
+let pendingSearch = Boolean(search.value);
 let activeScroll;
-let exactOption;
+let autoSelect;
 let cardVersion = 0;
 let map;
 let clusterer;
@@ -77,9 +81,24 @@ function setMapStatus(message) {
 }
 
 async function readJson(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error("Не удалось загрузить " + path);
-  return response.json();
+  const controller = new AbortController();
+  let timeout;
+  const deadline = new Promise((_, reject) => {
+    timeout = setTimeout(() => {
+      controller.abort();
+      reject(new Error("Время ожидания истекло"));
+    }, 10000);
+  });
+  const request = fetch(path, { signal: controller.signal }).then((response) => {
+    if (!response.ok) throw new Error("Не удалось загрузить " + path);
+    return response.json();
+  });
+  try {
+    // Only the winner can reach the caller, even if a late body ignores abort.
+    return await Promise.race([request, deadline]);
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 // Only a visible, committed selection may provide commands. While choosing,
@@ -96,14 +115,16 @@ function syncCard() {
 }
 
 function clearActive() {
-  if (!activeOption) return;
-  activeOption.setAttribute("aria-selected", "false");
-  activeOption = undefined;
+  if (activeIndex < 0) return;
+  activeResize.disconnect();
+  optionAt(activeIndex).setAttribute("aria-selected", "false");
+  activeIndex = -1;
   search.removeAttribute("aria-activedescendant");
   results.removeAttribute("aria-activedescendant");
 }
 
 function hideResults() {
+  pendingSearch = false;
   clearActive();
   results.hidden = true;
   search.setAttribute("aria-expanded", "false");
@@ -112,7 +133,10 @@ function hideResults() {
 }
 
 function renderResults() {
-  if (!findWarehouses) return;
+  if (!findWarehouses) {
+    pendingSearch = Boolean(search.value);
+    return;
+  }
   const query = search.value;
   if (!/[\p{L}\p{N}]/u.test(query) && !region.value) {
     resultsKey = undefined;
@@ -131,16 +155,19 @@ function openResults() {
   results.hidden = false;
   search.setAttribute("aria-expanded", "true");
   syncCard();
-  say(results.querySelector("button") ? "Найдено складов: " + results.childElementCount : "Склады не найдены");
+  say(matches.length ? "Найдено складов: " + matches.length : "Склады не найдены");
 }
 
-function showResults({ matches, autoSelect }, key) {
-  clearActive();
-  resultsKey = key;
-  exactOption = undefined;
-  results.tabIndex = key && document.activeElement !== region ? -1 : 0;
+// Keep a contiguous slice. Native layout handles wrapping and font/width
+// changes. There are no estimated heights or pending jobs for old queries.
+function optionAt(index) {
+  return results.children[index - firstRow]?.firstElementChild;
+}
+
+function rows(start, end) {
   const fragment = document.createDocumentFragment();
-  for (const { warehouse, partial } of matches) {
+  for (let index = start; index < end; index++) {
+    const { warehouse, partial } = matches[index];
     const row = document.createElement("li");
     const button = document.createElement("button");
     const name = document.createElement("strong");
@@ -151,6 +178,8 @@ function showResults({ matches, autoSelect }, key) {
     button.setAttribute("role", "option");
     button.tabIndex = -1;
     button.setAttribute("aria-selected", "false");
+    button.setAttribute("aria-posinset", index + 1);
+    button.setAttribute("aria-setsize", matches.length);
     button.dataset.id = warehouse.id;
     name.textContent = warehouse.name;
     address.textContent = warehouse.address;
@@ -163,6 +192,16 @@ function showResults({ matches, autoSelect }, key) {
     row.append(button);
     fragment.append(row);
   }
+  return fragment;
+}
+
+function showResults(response, key) {
+  clearActive();
+  resultsKey = key;
+  ({ matches, autoSelect } = response);
+  firstRow = 0;
+  results.tabIndex = key && document.activeElement !== region ? -1 : 0;
+  const fragment = rows(0, Math.min(matches.length, batchSize));
   if (!matches.length) {
     const row = document.createElement("li");
     row.className = "search-empty";
@@ -172,7 +211,6 @@ function showResults({ matches, autoSelect }, key) {
     fragment.append(row);
   }
   results.replaceChildren(fragment);
-  if (autoSelect) exactOption = results.querySelector("button");
   openResults();
   results.scrollTop = 0;
 }
@@ -393,10 +431,7 @@ function loadYandexMaps(apiKey) {
 
 async function initMap() {
   const config = await readJson("./config.json");
-  if (!config.yandexMapsKey) {
-    setMapStatus("Для Яндекс Карт нужен ключ API. Поиск по складам доступен.");
-    return;
-  }
+  if (!config.yandexMapsKey) throw new Error("Карта недоступна");
   await loadYandexMaps(config.yandexMapsKey);
   const behavior = ["drag", "dblClickZoom", "multiTouch", "scrollZoom"];
   map = new ymaps.Map(mapElement, { ...(previousView ?? overview), controls: [], behaviors: behavior });
@@ -445,18 +480,56 @@ function optionVisible(option) {
   return box.top >= list.top && box.top < Math.min(list.bottom, window.innerHeight) && box.width > 0;
 }
 
+function extendList(direction) {
+  if (direction > 0) {
+    const end = firstRow + results.childElementCount;
+    if (end < matches.length) results.append(rows(end, Math.min(end + batchSize, matches.length)));
+  } else if (firstRow) {
+    // When entering from the end with ArrowUp, anchor the existing rows
+    // while adding their predecessors, regardless of native scroll anchoring.
+    const top = results.scrollTop;
+    const height = results.scrollHeight;
+    const start = Math.max(0, firstRow - batchSize);
+    results.prepend(rows(start, firstRow));
+    firstRow = start;
+    results.scrollTop = top + results.scrollHeight - height;
+  }
+}
+
+function revealActive() {
+  const option = optionAt(activeIndex);
+  option.scrollIntoView({ block: option.offsetHeight > results.clientHeight ? "start" : "nearest" });
+  activeScroll = results.scrollTop;
+}
+
+// Reflow can move the active row without generating a scroll event.
+const activeResize = new ResizeObserver(() => {
+  if (activeIndex >= 0 && results.scrollTop === activeScroll && !optionVisible(optionAt(activeIndex))) {
+    revealActive();
+  }
+});
+
 function moveActive(direction, owner) {
-  const options = results.querySelectorAll("button");
-  if (!options.length) return;
-  const current = Array.prototype.indexOf.call(options, activeOption);
-  const index = current < 0 ? (direction > 0 ? 0 : options.length - 1)
-    : Math.max(0, Math.min(options.length - 1, current + direction));
+  if (!matches.length) return;
+  const initial = activeIndex < 0;
+  const index = initial ? (direction > 0 ? 0 : matches.length - 1)
+    : Math.max(0, Math.min(matches.length - 1, activeIndex + direction));
   clearActive();
-  activeOption = options[index];
+  if (!optionAt(index)) {
+    if (initial) {
+      firstRow = direction > 0 ? 0 : Math.max(0, matches.length - batchSize);
+      results.replaceChildren(rows(firstRow, Math.min(firstRow + batchSize, matches.length)));
+    } else {
+      extendList(direction);
+    }
+  }
+  activeIndex = index;
+  const activeOption = optionAt(index);
   activeOption.setAttribute("aria-selected", "true");
   owner.setAttribute("aria-activedescendant", activeOption.id);
-  activeOption.scrollIntoView({ block: activeOption.offsetHeight > results.clientHeight ? "start" : "nearest" });
-  activeScroll = results.scrollTop;
+  revealActive();
+  activeResize.observe(results);
+  activeResize.observe(activeOption);
 }
 
 function searchKey(event) {
@@ -468,8 +541,8 @@ function searchKey(event) {
     moveActive(event.key === "ArrowDown" ? 1 : -1, event.currentTarget);
   } else if (event.key === "Enter" && !results.hidden) {
     event.preventDefault();
-    const option = activeOption || exactOption;
-    if (option && results.scrollTop === (activeOption ? activeScroll : 0) && optionVisible(option)) {
+    const option = activeIndex >= 0 ? optionAt(activeIndex) : autoSelect && optionAt(0);
+    if (option && results.scrollTop === (activeIndex >= 0 ? activeScroll : 0) && optionVisible(option)) {
       option.click();
     }
   }
@@ -478,12 +551,20 @@ function searchKey(event) {
 search.addEventListener("keydown", searchKey);
 results.addEventListener("keydown", searchKey);
 results.addEventListener("scroll", () => {
-  if (activeOption && results.scrollTop !== activeScroll) clearActive();
+  if (results.hidden || !matches.length) return;
+  if (activeIndex >= 0 && results.scrollTop !== activeScroll) clearActive();
+  const threshold = Math.min(2 * results.clientHeight, (results.scrollHeight - results.clientHeight) / 2);
+  if (results.scrollTop < threshold && firstRow) {
+    extendList(-1);
+    if (activeIndex >= 0) activeScroll = results.scrollTop;
+  } else if (results.scrollHeight - results.scrollTop - results.clientHeight < threshold) {
+    extendList(1);
+  }
 });
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || event.isComposing || event.keyCode === 229 || event.defaultPrevented
       || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (!results.hidden) {
+  if (!results.hidden || pendingSearch) {
     event.preventDefault();
     if (results.contains(document.activeElement)) search.focus({ preventScroll: true });
     hideResults();
@@ -493,7 +574,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 document.addEventListener("focusin", (event) => {
-  if (results.hidden) return;
+  if (results.hidden && !pendingSearch) return;
   if (!event.target.closest(".map-top")) hideResults();
   else if (event.target !== search) clearActive();
 });
@@ -522,7 +603,7 @@ region.addEventListener("change", () => {
 
 mapElement.addEventListener("pointerdown", () => {
   ++interaction;
-  if (!results.hidden) hideResults();
+  if (!results.hidden || pendingSearch) hideResults();
 }, { passive: true });
 mapElement.addEventListener("wheel", () => { ++interaction; }, { passive: true });
 
@@ -559,23 +640,46 @@ for (const [button, direction] of [[zoomIn, 1], [zoomOut, -1]]) {
 }
 window.addEventListener("pagehide", saveTabState);
 
+const catalogStatus = byId("catalog-status");
+const retry = byId("retry-catalog");
+
 async function initCatalog() {
-  warehouses = await readJson("./warehouses.json");
-  findWarehouses = createSearch(warehouses);
-  warehouseById = new Map(warehouses.map((warehouse) => [warehouse.id, warehouse]));
-  const regions = [...new Set(warehouses.map(({ region }) => region))];
-  regions.sort((a, b) => a.localeCompare(b, "ru"));
-  for (const name of regions) region.add(new Option(name, name));
-  if (regions.includes(saved.region)) region.value = saved.region;
+  if (retry.disabled || findWarehouses) return;
+  if (pendingSearch && document.activeElement === retry) search.focus({ preventScroll: true });
+  retry.disabled = true;
+  retry.hidden = true;
+  byId("catalog-message").textContent = "Загружаем список складов…";
+  try {
+    const data = await readJson("./warehouses.json");
+    if (!Array.isArray(data) || !data.length || data.some((item, index) =>
+      item?.id !== index + 1 || ![item.name, item.address, item.region].every((v) => typeof v === "string" && v.trim()))) {
+      throw new Error("Некорректный каталог");
+    }
+    const regions = [...new Set(data.map(({ region }) => region))];
+    regions.sort((a, b) => a.localeCompare(b, "ru"));
+    findWarehouses = createSearch(data);
+    warehouses = data;
+    warehouseById = new Map(data.map((warehouse) => [warehouse.id, warehouse]));
+    for (const name of regions) region.add(new Option(name, name));
+    if (regions.includes(saved.region)) region.value = saved.region;
+  } catch {
+    byId("catalog-message").textContent = "Не удалось загрузить список складов.";
+    retry.disabled = false;
+    retry.hidden = false;
+    return;
+  }
+  catalogStatus.hidden = true;
+  region.disabled = false;
+  const showQuery = pendingSearch;
+  pendingSearch = false;
   const warehouse = warehouseById.get(saved.selected?.id);
   if (warehouse && warehouse.address === saved.selected.address) selectWarehouse(warehouse);
-  if (search.value) renderResults();
+  if (showQuery) renderResults();
+  setMapStatus("Загружаем карту…");
+  initMap().catch(() => {
+    setMapStatus("Карта недоступна. Найдите склад по названию или адресу.");
+  });
 }
 
-initCatalog().then(() => {
-  initMap().catch(() => {
-    setMapStatus("Яндекс Карты не загрузились. Поиск по складам доступен.");
-  });
-}).catch(() => {
-  setMapStatus("Каталог складов не загрузился. Обновите страницу.");
-});
+retry.addEventListener("click", initCatalog);
+initCatalog();

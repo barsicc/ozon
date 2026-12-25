@@ -551,13 +551,23 @@ button:disabled {
   background: #b64d16;
 }
 
-/* Keep the selected destination visible when a map warning competes for space. */
-@media (max-height: 34rem) {
-  .warehouse-map:has(.warehouse-card:not([hidden])) .map-status {
+/* Keep the selected destination and map controls clear in short windows. */
+@media (max-height: 38rem) {
+  .warehouse-map:has(:is(.warehouse-card, .search-results):not([hidden])) #map-status {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
+}
+
+#catalog-status button {
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 650;
 }
