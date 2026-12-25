@@ -1,3 +1,5 @@
+import { createSearch } from "./search.js";
+
 const byId = (id) => document.getElementById(id);
 const mapElement = byId("map");
 const search = byId("search");
@@ -5,6 +7,7 @@ const region = byId("region");
 const results = byId("search-results");
 const card = byId("warehouse-card");
 const copy = byId("copy-address");
+const route = byId("route");
 const mapStatus = byId("map-status");
 const announcement = byId("announcement");
 const geolocate = byId("geolocate");
@@ -17,6 +20,12 @@ const storageKey = "ozon-map-tab-v1";
 let warehouses = [];
 let warehouseById = new Map();
 let selected;
+let findWarehouses;
+let resultsKey;
+let activeOption;
+let activeScroll;
+let exactOption;
+let cardVersion = 0;
 let map;
 let clusterer;
 let pinLayout;
@@ -58,12 +67,6 @@ function saveTabState() {
   }
 }
 
-function normalize(value) {
-  return value.toLocaleLowerCase("ru-RU").replaceAll("ё", "е")
-    .replace(/(\p{L})(\d)|(\d)(\p{L})/gu, "$1$3 $2$4")
-    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-}
-
 function say(message) {
   announcement.textContent = message;
 }
@@ -79,47 +82,99 @@ async function readJson(path) {
   return response.json();
 }
 
-function renderResults() {
-  const query = normalize(search.value);
-  const tokens = query.split(" ").filter(Boolean);
-  results.replaceChildren();
-  results.hidden = !tokens.length && !region.value;
-  if (results.hidden) return;
-
-  const matches = warehouses.filter((warehouse) =>
-    (!region.value || warehouse.region === region.value)
-    && tokens.every((token) => warehouse.searchText.includes(token))
-  );
-  if (query) {
-    const rank = (warehouse) => Number(warehouse.searchName === query || warehouse.searchAddress === query);
-    matches.sort((a, b) => rank(b) - rank(a));
-  }
-  showResults(matches);
+// Only a visible, committed selection may provide commands. While choosing,
+// keep the previous record for cancellation, but revoke its actionable URL.
+function syncCard() {
+  cardVersion++;
+  const visible = selected && results.hidden;
+  card.hidden = !visible;
+  copy.disabled = !visible;
+  clearTimeout(copyReset);
+  copy.textContent = "Скопировать адрес";
+  if (visible) route.href = routeUrl(selected);
+  else route.removeAttribute("href");
 }
 
-function showResults(matches) {
+function clearActive() {
+  if (!activeOption) return;
+  activeOption.setAttribute("aria-selected", "false");
+  activeOption = undefined;
+  search.removeAttribute("aria-activedescendant");
+  results.removeAttribute("aria-activedescendant");
+}
+
+function hideResults() {
+  clearActive();
+  results.hidden = true;
+  search.setAttribute("aria-expanded", "false");
+  syncCard();
+  say("");
+}
+
+function renderResults() {
+  if (!findWarehouses) return;
+  const query = search.value;
+  if (!/[\p{L}\p{N}]/u.test(query) && !region.value) {
+    resultsKey = undefined;
+    hideResults();
+    return;
+  }
+  const key = JSON.stringify([query, region.value]);
+  if (key === resultsKey) {
+    if (results.hidden) openResults();
+    return;
+  }
+  showResults(findWarehouses(query, region.value), key);
+}
+
+function openResults() {
+  results.hidden = false;
+  search.setAttribute("aria-expanded", "true");
+  syncCard();
+  say(results.querySelector("button") ? "Найдено складов: " + results.childElementCount : "Склады не найдены");
+}
+
+function showResults({ matches, autoSelect }, key) {
+  clearActive();
+  resultsKey = key;
+  exactOption = undefined;
+  results.tabIndex = key && document.activeElement !== region ? -1 : 0;
   const fragment = document.createDocumentFragment();
-  for (const warehouse of matches) {
+  for (const { warehouse, partial } of matches) {
     const row = document.createElement("li");
     const button = document.createElement("button");
     const name = document.createElement("strong");
     const address = document.createElement("span");
+    row.setAttribute("role", "presentation");
     button.type = "button";
+    button.id = "warehouse-option-" + warehouse.id;
+    button.setAttribute("role", "option");
+    button.tabIndex = -1;
+    button.setAttribute("aria-selected", "false");
     button.dataset.id = warehouse.id;
     name.textContent = warehouse.name;
     address.textContent = warehouse.address;
     button.append(name, address);
+    if (partial) {
+      const note = document.createElement("small");
+      note.textContent = "Проверьте номер — совпадение неполное";
+      button.append(note);
+    }
     row.append(button);
     fragment.append(row);
   }
   if (!matches.length) {
     const row = document.createElement("li");
     row.className = "search-empty";
+    row.setAttribute("role", "option");
+    row.setAttribute("aria-disabled", "true");
     row.textContent = "Склады не найдены";
     fragment.append(row);
   }
   results.replaceChildren(fragment);
-  results.hidden = false;
+  if (autoSelect) exactOption = results.querySelector("button");
+  openResults();
+  results.scrollTop = 0;
 }
 
 function routeUrl(warehouse) {
@@ -131,17 +186,15 @@ function routeUrl(warehouse) {
 
 function selectWarehouse(warehouse, { center = false, focus = false } = {}) {
   selected = warehouse;
-  results.hidden = true;
-  clearTimeout(copyReset);
-  copy.textContent = "Скопировать адрес";
+  card.dataset.id = warehouse.id;
   const name = byId("warehouse-name");
   name.textContent = warehouse.name;
   byId("warehouse-address").textContent = warehouse.address;
   const note = byId("warehouse-note");
   note.textContent = warehouse.position ? "" : "Метка появится после проверки координат.";
   note.hidden = Boolean(warehouse.position);
-  byId("route").href = routeUrl(warehouse);
-  card.hidden = false;
+  hideResults();
+  card.scrollTop = 0;
   updateSelectedMarker();
   if (center && map && warehouse.position) {
     updateMapMargin();
@@ -154,12 +207,13 @@ function selectWarehouse(warehouse, { center = false, focus = false } = {}) {
 function closeCard() {
   if (!selected) return;
   selected = undefined;
-  card.hidden = true;
+  delete card.dataset.id;
+  syncCard();
   updateSelectedMarker();
   saveTabState();
 }
 
-async function copyAddress(address) {
+async function copyAddress(address, version) {
   if (navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(address);
@@ -169,6 +223,7 @@ async function copyAddress(address) {
     }
   }
 
+  if (version !== cardVersion) return false;
   const field = document.createElement("textarea");
   field.value = address;
   field.readOnly = true;
@@ -204,7 +259,7 @@ function geolocateMap(manual) {
       region.value = "";
       renderMarkers();
     }
-    results.hidden = true;
+    hideResults();
     setMapStatus("");
     updateMapMargin();
     map.setCenter([coords.latitude, coords.longitude], 14, { useMapMargin: true });
@@ -246,7 +301,7 @@ function createPlacemark(warehouse, active = false, group = [warehouse]) {
     if (group.length > 1) {
       event.stopPropagation();
       closeCard();
-      showResults(group);
+      showResults({ matches: group.map((warehouse) => ({ warehouse })) });
       return;
     }
     selectWarehouse(warehouse);
@@ -352,7 +407,7 @@ async function initMap() {
   map.geoObjects.add(clusterer);
   map.events.add("boundschange", saveTabState);
   map.events.add("click", () => {
-    results.hidden = true;
+    if (!results.hidden) hideResults();
   });
   byId("coordinate-credit").hidden = !warehouses.some((warehouse) => warehouse.position);
   byId("geoapify-credit").hidden = !warehouses.some((warehouse) => warehouse.geocoder === "Geoapify");
@@ -380,26 +435,71 @@ search.addEventListener("input", () => {
   renderResults();
 });
 search.addEventListener("focus", renderResults);
-search.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") results.hidden = true;
-  if (event.key === "ArrowDown" && !results.hidden) {
+search.addEventListener("click", () => {
+  if (results.hidden) renderResults();
+});
+
+function optionVisible(option) {
+  const box = option.getBoundingClientRect();
+  const list = results.getBoundingClientRect();
+  return box.top >= list.top && box.top < Math.min(list.bottom, window.innerHeight) && box.width > 0;
+}
+
+function moveActive(direction, owner) {
+  const options = results.querySelectorAll("button");
+  if (!options.length) return;
+  const current = Array.prototype.indexOf.call(options, activeOption);
+  const index = current < 0 ? (direction > 0 ? 0 : options.length - 1)
+    : Math.max(0, Math.min(options.length - 1, current + direction));
+  clearActive();
+  activeOption = options[index];
+  activeOption.setAttribute("aria-selected", "true");
+  owner.setAttribute("aria-activedescendant", activeOption.id);
+  activeOption.scrollIntoView({ block: activeOption.offsetHeight > results.clientHeight ? "start" : "nearest" });
+  activeScroll = results.scrollTop;
+}
+
+function searchKey(event) {
+  if (event.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    if (results.hidden) renderResults();
+    if (results.hidden) return;
     event.preventDefault();
-    results.querySelector("button")?.focus();
+    moveActive(event.key === "ArrowDown" ? 1 : -1, event.currentTarget);
+  } else if (event.key === "Enter" && !results.hidden) {
+    event.preventDefault();
+    const option = activeOption || exactOption;
+    if (option && results.scrollTop === (activeOption ? activeScroll : 0) && optionVisible(option)) {
+      option.click();
+    }
   }
-  if (event.key === "Enter" && !results.hidden) {
+}
+
+search.addEventListener("keydown", searchKey);
+results.addEventListener("keydown", searchKey);
+results.addEventListener("scroll", () => {
+  if (activeOption && results.scrollTop !== activeScroll) clearActive();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || event.isComposing || event.keyCode === 229 || event.defaultPrevented
+      || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!results.hidden) {
     event.preventDefault();
-    results.querySelector("button")?.click();
+    if (results.contains(document.activeElement)) search.focus({ preventScroll: true });
+    hideResults();
+  } else if (selected) {
+    event.preventDefault();
+    byId("close-card").click();
   }
 });
-results.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    search.focus();
-    results.hidden = true;
-  }
+document.addEventListener("focusin", (event) => {
+  if (results.hidden) return;
+  if (!event.target.closest(".map-top")) hideResults();
+  else if (event.target !== search) clearActive();
 });
 results.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-id]");
-  if (!button) return;
+  if (!button || results.hidden) return;
   ++interaction;
   selectWarehouse(warehouseById.get(Number(button.dataset.id)), { center: true, focus: true });
 });
@@ -411,7 +511,7 @@ region.addEventListener("change", () => {
   if (!map || search.value || !visibleWarehouses().length) {
     renderResults();
   } else {
-    results.hidden = true;
+    hideResults();
   }
   if (map) {
     setMapStatus("");
@@ -422,19 +522,19 @@ region.addEventListener("change", () => {
 
 mapElement.addEventListener("pointerdown", () => {
   ++interaction;
-  results.hidden = true;
+  if (!results.hidden) hideResults();
 }, { passive: true });
 mapElement.addEventListener("wheel", () => { ++interaction; }, { passive: true });
 
 byId("close-card").addEventListener("click", () => {
   closeCard();
   mapElement.focus({ preventScroll: true });
-  results.hidden = true;
 });
 copy.addEventListener("click", async () => {
-  const warehouse = selected;
-  const success = await copyAddress(warehouse.address);
-  if (warehouse !== selected) return;
+  if (card.hidden || !selected) return;
+  const version = cardVersion;
+  const success = await copyAddress(selected.address, version);
+  if (version !== cardVersion) return;
   clearTimeout(copyReset);
   copy.textContent = success ? "Адрес скопирован" : "Выделить адрес";
   say(success ? "Адрес скопирован" : "Автоматическое копирование недоступно");
@@ -461,12 +561,8 @@ window.addEventListener("pagehide", saveTabState);
 
 async function initCatalog() {
   warehouses = await readJson("./warehouses.json");
-  for (const warehouse of warehouses) {
-    warehouse.searchName = normalize(warehouse.name);
-    warehouse.searchAddress = normalize(warehouse.address);
-    warehouse.searchText = [warehouse.searchName, warehouse.searchAddress, normalize(warehouse.region)].join(" ");
-    warehouseById.set(warehouse.id, warehouse);
-  }
+  findWarehouses = createSearch(warehouses);
+  warehouseById = new Map(warehouses.map((warehouse) => [warehouse.id, warehouse]));
   const regions = [...new Set(warehouses.map(({ region }) => region))];
   regions.sort((a, b) => a.localeCompare(b, "ru"));
   for (const name of regions) region.add(new Option(name, name));

@@ -108,6 +108,7 @@ async function checkRelease() {
         "": ["index.html", "text/html"],
         "styles.css": ["styles.css", "text/css"],
         "app.js": ["app.js", "text/javascript"],
+        "search.js": ["search.js", "text/javascript"],
         "config.json": ["config.json", "application/json"],
         "warehouses.json": ["warehouses.json", "application/json"],
       };

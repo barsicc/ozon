@@ -11,7 +11,7 @@
 </head>
 <body>
   <main class="warehouse-map" aria-label="Карта складов Ozon Fresh">
-    <div id="map" class="map-canvas" aria-label="Яндекс Карты" tabindex="-1"></div>
+    <div id="map" class="map-canvas" role="region" aria-label="Яндекс Карты" tabindex="-1"></div>
 
     <header class="map-top">
       <div class="map-filters">
@@ -24,6 +24,9 @@
             placeholder="Название склада или адрес"
             autocomplete="off"
             enterkeyhint="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
             aria-controls="search-results"
           >
         </label>
@@ -35,7 +38,7 @@
           <span class="icon icon-chevron" aria-hidden="true"></span>
         </label>
       </div>
-      <ul id="search-results" class="search-results" aria-label="Результаты поиска" hidden></ul>
+      <ul id="search-results" class="search-results" role="listbox" aria-label="Результаты поиска" hidden></ul>
       <p id="map-status" class="map-status" role="status">Загружаем карту…</p>
     </header>
 
@@ -72,7 +75,7 @@
         <p id="warehouse-address" class="warehouse-address"></p>
         <p id="warehouse-note" class="warehouse-note" hidden></p>
         <div class="warehouse-actions">
-          <button id="copy-address" class="action action-primary" type="button">Скопировать адрес</button>
+          <button id="copy-address" disabled class="action action-primary" type="button">Скопировать адрес</button>
           <a id="route" class="action action-secondary" target="_blank" rel="noopener">Построить маршрут</a>
         </div>
       </section>

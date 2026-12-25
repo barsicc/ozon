@@ -68,7 +68,7 @@ def main():
 
     warehouses = prepare_data()
     output.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "styles.css", "app.js"):
+    for name in ("index.html", "styles.css", "app.js", "search.js"):
         shutil.copyfile(SITE / name, output / name)
     write_json(output / "warehouses.json", warehouses)
     write_json(output / "config.json", {"yandexMapsKey": os.environ.get("YANDEX_MAPS_JS_API_KEY", "").strip()})
