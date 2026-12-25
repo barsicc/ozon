@@ -196,14 +196,14 @@ async function verifyMigration(open) {
   const old = "ozon-map-tab-v1";
   const view = { center: [52, 40], zoom: 10 };
   const valid = { id: 1, address: catalog[0].address };
-  for (const selected of [valid, undefined, { ...valid, id: 999 }, { ...valid, address: "изменён" }]) {
+  for (const region of [catalog.at(-1).region, ""]) for (const selected of [valid, undefined, { ...valid, id: 999 }, { ...valid, address: "изменён" }]) {
     const page = await open({ map: "stub" });
     await ready(page);
     await page.addInitScript(({ key, old, state }) => {
       sessionStorage.removeItem(key);
       sessionStorage.setItem(old, JSON.stringify(state));
       sessionStorage.setItem("other", "keep");
-    }, { key, old, state: { view, region: catalog.at(-1).region, selected } });
+    }, { key, old, state: { view, region, selected } });
     await page.reload();
     await page.waitForSelector("#zoom-in:enabled");
     const state = await page.evaluate(() => ({ ...sessionStorage }));
@@ -212,14 +212,14 @@ async function verifyMigration(open) {
     const saved = JSON.parse(state[key]);
     assert.equal("region" in saved, false);
     assert.deepEqual(saved.selected, selected === valid ? valid : undefined);
-    assert.deepEqual(saved.view, selected === valid ? view : { center: [56, 49], zoom: 4 });
+    assert.deepEqual(saved.view, selected === valid ? { center: catalog[0].position, zoom: 16 } : { center: [56, 49], zoom: 4 });
     assert.deepEqual(await page.evaluate(() => [window.geo, window.pins.length]), [0, 472]);
     await page.tap(selected === valid ? "#back-list" : "#open-search");
     await page.fill("#search", "м");
     assert.equal(await page.textContent("#announcement"), "Найдено складов: 447");
     await page.close();
   }
-  console.log("v1 migration, invalid IDs, address changes and regional overview OK");
+  console.log("v1 private camera discarded; confirmed selection, invalid IDs, address changes and overview OK");
 }
 
 async function verifyDestination(open) {

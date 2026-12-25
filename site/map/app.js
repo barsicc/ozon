@@ -44,7 +44,8 @@ function restoreTab() {
     const state = JSON.parse(current ?? sessionStorage.getItem(legacyKey));
     if (!state) return;
     const target = warehouses.find(w => w.id === state.selected?.id && w.address === state.selected.address);
-    if (validView(state.view) && (target || (!state.selected && (current || !state.region)))) previousView = state.view;
+    // The v1 camera may contain private GPS coordinates; restore only a verified selection.
+    if (current && validView(state.view) && (target || !state.selected)) previousView = state.view;
     if (target) {
       if (choosing()) {
         snapshot = { selected: target, view: previousView };

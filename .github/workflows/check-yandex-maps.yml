@@ -62,7 +62,7 @@ permissions:
 
 env:
   MAP_RELEASE: ${{ github.sha }}
-  MAP_PREVIOUS_RELEASE: 49b8e0a56d4d5a58976bb631b52c7c16860eebfa
+  MAP_PREVIOUS_RELEASE: ab62e4e177cf361f31ab7e6a03accc4537d0f56f
   MAP_URL: https://barsicc.github.io/ozon/site/map/
 
 jobs:

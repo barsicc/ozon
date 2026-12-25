@@ -1,5 +1,7 @@
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
 const { chromium, devices } = require("playwright");
 
 const url = new URL(process.env.MAP_URL);
@@ -25,19 +27,27 @@ async function checkPublished() {
   const expected = JSON.parse(execFileSync("python3", [
     "-B", "-c", "import json; from build import prepare_data; print(json.dumps(prepare_data()))",
   ], { cwd: __dirname, encoding: "utf8" }));
-  const previous = JSON.parse(execFileSync("git", [
+  const previousBytes = execFileSync("git", [
     "show", `${process.env.MAP_PREVIOUS_RELEASE}:site/map/coordinates.json`,
-  ], { cwd: __dirname, encoding: "utf8" }));
+  ], { cwd: __dirname });
+  const previous = JSON.parse(previousBytes);
+  const unchangedCoordinates = previousBytes.equals(readFileSync(join(__dirname, "coordinates.json")));
   const positionCounts = new Map();
   for (const warehouse of expected) {
     if (!warehouse.position) continue;
     const key = warehouse.position.join(",");
     positionCounts.set(key, (positionCounts.get(key) ?? 0) + 1);
   }
-  const verified = expected.find((warehouse) => warehouse.position && !previous[warehouse.id]
+  const newVerified = expected.find((warehouse) => warehouse.position && !previous[warehouse.id]
     && positionCounts.get(warehouse.position.join(",")) === 1);
+  // A UI-only release must exercise an existing uniquely located warehouse.
+  // Never fall back for a change to the coordinate file.
+  const verified = newVerified ?? (unchangedCoordinates
+    ? expected.find((warehouse) => warehouse.id === 1 && warehouse.position
+      && positionCounts.get(warehouse.position.join(",")) === 1)
+    : undefined);
   const unverified = expected.find((warehouse) => !warehouse.position);
-  assert.ok(verified, "Ожидается новая отдельная метка склада");
+  assert.ok(verified, "Ожидается новая отдельная метка либо неизменные координаты и контрольная метка ID 1");
   const [latitude, longitude] = verified.position;
   let stage = "запуск Chrome";
   const browser = await chromium.launch({ channel: "chrome" });
@@ -91,14 +101,14 @@ async function checkPublished() {
     assert.deepEqual(absent, []);
     console.log(`Поиск возвращает все ${warehouses.length} складов по исходным адресам.`);
 
-    stage = "отображение новой метки";
+    stage = "отображение контрольной метки";
     const search = page.locator("#search");
     await search.fill(verified.name);
     await page.locator(`#search-results button[data-id="${verified.id}"]`).click();
     await page.locator(`.warehouse-pin.is-selected[data-warehouse-id="${verified.id}"]`).waitFor();
     assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
 
-    stage = "открытие карточки нажатием на новую метку";
+    stage = "открытие карточки нажатием на контрольную метку";
     const stateKey = "ozon-map-tab-v2";
     const view = await page.evaluate((key) => JSON.parse(sessionStorage.getItem(key))?.view, stateKey);
     for (let zoom = view.zoom; zoom < 18; zoom += 1) {
@@ -114,7 +124,7 @@ async function checkPublished() {
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
     await page.locator("#warehouse-card").waitFor({ timeout: 10000 });
     assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
-    console.log(`Нажатие на новую метку открыло карточку «${verified.name}».`);
+    console.log(`Нажатие на контрольную метку открыло карточку «${verified.name}».`);
 
     stage = "проверка карточек Москвы, Подмосковья, Петербурга и юга России";
     for (const id of [65, 175, 203, 251, 254, 294, 344, 358, 407]) {
