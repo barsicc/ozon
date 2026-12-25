@@ -33,12 +33,16 @@ async function sample({ q, ids, sweep }) {
   const list = document.getElementById("search-results");
   const message = document.getElementById("announcement");
   const frame = () => new Promise((resolve) => requestAnimationFrame(() => resolve()));
+  const launcher = document.getElementById("open-search");
+  if (launcher && document.getElementById("chooser").hidden) launcher.click();
   input.focus();
   input.value = "";
   input.dispatchEvent(new Event("input", { bubbles: true }));
   await frame();
   await frame();
-  if (!list.hidden || input.value) throw Error("Dirty start");
+  if (input.value || (launcher ? list.hidden || list.querySelector("button")?.ariaSetSize !== "475" : !list.hidden)) {
+    throw Error("Dirty start");
+  }
   const tasks = [];
   const observer = new PerformanceObserver((batch) => tasks.push(...batch.getEntries()));
   observer.observe({ type: "longtask" });
@@ -75,16 +79,21 @@ async function sample({ q, ids, sweep }) {
   const dom = list.querySelectorAll("button").length;
   const domRows = list.childElementCount;
   const first = [...list.querySelectorAll("button")].slice(0, 5).map((b) => +b.dataset.id);
-  const scroll = [];
+  const scroll = [], frames = [];
+  let sweepMs;
   if (ids.length > 16) {
     // First scroll immediately after measurement, then cross every boundary on a full sweep.
-    for (let target = 15; target < ids.length; target += 16) {
+    const sweepStart = performance.now();
+    for (let offset = 0; offset < ids.length; offset += 16) {
+      const target = Math.min(offset + 15, ids.length - 1);
       const row = list.children[target];
       if (!row) throw Error("Inaccessible row " + target);
       const before = performance.now();
       row.scrollIntoView({ block: "end" });
       await frame();
+      const middle = performance.now();
       await frame();
+      frames.push(middle - before, performance.now() - middle);
       const elapsed = performance.now() - before;
       const rect = list.getBoundingClientRect();
       const box = row.getBoundingClientRect();
@@ -95,17 +104,16 @@ async function sample({ q, ids, sweep }) {
       if (!sweep) break;
     }
     if (sweep) {
+      sweepMs = performance.now() - sweepStart;
       const buttons = [...list.querySelectorAll("button")];
       if (buttons.length !== ids.length || buttons.some((b, i) => +b.dataset.id !== ids[i])) throw Error("ID mismatch");
-      buttons.at(-1).scrollIntoView({ block: "end" });
-      await frame();
-      await frame();
+      if (+buttons.at(-1).dataset.id !== ids.at(-1)) throw Error("Missing tail");
     }
   }
   await new Promise((resolve) => setTimeout(resolve, 25));
   tasks.push(...observer.takeRecords());
   observer.disconnect();
-  return { q, n: ids.length, first, dom, domRows, handler: handled - start, ms: end - start, scroll,
+  return { q, n: ids.length, first, dom, domRows, handler: handled - start, ms: end - start, scroll, frames, sweep, sweepMs,
     long: tasks.filter((t) => t.startTime < end && t.startTime + t.duration > start).map((t) => t.duration),
     scrollLong: tasks.filter((t) => t.startTime >= end).map((t) => t.duration) };
 }
@@ -136,7 +144,7 @@ async function run() {
       for (let block = 0; block < 4; block++) {
         for (const version of ["base", "candidate"]) {
           await page.goto(url + version + "/");
-          await page.waitForFunction(() => document.querySelectorAll("#region option").length === 15
+          await page.waitForFunction(() => document.getElementById("catalog-status").hidden
             && document.getElementById("map-status").textContent.includes("склад"));
           for (let cycle = 0; cycle <= 5; cycle++) {
             for (const item of expected) {
@@ -157,6 +165,9 @@ async function run() {
       data.summary.push({ cpu, q, version, n: rows[0].n, dom: rows[0].dom,
         p50: percentile(times, .5), p95: percentile(times, .95), max: Math.max(...times),
         long: rows.flatMap((r) => r.long).length, scrollP95: percentile(scroll, .95),
+        sweepDurationP95: percentile(rows.map(r => r.sweepMs).filter(Number.isFinite), .95),
+        frameP95: percentile(rows.flatMap(r => r.frames), .95),
+        sweepP95: percentile(rows.filter(r => r.sweep).flatMap(r => r.scroll), .95),
         scrollMax: scroll.length ? Math.max(...scroll) : null, scrollLong: rows.flatMap((r) => r.scrollLong).length });
     }
     console.table(data.summary);

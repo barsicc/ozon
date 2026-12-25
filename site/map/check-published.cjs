@@ -78,6 +78,8 @@ async function checkPublished() {
     console.log("HTTPS HTTP 200. JavaScript API 2.1 и тайл подложки получены от Яндекса.");
 
     stage = "поиск всех складов по исходным адресам";
+    await page.waitForSelector("[data-ready=true]");
+    await page.click("#open-search");
     const absent = await page.evaluate((catalog) => {
       const input = document.getElementById("search");
       return catalog.filter(({ id, address }) => {
@@ -97,7 +99,7 @@ async function checkPublished() {
     assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
 
     stage = "открытие карточки нажатием на новую метку";
-    const stateKey = "ozon-map-tab-v1";
+    const stateKey = "ozon-map-tab-v2";
     const view = await page.evaluate((key) => JSON.parse(sessionStorage.getItem(key))?.view, stateKey);
     for (let zoom = view.zoom; zoom < 18; zoom += 1) {
       await page.locator("#zoom-in").click();
@@ -117,6 +119,7 @@ async function checkPublished() {
     stage = "проверка карточек Москвы, Подмосковья, Петербурга и юга России";
     for (const id of [65, 175, 203, 251, 254, 294, 344, 358, 407]) {
       const item = warehouses.find((w) => w.id === id);
+      await page.click("#back-list");
       await search.fill(item.address);
       await page.locator(`#search-results button[data-id="${id}"]`).click();
       await page.locator(`.warehouse-pin.is-selected[data-warehouse-id="${id}"]`).waitFor();
@@ -128,6 +131,7 @@ async function checkPublished() {
 
     if (unverified) {
       stage = "поиск и карточка склада без координат";
+      await page.click("#back-list");
       await search.fill(unverified.address);
       await page.locator(`#search-results button[data-id="${unverified.id}"]`).click();
       await page.locator("#warehouse-card").waitFor();

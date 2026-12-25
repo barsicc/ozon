@@ -6,7 +6,7 @@ const { join } = require("node:path");
 const { chromium, devices } = require("playwright");
 
 const siteUrl = "https://barsicc.github.io/ozon/site/map/";
-const stateKey = "ozon-map-tab-v1";
+const stateKey = "ozon-map-tab-v2";
 
 async function readView(page) {
   return page.evaluate((key) => JSON.parse(sessionStorage.getItem(key))?.view, stateKey);
@@ -22,8 +22,8 @@ async function waitForView(page, initialZoom, condition) {
 
 async function pinch(page, context) {
   const box = await page.locator("#map").boundingBox();
-  const x = Math.round(box.width / 2);
-  const y = Math.round(box.height * 0.43);
+  const x = Math.round(box.x + box.width / 2);
+  const y = Math.round(box.y + box.height * 0.4);
   const client = await context.newCDPSession(page);
   try {
     for (let distance = 25; distance <= 125; distance += 10) {
@@ -41,9 +41,9 @@ async function pinch(page, context) {
 
 async function pan(page, context, mobile) {
   const box = await page.locator("#map").boundingBox();
-  const start = Math.round(box.width * 0.32);
-  const finish = Math.round(box.width * 0.67);
-  const y = Math.round(box.height * 0.43);
+  const start = Math.round(box.x + box.width * (mobile ? 0.32 : 0.50));
+  const finish = Math.round(box.x + box.width * 0.74);
+  const y = Math.round(box.y + box.height * 0.4);
   if (!mobile) {
     await page.mouse.move(start, y);
     await page.mouse.down();
@@ -65,10 +65,10 @@ async function pan(page, context, mobile) {
   }
 }
 
-async function settledView(page) {
+async function settledView(page, get = readView) {
   let previous;
   for (let attempt = 0; attempt < 15; attempt++) {
-    const view = await readView(page);
+    const view = await get(page);
     if (JSON.stringify(view) === JSON.stringify(previous)) return view;
     previous = view;
     await new Promise((resolve) => setTimeout(resolve, 200));
@@ -120,6 +120,26 @@ async function checkRelease() {
         return file ? route.fulfill({ path: join(buildDir, file[0]), contentType: file[1] }) : route.abort();
       });
       const page = await context.newPage();
+      await page.addInitScript(() => {
+        const geo = navigator.geolocation;
+        const locate = geo.getCurrentPosition.bind(geo);
+        window.geoRequests = 0;
+        geo.getCurrentPosition = (...args) => { window.geoRequests++; return locate(...args); };
+      });
+      await page.addInitScript(() => {
+        document.addEventListener("load", event => {
+          if (event.target.tagName !== "SCRIPT" || !event.target.src.startsWith("https://api-maps.yandex.ru/")) return;
+          ymaps.ready(() => {
+            ymaps.Map = new Proxy(ymaps.Map, {
+              construct(target, args) {
+                const map = Reflect.construct(target, args);
+                window.testMapView = () => ({ center: map.getCenter(), zoom: map.getZoom() });
+                return map;
+              },
+            });
+          });
+        }, true);
+      });
       const errors = [];
       page.on("pageerror", () => { errors.push(true); });
 
@@ -135,10 +155,9 @@ async function checkRelease() {
       }, { timeout: 30000 });
       await Promise.all([page.goto(siteUrl, { waitUntil: "domcontentloaded" }), api, tile]);
 
-      stage = `${label}: новое открытие на текущей геопозиции`;
-      const initial = await waitForView(page, 14, "equal");
-      assert.ok(Math.abs(initial.center[0] - latitude) < 0.04);
-      assert.ok(Math.abs(initial.center[1] - longitude) < 0.04);
+      await page.waitForSelector("[data-ready=true]");
+      const initial = await waitForView(page, 4, "equal");
+      assert.equal(await page.evaluate(() => window.geoRequests), 0);
 
       stage = `${label}: жест зума`;
       if (mobile) {
@@ -152,6 +171,7 @@ async function checkRelease() {
 
       stage = `${label}: выбор склада из поиска`;
       const search = page.locator("#search");
+      await page.click("#open-search");
       await search.fill(verified.address);
       await page.locator(`#search-results button[data-id="${verified.id}"]`).click();
       stage = `${label}: отрисовка выбранной проверенной метки`;
@@ -179,26 +199,34 @@ async function checkRelease() {
       assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
       stage = `${label}: кнопка геопозиции`;
       await page.locator("#geolocate").click();
-      await waitForView(page, 14, "equal");
+      await page.waitForFunction(() => window.geoRequests === 1);
+      await page.waitForFunction(() => !JSON.parse(sessionStorage.getItem("ozon-map-tab-v2")).view);
+      // GPS-derived centers are private. Inspect the real SDK instead of persisting them.
+      const liveView = () => page.evaluate(() => window.testMapView());
+      await page.waitForFunction(() => window.testMapView().zoom === 14);
+      const gps = await liveView();
+      assert.ok(Math.abs(gps.center[0] - latitude) < 0.04);
+      assert.ok(Math.abs(gps.center[1] - longitude) < 0.04);
 
       stage = `${label}: ручное смещение карты`;
-      const located = await settledView(page);
+      const located = await settledView(page, liveView);
       await pan(page, context, mobile);
-      await page.waitForFunction(({ stateKey, center }) => {
-        const view = JSON.parse(sessionStorage.getItem(stateKey))?.view;
+      await page.waitForFunction(({ center }) => {
+        const view = window.testMapView();
         return Math.abs(view.center[1] - center[1]) > 0.0005;
       }, { stateKey, center: located.center }, { timeout: 10000 });
-      const panned = await settledView(page);
+      const panned = await settledView(page, liveView);
       assert.equal(panned.zoom, located.zoom);
       assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
       const otherTab = await context.newPage();
       await otherTab.bringToFront();
       await page.bringToFront();
-      assert.deepEqual(await readView(page), panned);
+      assert.deepEqual(await liveView(), panned);
       assert.equal(await page.locator("#warehouse-address").textContent(), verified.address);
       await otherTab.close();
 
       stage = `${label}: копирование длинного адреса и переход к маршруту`;
+      await page.click("#back-list");
       await search.fill(longest.address);
       await page.locator(`#search-results button[data-id="${longest.id}"]`).click();
       assert.equal(await page.locator("#warehouse-address").textContent(), longest.address);
